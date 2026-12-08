@@ -11,11 +11,11 @@ ht-degree: 4%
 
 # Documentation sur le tableau de bord/la requête des insights d’observabilité d’Adobe
 
-**Langage de requête d’Adobe Observability Insights (SQL)** — interroger, représenter sous forme de graphique et de tableau de bord votre télémétrie dans Adobe Observability Insights.
+**Langage de requête d’Adobe Observability Insights (SQL)** — interrogez, représentez sous forme de graphique et de tableau de bord votre télémétrie dans Adobe Observability Insights.
 
 |                |                                                                  |
 | -------------- | ---------------------------------------------------------------- |
-| **S’applique à** | Interface utilisateur d’Insights → **Explorer** et **Tableaux de bord** (tableaux de bord personnalisés) |
+| **S’applique à** | → de l’interface utilisateur d’Insights **Explorer** et **Tableaux de bord** (tableaux de bord personnalisés) |
 | **Audience** | Ingénieurs, ingénieurs et utilisatrices et utilisateurs et utilisatrices expérimentés qui connaissent SQL |
 
 >[!TIP]
@@ -25,28 +25,28 @@ ht-degree: 4%
 
 | Section | Doc | Ce que vous apprendrez : |
 | --------------- | ----------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------- |
-| **Commencer** | [1. Prise en main de SQL](#1-get-started-with-SQL-the-language-of-your-telemetry) | Ce qu’est SQL, ce que vous pouvez demander, où l’utiliser, les règles de base |
-|                 | [2. Comment effectuer des requêtes avec SQL &#x200B;](#2-how-to-query-with-SQL-the-mechanics-of-querying) | Exploration des données, exécution d’une requête, exemples de travail |
-|                 | [3. Tableaux de bord et graphiques](#3-charts-and-dashboards-visualizing-your-data) | Comment transformer des requêtes en graphiques et créer des tableaux de bord étape par étape |
-| **Référence** | [4. Référence SQL &#x200B;](#4-SQL-reference) | Chaque clause, fonction et opérateur, avec des exemples |
-|                 | [5. Dictionnaire de données &#x200B;](#5-data-dictionary) | Chaque entité et attribut que vous pouvez interroger |
+| **Prise en main** | [1. Prise en main de SQL](#1-get-started-with-SQL-the-language-of-your-telemetry) | Ce qu’est SQL, ce que vous pouvez demander, où l’utiliser, les règles de base |
+|                 | [2. Requête avec SQL](#2-how-to-query-with-SQL-the-mechanics-of-querying) | Exploration des données, exécution d’une requête, exemples de travail |
+|                 | [3. Graphiques et tableaux de bord](#3-charts-and-dashboards-visualizing-your-data) | Comment transformer des requêtes en graphiques et créer des tableaux de bord étape par étape |
+| **Référence** | [4. Référence SQL](#4-SQL-reference) | Chaque clause, fonction et opérateur, avec des exemples |
+|                 | [5. Dictionnaire de données](#5-data-dictionary) | Chaque entité et attribut que vous pouvez interroger |
 | **Tutoriels** | [6. Tutoriel 1 : Vos premières requêtes](#6-tutorial-1-your-first-queries) | `SELECT`, `FROM`, `LIMIT`, agrégats, heure, `TIMESERIES`, `WHERE`, `FACET` |
 |                 | [7. Tutoriel 2 : Contrôler vos données](#7-tutorial-2-control-your-data) | Valeurs uniques, au plus tard/au plus tôt, pourcentages, centiles, libellés, caractères génériques, classement |
 |                 | [8. Tutoriel 3 : progresser dans votre tableau de bord](#8-tutorial-3-advance-your-dashboarding) | Agrégats conditionnels, Apdex, taux, histogrammes, formules, variables, sections |
-|                 | [9. Didacticiel 4 : Fonctions avancées](#9-tutorial-4-advanced-functions) | `stddev`, `derivative`, `latest` de classement, part du total, composition d’étendue, découverte de mesures |
-| **Exemples** | [10. Demander le guide pas à pas &#x200B;](#10-query-cookbook) | Plus de 100 requêtes prêtes à l’emploi par rubrique (y compris AEM) |
-|                 | [11. Plans directeurs de tableaux de bord &#x200B;](#11-dashboard-blueprints) | Dix tableaux de bord complexes et complets avec la requête de chaque widget |
-| **Fonctionner** | [12. Performances &#x200B;](#12-performance) | Cumuls, requêtes de budgets et comment garder les tableaux de bord rapides |
-|                 | [13. Dépannage &#x200B;](#13-troubleshooting) | Chaque message d’erreur, ce qu’il signifie et comment le corriger |
-|                 | [14. Annexe &#x200B;](#14-appendix) | Limites, format de fichier d’exportation, aide-mémoire d’une page |
+|                 | [9. Tutoriel 4 : Fonctions avancées](#9-tutorial-4-advanced-functions) | `stddev`, `derivative`, classé `latest`, part du total, composition d’étendue, découverte de mesures |
+| **Exemples** | [10. Demander le guide pas à pas](#10-query-cookbook) | Plus de 100 requêtes prêtes à l’emploi par rubrique (y compris AEM) |
+|                 | [11. Plans directeurs de tableaux de bord](#11-dashboard-blueprints) | Dix tableaux de bord complexes et complets avec la requête de chaque widget |
+| **Opérer** | [12. Performances](#12-performance) | Cumuls, requêtes de budgets et comment garder les tableaux de bord rapides |
+|                 | [13. Dépannage](#13-troubleshooting) | Chaque message d’erreur, ce qu’il signifie et comment le corriger |
+|                 | [14. Annexe](#14-appendix) | Limites, format de fichier d’exportation, aide-mémoire d’une page |
 
-&#x200B;# Commencer
+# Commencer
 
 ## &#x200B;1. Prise en main de SQL : le langage de votre télémétrie
 
 SQL est un langage de requête de type SQL pour vos données Observability Insights. Il s’agit de la même langue derrière chaque widget de tableau de bord personnalisé et la page **Explorer**, afin que vous puissiez créer les vues dont votre équipe a besoin.
 
-SQL fonctionne avec des **entités**, qui sont des vues logiques conviviales telles que `Transaction`, `Span` ou `CpuUtilization`. Vous ne devez jamais interroger directement des tables de stockage. Observability Insights compile chaque requête SQL en une requête d’entrepôt de données paramétrée et sécurisée. Il étend toujours cette requête à votre client et à la fenêtre temporelle sélectionnée.
+SQL fonctionne avec **entities**, qui sont des vues logiques conviviales telles que `Transaction`, `Span` ou `CpuUtilization`. Vous ne devez jamais interroger directement des tables de stockage. Observability Insights compile chaque requête SQL en une requête d’entrepôt de données paramétrée et sécurisée. Il étend toujours cette requête à votre client et à la fenêtre temporelle sélectionnée.
 
 ```sql
 SELECT count(*) AS requests FROM Transaction TIMESERIES AUTO
@@ -56,13 +56,13 @@ SELECT count(*) AS requests FROM Transaction TIMESERIES AUTO
 
 Utilisez SQL pour :
 
-- **Créer des graphiques** du débit, du taux d’erreur, de la latence, d’Apdex, de CPU, de la mémoire, du tas JVM, du disque et du réseau au fil du temps.
-- **Répondez à des questions spécifiques** telles que « Quels chemins d’URL au niveau de publication ont la pire p95 ? » ou « quel domaine en aval échoue ? »
-- **Enquêter sur les incidents** en analysant en profondeur les requêtes individuelles et les ID de suivi, à partir d’un KPI.
-- **Créer des tableaux de bord** avec des indicateurs clés de performance, des tendances, des tableaux, des formules, des notes, des en-têtes de section et des variables.
-- **Charges de travail Profile AEM** (Adobe Experience Manager) à l’aide des attributs Sling, JSP, JCR, Dispatcher et GraphQL.
+- **Créer des graphiques** de débit, taux d’erreur, latence, Apdex, CPU, mémoire, tas JVM, disque et réseau au fil du temps.
+- **Répondez à des questions spécifiques**, par exemple « Quels chemins d’URL au niveau de publication ont le plus mauvais p95 ? » ou « quel domaine en aval échoue ? »
+- **Enquêter sur les incidents** en analysant en profondeur les requêtes individuelles et les ID de suivi à partir d’un KPI.
+- **Créez des tableaux de bord** avec des KPI, des tendances, des tableaux, des formules, des notes, des en-têtes de section et des variables.
+- **Charges de travail de Profile AEM** (Adobe Experience Manager) à l’aide des attributs Sling, JSP, JCR, Dispatcher et GraphQL.
 
-SQL prend en charge les requêtes **événement**, qui renvoient des lignes de requête individuelles, et les requêtes **agrégées**, qui renvoient des totaux, des centiles, des taux, des répartitions et des séries temporelles.
+SQL prend en charge les **requêtes d’événement**, qui renvoient des lignes de requête individuelles, et les **requêtes agrégées**, qui renvoient des totaux, des centiles, des taux, des répartitions et des séries temporelles.
 
 >[!TIP]
 > Les modèles de **Tableaux de bord → Créer un tableau de bord** sont entièrement créés à partir de SQL. Ouvrez n’importe quel widget de modèle avec l’icône en forme de crayon pour afficher sa requête et en tirer des enseignements.
@@ -74,7 +74,7 @@ SQL peut interroger quatre familles de données. La liste complète se trouve da
 | Famille | Entités | Questions courantes |
 | ------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------ | -------------------------------------------------------------------- |
 | **Traces (APM)** | `Transaction` (requêtes entrantes), `AppRequest` (requêtes + consommateurs de messages), `Span` (chaque étendue) | Débit, latence, erreurs, Apdex, appels en aval, chemins de code AEM |
-| **Mesures d’exécution et d’hôte traitées** | `CpuUtilization`, `MemoryUtilization`, `LoadAverage5m`, `DiskUtilization`, `NetworkReceiveRate`, `JvmHeapUsed`, `JvmThreadCount`, `DispatcherRequestRate` et plus encore | Saturation, capacité, intégrité de JVM, charge du Dispatcher |
+| **Mesures d’exécution et d’hôte sélectionnées** | `CpuUtilization`, `MemoryUtilization`, `LoadAverage5m`, `DiskUtilization`, `NetworkReceiveRate`, `JvmHeapUsed`, `JvmThreadCount`, `DispatcherRequestRate` et plus | Saturation, capacité, intégrité de JVM, charge du Dispatcher |
 | **Mesures génériques** | `MetricGauge`, `MetricSum` | Toute mesure OpenTelemetry par nom, découverte de mesures |
 | **Composition d’étendue préagrégée** | `SpanBreakdown` | Les opérations enfants qui constituent une transaction |
 
@@ -85,10 +85,10 @@ SQL peut interroger quatre familles de données. La liste complète se trouve da
 
 | Où : | Comment l’ouvrir | C&#39;est pour quoi ? |
 | ----------------------- | ------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| **Explorer** | Navigation de gauche → **Explorer** | Analyse ad hoc. Utilisez l&#39;onglet **Visual Builder** ou **SQL**, **Valider**, puis **Exécuter** (⌘/Ctrl + Entrée). Comprend des requêtes **Historique** et **Enregistrées** ainsi qu’un panneau **Guide de requête**. |
-| **Tableaux de bord** | La navigation de gauche → **Tableaux de bord** → ouvrir ou créer un tableau de bord → **Ajouter un widget** | Graphiques, KPI et tableaux persistants, combinés en tableaux de bord. |
-| **Widgets de formule** | **Ajouter un widget → une formule** | Combinez 2 à 6 requêtes SQL avec des opérations arithmétiques (ratios, headroom, taux de combustion). |
-| **Variables de tableau de bord** | **+ Variable → d’une requête** | Renseignez un sélecteur à partir des valeurs distinctes d’une requête SQL `FACET`. |
+| **Explorer** | → de navigation de gauche **Explorer** | Analyse ad hoc. Utilisez **Visual Builder** ou l’onglet **SQL**, **Valider**, puis **Exécuter** (⌘/Ctrl + Entrée). Inclut les requêtes **History** et **Enregistrées** ainsi qu’un panneau de **Guide de requête**. |
+| **Tableaux De Bord** | → de navigation de gauche **Tableaux de bord** → ouvrir ou créer un tableau de bord → **Ajouter un widget** | Graphiques, KPI et tableaux persistants, combinés en tableaux de bord. |
+| **Widgets de formule** | **Ajouter un widget → Formule** | Combinez 2 à 6 requêtes SQL avec des opérations arithmétiques (ratios, headroom, taux de combustion). |
+| **Variables du tableau de bord** | **+ Variable → à partir d&#39;une requête** | Renseignez un sélecteur à partir des valeurs distinctes d’une requête SQL `FACET`. |
 | **Inspection des requêtes** | Survoler un graphique → inspecter la requête | Affichez le code SQL sous-jacent à un graphique intégré ou de tableau de bord. |
 
 ### Structure de requête SQL
@@ -121,17 +121,17 @@ Les règles SQL sont les suivantes :
 | **Clauses obligatoires** | `SELECT` et `FROM` sont requis. Toutes les autres clauses sont facultatives. Vous pouvez commencer par : `FROM Transaction SELECT count(*)` est également valide. |
 | **Ordre des clauses** | Les clauses après `FROM` peuvent apparaître dans n’importe quel ordre. Chaque clause ne peut apparaître qu&#39;une seule fois. |
 | **Taille de la requête** | Une requête doit faire 4 Ko ou moins. |
-| **Respect de la casse** | Les mots-clés, noms de fonction, noms d’entité et noms d’attribut ne respectent **pas** la casse. Valeurs de chaîne **sont sensibles** la casse (`'Error'` ≠ `'error'`). |
-| **chaînes** | Utilisez des guillemets simples : `WHERE status = 'Error'`. Pour inclure une citation, doublez-la : `'O''Brien'`. Les guillemets doubles ne sont pas acceptés. |
+| **Respect de la casse** | Les mots-clés, noms de fonction, noms d&#39;entité et noms d&#39;attribut ne sont **pas** sensibles à la casse. Les valeurs de chaîne **sont** sensibles à la casse (`'Error'` ≠ `'error'`). |
+| **Chaînes** | Utilisez des guillemets simples : `WHERE status = 'Error'`. Pour inclure un devis, doublez-le : `'O''Brien'`. Les guillemets doubles ne sont pas acceptés. |
 | **Littéraux** | Chaînes, nombres (y compris négatifs et décimaux), `TRUE`, `FALSE`, `NULL`. |
-| **Noms d’attributs** | Les noms peuvent contenir des lettres, des chiffres, des `_` et des `.` (par exemple, `http.statusCode`). Pas besoin de backticks. |
-| **Agrégats et attributs** | Une requête sélectionne des attributs bruts (une liste d’événements) ou des agrégats, jamais les deux. Pour regrouper, utilisez `FACET`. |
-| **Période** | La valeur par défaut est la dernière heure. La durée maximale est de 31 jours. Dans les tableaux de bord et dans Explorer, le **sélecteur d’heure** définit la fenêtre (voir [Fenêtre temporelle](#time-window-precedence)). |
-| **Non pris en charge** | Points-virgules, commentaires, sous-requêtes, jointures, `SELECT *`, correspondance entre les attributs dans `SELECT`, `HAVING`, `COMPARE WITH`. Voir [Ce que SQL ne fait pas](#what-SQL-doesnt-do) pour d’autres solutions. |
+| **Noms des attributs** | Les noms peuvent contenir des lettres, des chiffres, `_` et `.` (par exemple `http.statusCode`). Pas besoin de backticks. |
+| **Agrégats ou attributs** | Une requête sélectionne des attributs bruts (une liste d’événements) ou des agrégats, jamais les deux. Pour regrouper, utilisez `FACET`. |
+| **Fenêtre temporelle** | La valeur par défaut est la dernière heure. La durée maximale est de 31 jours. Dans les tableaux de bord et dans Explorer, le **sélecteur de temps** définit la fenêtre (voir [Fenêtre de temps](#time-window-precedence)). |
+| **Non pris en charge** | Points-virgules, commentaires, sous-requêtes, jointures, `SELECT *`, correspondance entre les attributs dans `SELECT`, `HAVING`, `COMPARE WITH`. Voir [Ce que SQL ne fait pas](#what-SQL-doesnt-do) pour d&#39;autres alternatives. |
 
 ### Étapes suivantes
 
-- [Comment effectuer des requêtes avec SQL &#x200B;](#2-how-to-query-with-SQL-the-mechanics-of-querying) : explorez les données et comprenez comment les requêtes s’exécutent.
+- [Comment effectuer des requêtes avec SQL](#2-how-to-query-with-SQL-the-mechanics-of-querying) : explorez les données et comprenez comment les requêtes s&#39;exécutent.
 - [Tableaux de bord et graphiques](#3-charts-and-dashboards-visualizing-your-data) : visualisez vos résultats.
 - [Tutoriel 1 : Vos premières requêtes](#6-tutorial-1-your-first-queries) : une présentation pratique.
 - [Référence SQL](#4-SQL-reference) : syntaxe complète, clauses et fonctions.
@@ -144,13 +144,13 @@ Avant d’utiliser un outil, il est utile de savoir comment il fonctionne. Ce do
 
 ### Exploration des données
 
-La meilleure façon d’utiliser SQL est d’ouvrir **Explorer** et de l’essayer avec vos propres données.
+La meilleure façon d&#39;utiliser SQL est d&#39;ouvrir **Explorer** et de l&#39;essayer sur vos propres données.
 
 >[!TIP]
 > SQL est en lecture seule. Il ne peut pas modifier ni supprimer des données, et chaque requête est limitée à votre client.
 
-1. **Sélectionnez un client** dans le sélecteur de client en haut de l’application, SQL a besoin d’un seul client.
-2. Ouvrez **Explorer**. L’onglet **Visual Builder** vous permet de sélectionner **De** (une entité), **Agrégat**, **Filtres**, **Facette** et **Timeseries**. Le code SQL généré s’affiche en dessous.
+1. **Sélectionnez un client** dans le sélecteur de client en haut de l’application. SQL a besoin d’un seul client.
+2. Ouvrez **Explorer**. L’onglet **Visual Builder** vous permet de choisir **parmi** (une entité), **Agrégat**, **Filtres**, **Facette** et **Séries temporelles**. Le code SQL généré s’affiche en dessous.
 3. Passez à l’onglet **SQL** pour modifier directement la requête. L’éditeur complète automatiquement les entités, les attributs et les fonctions au fur et à mesure que vous saisissez.
 4. Ouvrez le panneau **Guide de requête** à droite pour parcourir les entités, les types d’attributs et les exemples de requêtes. Cliquez sur un exemple pour le charger.
 5. Cliquez sur **Valider** pour vérifier une requête sans l’exécuter, ou sur **Exécuter** (⌘/Ctrl + Entrée) pour afficher les résultats.
@@ -161,7 +161,7 @@ Commencez par saisir `FROM` et par choisir une entité, puis ajoutez `SELECT` et
 FROM Transaction SELECT name, duration LIMIT 20
 ```
 
-Il s’agit d’une requête **événement** de base. Elle renvoie 20 requêtes entrantes, indiquant le nom et la durée de chacune d’elles.
+Il s’agit d’une requête d’événement **de base**. Elle renvoie 20 requêtes entrantes, indiquant le nom et la durée de chacune d’elles.
 
 Remplacez maintenant les attributs par un **agrégat** et regroupez le résultat :
 
@@ -178,12 +178,12 @@ Cela comptabilise les requêtes par service, ce qui vous indique quels services 
 
 Lorsque vous exécutez une requête, Observability Insights :
 
-1. **Substitue des variables**, en remplaçant les jetons de `{{name}}` par la sélection actuelle de la variable de tableau de bord. Cela se produit dans le navigateur, sur les tableaux de bord uniquement.
-2. **Analyse** texte. Tout ce qui n’est pas de la grammaire SQL est rejeté, y compris les points-virgules, les fonctions SQL brutes et les sous-requêtes.
+1. **Substitue des variables**, en remplaçant `{{name}}` jetons par la sélection actuelle de la variable de tableau de bord. Cela se produit dans le navigateur, sur les tableaux de bord uniquement.
+2. **Analyse** le texte. Tout ce qui n’est pas de la grammaire SQL est rejeté, y compris les points-virgules, les fonctions SQL brutes et les sous-requêtes.
 3. **Compile** la requête. Il mappe chaque attribut logique (par exemple `urlPath`) à son expression stockée et valide les types et les fonctions.
-4. **Ajoute des protections obligatoires** : votre client, la fenêtre temporelle et la portée fixe de l’entité (par exemple, `Transaction` signifie que le serveur s’étend uniquement).
-5. **Itinéraires** requêtes de série temporelle éligibles vers des tables **cumul** préagrégées. Cette opération est automatique et les résultats correspondent aux données brutes.
-6. **Exécute** la requête avec un délai d’expiration de 15 secondes et un budget lu sur octets, puis renvoie les colonnes saisies (heure, facette, mesure) que l’interface utilisateur rend.
+4. **Ajoute des gardes obligatoires** : votre client, la fenêtre temporelle et la portée fixe de l’entité (par exemple, `Transaction` signifie que le serveur s’étend uniquement).
+5. **Achemine** les requêtes de série temporelle éligibles vers des tables de **cumul** pré-agrégées. Cette opération est automatique et les résultats correspondent aux données brutes.
+6. **Exécute** la requête avec un délai d’expiration de 15 secondes et un budget de lecture d’octets, puis renvoie les colonnes saisies (heure, facette, mesure) que l’interface utilisateur rend.
 
 ```mermaid
 flowchart LR
@@ -203,9 +203,9 @@ flowchart LR
 
 Chaque requête renvoie l&#39;une des quatre formes. La forme décide quels graphiques sont pertinents.
 
-| Forme | Comment tu l&#39;as eu | `LIMIT` par défaut | Meilleure visualisation |
+| Forme | Comment tu l&#39;as eu | Par Défaut `LIMIT` | Meilleure visualisation |
 | --------------- | ---------------------------------------------------- | --------------- | ------------------ |
-| **Panneau publicitaire** | Agrégats uniquement, sans `FACET` ni `TIMESERIES` | 1 | Nombre |
+| **Panneau D&#39;Affichage** | Agrégats uniquement, sans `FACET` et sans `TIMESERIES` | 1 | Nombre |
 | **Facette** | Agrégats + `FACET` | 10 | Barre, Secteurs, Tableau |
 | **Série temporelle** | Agrégats + `TIMESERIES` (avec ou sans `FACET`) | 5 000 lignes | Ligne, Aire, Barre |
 | **Événements** | Attributs bruts uniquement | 100 | Tableau |
@@ -216,13 +216,13 @@ Chaque requête renvoie l&#39;une des quatre formes. La forme décide quels grap
 
 | Où s’exécute la requête | Quelle fenêtre s’applique ? |
 | --------------------------------- | ---------------------------------------------------------------------------------- |
-| **Widget de tableau de bord** | Tableau de bord **sélecteur d’heure**. Les `SINCE`/`UNTIL` de la requête sont ignorés. |
+| **Widget de tableau de bord** | Sélecteur de temps **du tableau de bord**. `SINCE`/`UNTIL` dans la requête sont ignorés. |
 | **Ajouter un aperçu de widget** | Sélecteur de temps dans la boîte de dialogue **Ajouter un widget**. |
-| **Explorer** | Sélecteur d’heure global. Les `SINCE`/`UNTIL` sont ignorés lorsqu’une plage de sélecteur est active. |
+| **Explorer** | Sélecteur d’heure global. `SINCE`/`UNTIL` sont ignorés lorsqu’une plage de sélecteur est active. |
 | **API sans plage explicite** | `SINCE`/`UNTIL` dans la requête, par défaut la dernière heure. |
 
 >[!NOTE]
-> Étant donné que le sélecteur gagne dans les tableaux de bord et dans Explorer, ce guide ne prend généralement pas en `SINCE` les requêtes des tableaux de bord. Il convient toujours de définir un sélecteur de l’heure pour les requêtes.
+> Étant donné que le sélecteur gagne dans les tableaux de bord et dans Explorer, ce guide exclut généralement `SINCE` des requêtes de tableau de bord. Il convient toujours de définir un sélecteur de l’heure pour les requêtes.
 
 ### Exemples de requêtes SQL
 
@@ -253,7 +253,7 @@ SELECT average(duration) FROM Transaction
 </details>
 
 <details>
-<summary><strong>Noms d’attributs contenant des points</strong></summary>
+<summary><strong>Noms d'attributs contenant des points</strong></summary>
 
 Les noms en pointillés n’ont pas besoin de guillemets :
 
@@ -286,7 +286,7 @@ SELECT count(*) AS total, count(*) FILTER (WHERE status = 'Error') AS errors, co
 </details>
 
 <details>
-<summary><strong>Requête d’une mesure sélectionnée</strong></summary>
+<summary><strong>Interrogation d’une mesure sélectionnée</strong></summary>
 
 CPU moyen par hôte au fil du temps :
 
@@ -297,7 +297,7 @@ SELECT average(value) AS cpu FROM CpuUtilization FACET host TIMESERIES AUTO
 </details>
 
 <details>
-<summary><strong>Requête d’une mesure OpenTelemetry par nom</strong></summary>
+<summary><strong>Interrogation d'une mesure OpenTelemetry par nom</strong></summary>
 
 Utilisez `MetricGauge` / `MetricSum` pour les mesures sans entité curée :
 
@@ -317,14 +317,14 @@ SQL est délibérément petit. Cela permet de garder les requêtes sécurisées,
 | ------------------------------------------- | ------------- | ------------------------------------------------------------------------------------------------------------ |
 | `SELECT *` | Non pris en charge. | Répertoriez les attributs souhaités : `SELECT timestamp, name, duration, traceId …`. |
 | Mélange d’attributs bruts et d’agrégats | Non pris en charge. | Utilisez `FACET attr` ou `latest(attr)` / `earliest(attr)`. |
-| Mathématiques en `SELECT` (`a - b`, `count(*) / 60`) | Non pris en charge. | **Formule** widget (tableaux de bord). |
-| Jointures et sous-requêtes | Non pris en charge. | **Formule** widget ou deux widgets côte à côte. |
+| Mathématiques dans `SELECT` (`a - b`, `count(*) / 60`) | Non pris en charge. | Widget **Formule** (tableaux de bord). |
+| Jointures et sous-requêtes | Non pris en charge. | Widget **Formule** ou deux widgets côte à côte. |
 | `HAVING` | Non pris en charge. | `ORDER BY alias` + `LIMIT`. |
 | `COMPARE WITH` | Non pris en charge. | Modifiez le sélecteur d’heure ou placez deux widgets sur des onglets différents. |
 | `FACET CASES` | Non pris en charge. | Une colonne `count(*) FILTER (WHERE …)` par cas (voir [Tutoriel 3](#83-group-values-into-cases-with-filter)). |
-| `histogram()` | Non pris en charge. | Colonnes `FILTER` regroupées (voir [tutoriel 3](#84-build-a-latency-histogram)). |
+| `histogram()` | Non pris en charge. | Colonnes `FILTER` regroupées (voir [Tutoriel 3](#84-build-a-latency-histogram)). |
 | `uniques()` / `keyset()` | Non pris en charge. | `FACET attr LIMIT n` répertorie des valeurs distinctes. Les requêtes de découverte répertorient les mesures et les attributs renseignés. |
-| `RLIKE` (regex) | Non pris en charge. | `LIKE` / `NOT LIKE` avec des caractères génériques `%` et `_`, ou `IN (…)`. |
+| `RLIKE` (regex) | Non pris en charge. | `LIKE` / `NOT LIKE` avec `%` et `_` caractères génériques, ou `IN (…)`. |
 | Commentaires (`--`, `//`, `/* */`) | Non pris en charge. | Insérez des notes dans le titre du widget ou dans un widget **Texte**. |
 | Dates absolues en `SINCE` | Non pris en charge. | Utilisez la plage absolue du sélecteur d’heure. |
 | Conversion de type (`numeric()`, `string()`) | Pas nécessaire | Les attributs sont saisis dans le catalogue. |
@@ -344,35 +344,35 @@ Chaque résultat SQL peut être rendu sous l’un des six types de graphique.
 | **Ligne** | Tendances dans le temps ; une ligne par valeur de facette | Agrégat + `TIMESERIES` |
 | **Zone** | Volume au fil du temps, par exemple débit par service | Agrégat + `TIMESERIES` |
 | **Barre** | Comparaison de catégories ; séries temporelles éparses | Agrégat + `FACET` (± `TIMESERIES`) |
-| **circulaire/anneau** | Part d’un tout (mix de codes d’état, trafic par niveau) | Un agrégat + `FACET`, quelques valeurs |
+| **Secteurs/Anneau** | Part d’un tout (mix de codes d’état, trafic par niveau) | Un agrégat + `FACET`, quelques valeurs |
 | **Nombre** | Un KPI unique, avec des seuils de couleur facultatifs | Panneau d’affichage (agrégats uniquement) |
 | **Tableau** | Agrégats multiples par groupe ou listes d’événements | Plusieurs agrégats + `FACET` ou attributs bruts |
 
 Une fois qu’un widget est sur un tableau de bord, vous pouvez :
 
-- **Modifier** sa requête, son titre, son type de graphique et son unité (icône de crayon).
-- **Dupliquer** permet de créer une variante, telle que le même graphique pour un autre niveau.
-- **Télécharger CSV** des lignes actives ou **PNG** à la résolution 2×.
-- **Faites-le glisser** à côté de la poignée et **redimensionnez** à partir du coin inférieur droit.
+- **Modifiez** sa requête, son titre, son type de graphique et son unité (icône de crayon).
+- **Dupliquez-le** pour créer une variante, telle que le même graphique pour un autre niveau.
+- **Télécharger CSV** des lignes actives ou **PNG** à une résolution de 2×.
+- **Faites-le glisser** par la poignée de préhension et **redimensionnez**-le à partir du coin inférieur droit.
 
 ### Tableaux de bord
 
-Les graphiques fonctionnent bien par eux-mêmes, mais les tableaux de bord les rassemblent. Un tableau de bord est une collection d’**onglets** nommée et étendue au client. Chaque onglet est une grille de 12 colonnes de **widgets**.
+Les graphiques fonctionnent bien par eux-mêmes, mais les tableaux de bord les rassemblent. Un tableau de bord est une collection nommée et étendue par le client de **onglets**. Chaque onglet est une grille de 12 colonnes de **widgets**.
 
 | Concept | Signification |
 | --------------- | ------------------------------------------------------------------------------------------------------------------------------- |
 | **Tableau de bord** | Collection nommée de 1 à 40 onglets, stockée côté serveur pour le client sélectionné. |
 | **Onglet** | Une grille de widgets (jusqu’à 200). Renommez-le avec le crayon, supprimez-le avec ×, ajoutez-en un avec **+**. Il doit rester au moins un onglet. |
-| **Widget** | **requête unique**, **formule** ou **texte** (en-tête de section réductible ou de note). |
+| **Widget** | Une **requête unique**, une **formule** ou un **texte** (une note ou un en-tête de section réductible). |
 | **Variable** | Un sélecteur au-dessus de la grille. Sa valeur est injectée en tant que `{{name}}`. |
-| **Sélecteur d’heure** | La fenêtre pour chaque widget du tableau de bord. |
+| **Sélecteur de temps** | La fenêtre pour chaque widget du tableau de bord. |
 
 ### Créer un tableau de bord, étape par étape
 
 #### Étape 1 : Avant de commencer
 
-- **Sélectionnez un seul client** dans le sélecteur de client. **Créer un tableau de bord** est désactivé lorsque **Tous les comptes** est sélectionné. SQL ne peut pas s&#39;exécuter sur le client de démonstration.
-- **Roles.** Toute personne disposant d’un accès aux tableaux de bord peut ajouter, modifier et enregistrer des widgets. La création ou la modification de **variables** et l’inspection de la requête d’un widget se limitent aux **administrateurs d’organisation** et **super administrateurs**.
+- **Select un seul client** dans le sélecteur de client. **Créer un tableau de bord** est désactivé lorsque **Tous les comptes** est sélectionné. SQL ne peut pas s&#39;exécuter sur le client de démonstration.
+- **Rôles.** Toute personne disposant d’un accès aux tableaux de bord peut ajouter, modifier et enregistrer des widgets. La création ou la modification de **variables** et l’inspection de la requête d’un widget sont limitées à **administrateurs d’organisation** et **super-administrateurs**.
 
 #### Étape 2 : créer le tableau de bord
 
@@ -383,9 +383,9 @@ Les graphiques fonctionnent bien par eux-mêmes, mais les tableaux de bord les r
    | Option | Ce que vous obtenez |
    | ---------------------------- | -------------------------------------------------------------------------------------------------------- |
    | **Créer un tableau de bord personnalisé** | Tableau de bord vide avec un seul onglet. |
-   | **Concepts de base de** | CPU de l’hôte et du processus (utilisateur/système/iowait/steal), débit, chargement, Apdex. |
+   | **Concepts de base de CPU** | CPU de l’hôte et du processus (utilisateur/système/iowait/steal), débit, chargement, Apdex. |
    | **Présentation tout-en-un** | KPI (volume, pourcentage d’erreur, Apdex, p95), secteurs d’erreur/de trafic, tables CPU/de mémoire, threads JVM, opérations lentes. |
-   | **Principales transactions** | Apdex, p95 par opération, chargement par hôte/CPU, transactions les plus lentes avec ID de trace, répartition des erreurs HTTP. |
+   | **Principales Transactions** | Apdex, p95 par opération, chargement par hôte/CPU, transactions les plus lentes avec ID de trace, répartition des erreurs HTTP. |
 
 4. Saisissez un **nom** et confirmez. La zone de travail du tableau de bord s’ouvre.
 
@@ -393,14 +393,14 @@ Les graphiques fonctionnent bien par eux-mêmes, mais les tableaux de bord les r
 
 | Domaine | Contrôles |
 | ---------------------------- | --------------------------------------------------------------------------------------------------------- |
-| **Barre supérieure** | **Ajouter un widget**, **Guide** (aide-mémoire intégré à l’application), **Importer**, **Exporter**, **Enregistrer**, sélecteur d’heure et actualisation |
-| **Barre variable** | Badge client, un sélecteur par variable, **+ Variable** (administrateurs) |
-| **Barre de tabulation** | Basculer entre les onglets ; renommer (crayon), supprimer (×), ajouter (+) |
+| **Barre supérieure** | **Ajouter un widget**, **Guide** (aide-mémoire in-app), **Importer**, **Exporter**, **Enregistrer**, sélecteur d’heure et actualiser |
+| **Barre de variables** | Badge client, un sélecteur par variable, **+ Variable** (administrateurs) |
+| **Barre d&#39;onglets** | Basculer entre les onglets ; renommer (crayon), supprimer (×), ajouter (+) |
 | **Grille** | 12 colonnes. Faites glisser les widgets près de la poignée, redimensionnez-les depuis le coin (minimum 2×2). |
-| **En-tête du widget** (au survol) | Télécharger CSV, Télécharger PNG, Modifier, Dupliquer, Supprimer, faire glisser la poignée |
+| **En-tête de widget** (au survol) | Télécharger CSV, Télécharger PNG, Modifier, Dupliquer, Supprimer, faire glisser la poignée |
 
 >[!IMPORTANT]
-> **L’enregistrement est explicite.** Les modifications de disposition, les nouveaux widgets, onglets et variables restent dans votre navigateur jusqu’à ce que vous cliquiez sur **Enregistrer**. Le bouton indique _Enregistrement... → enregistré_ ou _Échec de l’enregistrement_ (voir [Dépannage](#13-troubleshooting)).
+> **L&#39;enregistrement est explicite.** Les modifications de disposition, les nouveaux widgets, onglets et variables restent dans votre navigateur jusqu&#39;à ce que vous cliquiez sur **Enregistrer**. Le bouton indique _Enregistrement... → enregistré_ ou _Échec de l’enregistrement_ (voir [Dépannage](#13-troubleshooting)).
 
 #### Étape 4 : ajouter un widget
 
@@ -408,20 +408,20 @@ Cliquez sur **Ajouter un widget**. La boîte de dialogue comporte trois modes : 
 
 **Option A : le Builder (pas de code)**
 
-1. _(Facultatif)_ **Commencez par un assistant** : choisissez l’un des 57 paramètres prédéfinis, regroupés sous la forme de signaux d’or, APM, AEM, Transactions, Traces et étendues, Infrastructure, Éditeurs, JVM et runtime et Découverte de données. Un préréglage remplit le titre, la requête, le type de graphique et l’unité.
-2. **Afficher** : sélectionnez `Count`, `Average`, `Percentile` (et son niveau), `Sum`, `Min`, `Max` ou `Unique count`, puis un attribut.
-3. **de** : sélectionnez l’entité.
+1. _(Facultatif)_ **Commencez par un helper** : choisissez l’un des 57 préréglages, regroupés sous la forme de signaux d’or, APM, AEM, Transactions, Traces et étendues, Infrastructure, Éditeurs, JVM et runtime et Découverte de données. Un préréglage remplit le titre, la requête, le type de graphique et l’unité.
+2. **Afficher** : choisissez `Count`, `Average`, `Percentile` (et son niveau), `Sum`, `Min`, `Max` ou `Unique count`, puis un attribut.
+3. **de** : choisissez l&#39;entité.
 4. **Filtre** : ajoutez des lignes de `attribute operator value` (`=`, `!=`, `>`, `<`, `>=`, `<=`, `LIKE`). Toutes les lignes sont combinées avec `AND`.
-5. **Regrouper par** : choisissez un attribut de facette, puis **N en haut** pour ne conserver que la série la plus occupée.
+5. **Regrouper par** : choisissez un attribut de facette, puis **N** premiers pour ne conserver que la série la plus occupée.
 6. **Au fil du temps** : active `TIMESERIES`, avec une taille de compartiment **toutes les N minutes**.
 7. Vérifiez le code SQL généré sous le formulaire, puis cliquez sur **Exécuter la requête**.
 
 **Option B : éditeur SQL**
 
-1. Basculez le bouton (bascule) de **Builder** vers **SQL**. La modification d’un widget existant s’ouvre toujours dans SQL.
+1. Basculez le bouton (bascule) de **Builder** à **SQL**. La modification d’un widget existant s’ouvre toujours dans SQL.
 2. Saisissez ou collez une requête. L’éditeur complète automatiquement à partir du catalogue dynamique.
 3. Utilisez le panneau **Guide de requête** pour parcourir les entités, les attributs et les exemples.
-4. Cliquez sur **Exécuter la requête**. Vous verrez _`<Entity>`requête est valide_ un aperçu en direct et un résumé (`N rows · N time points · N groups`). Un avertissement _série clairsemée_ s’affiche lorsqu’il y a moins de trois points temporels.
+4. Cliquez sur **Exécuter la requête**. Vous verrez que la requête _`<Entity>`est valide_, un aperçu en direct et un résumé (`N rows · N time points · N groups`). Un avertissement de _série fragmentée_ s&#39;affiche lorsqu&#39;il y a moins de trois points temporels.
 
 >[!TIP]
 > Le Builder couvre les requêtes les plus courantes. Basculez vers SQL pour `apdex`, `percentage`, `rate`, `FILTER`, plusieurs agrégats, `OR`, `IN`, plusieurs facettes ou `ORDER BY`.
@@ -430,37 +430,37 @@ Cliquez sur **Ajouter un widget**. La boîte de dialogue comporte trois modes : 
 
 | Champ | Remarques |
 | --------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **Titre** | Jusqu’à 200 caractères. Peut contenir des jetons `{{variable}}`. |
+| **Titre** | Jusqu’à 200 caractères. Peut contenir `{{variable}}` jetons. |
 | **Type de graphique** | `Line`, `Area`, `Bar`, `Pie / Donut`, `Number`, `Table`. Un type de graphique est recommandé après chaque exécution jusqu’à ce que vous en choisissiez un vous-même. |
-| **Unité** | Facultatif ; jusqu’à 40 caractères (`ms`, `%`, `req/s`, `MB`, `bytes`). Laissez vide pour utiliser l’unité déduite (par exemple `ms` pour `duration`, `%` pour `CpuUtilization`). |
-| **Seuils de couleur** | Widgets numériques uniquement. Jusqu&#39;à 10 bandes de la forme _au `value` ou plus → Vert/Jaune/Rouge_. La bande correspondante la plus élevée gagne. |
+| **Unité** | Facultatif ; jusqu&#39;à 40 caractères (`ms`, `%`, `req/s`, `MB`, `bytes`). Laissez vide pour utiliser l’unité déduite (par exemple, `ms` pour `duration`, `%` pour `CpuUtilization`). |
+| **Seuils de couleur** | Widgets numériques uniquement. Jusqu’à 10 bandes de la forme _au moins `value` → Vert/Jaune/Rouge_. La bande correspondante la plus élevée gagne. |
 
 #### Étape 6 : enregistrer le widget, puis le tableau de bord
 
-Le **widget d’enregistrement** n’est activé qu’après le renvoi des données par une exécution. Les nouveaux widgets comportent 6 colonnes × 3 lignes et sont compressés à raison de deux par ligne. Organisez-les, puis cliquez sur **Enregistrer** dans la barre supérieure.
+Le widget **Enregistrer** n’est activé qu’après le renvoi des données par une exécution. Les nouveaux widgets comportent 6 colonnes × 3 lignes et sont compressés à raison de deux par ligne. Organisez-les, puis cliquez sur **Enregistrer** dans la barre supérieure.
 
 ### Choisir le bon graphique
 
 | Forme de requête | Meilleur graphique | Pourquoi ? |
 | ------------------------------------------------- | ------------------- | ---------------------------------------------- |
-| Un agrégat, pas de `FACET`, pas de `TIMESERIES` | **Nombre** | Une mosaïque d’indicateurs de performance clés unique ; ajoutez des seuils. |
+| Un agrégat, aucun `FACET`, aucun `TIMESERIES` | **Nombre** | Une mosaïque d’indicateurs de performance clés unique ; ajoutez des seuils. |
 | Agrégat + `TIMESERIES` | **Ligne** / **Zone** | Une tendance ; une série par valeur de facette. |
 | Agrégat + `FACET` (quelques valeurs) | **Barre** / **Secteurs** | Compare les catégories ; secteur pour part d&#39;ensemble. |
 | Plusieurs agrégats + `FACET` | **Tableau** | Chaque agrégat devient une colonne. |
 | Attributs bruts | **Tableau** | Une liste d’événements. |
-| Agrégat + `FACET` + `TIMESERIES` sur des données éparses | **Barre** | Lit mieux que des lignes joyeuses. |
+| Agrégat + `FACET` + `TIMESERIES` sur des données fragmentées | **Barre** | Lit mieux que des lignes joyeuses. |
 
-Lorsque la ligne unique d’un widget Nombre contient une valeur de texte (par exemple `latest(host)`), le widget l’affiche sous forme de sous-titre.
+Lorsque la ligne unique d’un widget Nombre comporte une valeur de texte (par exemple `latest(host)`), le widget l’affiche sous forme de sous-titre.
 
 ### Widgets de texte : notes et en-têtes de section
 
 **Ajouter un widget → Texte** :
 
-- **Remarque** : texte brut (jusqu’à 4 000 caractères, lignes vides conservées). Utilisez-le pour les liens de runbook, les propriétaires et les définitions de SLO. Les `{{variables}}` sont rendues.
-- **En-tête de section** : cochez la case _En-tête de section_. Il s’étend sur toute la largeur et son chevron réduit chaque widget situé en dessous, jusqu’à l’en-tête de section suivant. Utilisez-le pour des regroupements tels que **PUBLICATION**, **AUTEUR** et **DISPATCHER**.
+- **Remarque** : texte brut (jusqu&#39;à 4 000 caractères, lignes vides conservées). Utilisez-le pour les liens de runbook, les propriétaires et les définitions de SLO. `{{variables}}` sont rendus.
+- **En-tête de section** : cochez la case _En faire un en-tête de section_. Il s’étend sur toute la largeur et son chevron réduit chaque widget situé en dessous, jusqu’à l’en-tête de section suivant. Utilisez-le pour des regroupements tels que **PUBLICATION**, **AUTEUR** et **DISPATCHER**.
 
 >[!TIP]
-> Les titres des widgets se terminant par `- PUBLISH` ou `- AUTHOR` reçoivent une indice de couleur subtil, ce qui facilite la numérisation des tableaux de bord AEM par niveau.
+> Les titres de widget se terminant par `- PUBLISH` ou `- AUTHOR` reçoivent un indice de couleur subtil, ce qui facilite l’analyse des tableaux de bord AEM par niveau.
 
 ### Sélecteur d’heure
 
@@ -468,7 +468,7 @@ Lorsque la ligne unique d’un widget Nombre contient une valeur de texte (par e
 - Il remplace `SINCE` / `UNTIL` dans les requêtes de widget.
 - La fenêtre maximale est de **31 jours**.
 - `TIMESERIES AUTO` adapte sa taille de compartiment à la fenêtre.
-- Le sous-titre de chaque widget affiche la fenêtre réellement appliquée ; par exemple, _Depuis il y a 1 heure_.
+- Le sous-titre de chaque widget affiche la fenêtre réellement appliquée. Par exemple, _Depuis il y a 1 heure_.
 - Les résultats sont mis en cache pendant 30 secondes. Utilisez le bouton d’actualisation pour forcer une nouvelle exécution.
 
 ### Variables
@@ -476,11 +476,11 @@ Lorsque la ligne unique d’un widget Nombre contient une valeur de texte (par e
 Les variables permettent à un tableau de bord de servir de nombreux contextes, tels qu’un service, un environnement ou un seuil à la fois. Ils sont abordés en détail dans le [tutoriel 3](#87-make-dashboards-reusable-with-variables).
 
 >[!WARNING]
-> **Limites connues dans la version actuelle :** `{{variables}}` fonctionner dans les widgets **titres** et **texte**. Dans le widget **SQL**, le rendu est effectué sur le tableau de bord, mais la prévisualisation **Ajouter un widget** et la prévisualisation **Enregistrer** côté serveur vérifient et rejettent le jeton `{{name}}` brut avec `Unexpected character '{'`. Tant que ce problème n’est pas résolu, utilisez des valeurs littérales dans les requêtes de widget et utilisez **Dupliquer** pour créer des variantes.
+> **Limite connue dans la version actuelle :** `{{variables}}` fonctionne dans les widgets **titres** et **texte**. Dans le widget **SQL**, le rendu est effectué sur le tableau de bord, mais l’aperçu **Ajouter un widget** et la vérification **Enregistrer** côté serveur rejettent le jeton `{{name}}` brut avec `Unexpected character '{'`. Tant que ce problème n’est pas résolu, utilisez des valeurs littérales dans les requêtes de widget et utilisez **Dupliquer** pour créer des variantes.
 
 ### Widgets de formule
 
-Une formule combine de 2 à 6 requêtes SQL nommées de manière arithmétique, par exemple `(errors / total) * 100`. Utilisez-en une lorsqu’un indicateur de performance clé nécessite plusieurs requêtes, par exemple un ratio, une marge, une somme de taux ou un taux de combustion. Voir [&#x200B; Tutoriel 3](#86-combine-queries-with-formula-widgets).
+Une formule combine arithmétiquement 2 à 6 requêtes SQL nommées, par exemple `(errors / total) * 100`. Utilisez-en une lorsqu’un indicateur de performance clé nécessite plusieurs requêtes, par exemple un ratio, une marge, une somme de taux ou un taux de combustion. Voir [Tutoriel 3](#86-combine-queries-with-formula-widgets).
 
 ### Partager, exporter et importer
 
@@ -488,7 +488,7 @@ Une formule combine de 2 à 6 requêtes SQL nommées de manière arithmétique, 
 | ------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | **Enregistrer** | Conserve le nom, les onglets, les widgets, la disposition et les variables. Chaque requête de widget est revalidée côté serveur ; un widget non valide ne parvient pas à effectuer l’enregistrement complet. |
 | **Exporter** | Téléchargements `<dashboard-name>.json` (onglets, widgets, variables). |
-| **Importer** | Charge une exportation JSON **dans le tableau de bord ouvert** en remplaçant ses onglets et variables. Cliquez ensuite sur **Enregistrer**. Conseil : créez d’abord un tableau de bord vide, puis importez-le. |
+| **Importer** | Charge une exportation JSON **dans le tableau de bord ouvert**, en remplaçant ses onglets et variables. Cliquez ensuite sur **Enregistrer**. Conseil : créez d’abord un tableau de bord vide, puis importez-le. |
 | **CSV/PNG** | Téléchargements par widget à partir de l’en-tête du widget. |
 
 >[!TIP]
@@ -496,22 +496,22 @@ Une formule combine de 2 à 6 requêtes SQL nommées de manière arithmétique, 
 
 ### Conseils pour optimiser les performances des tableaux de bord et des graphiques
 
-- **Utilisez des tableaux pour les jeux de résultats volumineux** au lieu de barres ou de lignes de séries multiples.
-- **Fractionner les tableaux de bord occupés en onglets.** Seuls les widgets de l’onglet visible s’exécutent.
-- **Toujours `LIMIT` les requêtes à facettes**, en particulier sur les attributs à cardinalité élevée tels que `urlPath`, `traceId` et `jcr.path`.
-- **Filtrez tôt** sur les attributs de faible cardinalité (`service`, `kind`, `status`).
-- **Préférez les`TIMESERIES AUTO`** aux petits compartiments fixes et évitez les `TIMESERIES MAX` sauf pendant quelques minutes.
+- **Utilisez des tableaux pour des jeux de résultats volumineux** au lieu de barres ou de lignes de séries multiples.
+- **Diviser les tableaux de bord occupés en onglets.** Seuls les widgets de l’onglet visible s’exécutent.
+- **Toujours `LIMIT` requêtes à facettes**, en particulier sur les attributs à cardinalité élevée tels que `urlPath`, `traceId` et `jcr.path`.
+- **Filtrer de manière précoce** sur les attributs à faible cardinalité (`service`, `kind`, `status`).
+- **Préférez`TIMESERIES AUTO`** aux petits compartiments fixes et évitez `TIMESERIES MAX` sauf pendant quelques minutes.
 - **Concevoir des tendances à long terme pour les cumuls.** Voir [Performances](#12-performance).
 
 [↑ Haut de la page](#top)
 
-&#x200B;# Référence
+# Référence
 
 ## &#x200B;4. Référence SQL
 
 Cette référence couvre la syntaxe SQL, les clauses, les fonctions et les opérateurs. Développez chaque entrée pour obtenir des détails et des exemples.
 
-**Dans ce document :** [Composants de requête](#41-query-components) · [Clauses requises](#42-required-clauses) · [Clauses facultatives](#43-optional-clauses) · [Fonctions d’agrégateur](#44-aggregator-functions) · [Opérateurs et conditions](#45-operators-and-conditions) · [Gestion du type](#46-type-handling-blank-vs-null) · [SQL vers SQL](#47-translate-sql-to-SQL) · [NRQL vers SQL](#48-translate-nrql-to-SQL)
+**Dans ce document :** [Composants de requête](#41-query-components) · [Clauses requises](#42-required-clauses) · [Clauses facultatives](#43-optional-clauses) · [Fonctions d’agrégation](#44-aggregator-functions) · [Opérateurs et conditions](#45-operators-and-conditions) · [Gestion des types](#46-type-handling-blank-vs-null) · [SQL vers SQL](#47-translate-sql-to-SQL) · [NRQL vers SQL](#48-translate-nrql-to-SQL)
 
 ### 4.1 Composants de requête
 
@@ -532,20 +532,20 @@ FROM   <Entity>
 ```
 
 >[!NOTE]
-> Les annotations `--` ci-dessus sont uniquement de la documentation. SQL lui-même n&#39;accepte pas les commentaires.
+> Les `--` annotations ci-dessus sont uniquement de la documentation. SQL lui-même n&#39;accepte pas les commentaires.
 
 ### 4.2 Clauses obligatoires
 
 <details>
-<summary><code>SELECT</code> — que retourner</summary>
+<summary><code>SELECT</code> - quoi retourner ?</summary>
 
-`SELECT` répertorie **attributs bruts** (requête d’événement) ou **fonctions d’agrégation** (requête d’agrégation). On ne peut pas mélanger les deux.
+`SELECT` répertorie **les attributs bruts** (une requête d’événement) ou **les fonctions d’agrégation** (une requête d’agrégation). On ne peut pas mélanger les deux.
 
 | Formulaire | Exemple | Résultat |
 | ------------ | -------------------------------------------------- | ------------------------------------------------- |
 | Attributs | `SELECT timestamp, name, duration` | Lignes d’événements individuels (100 par défaut) |
 | Agrégats | `SELECT count(*), average(duration)` | Une valeur par agrégat (par facette/intervalle) |
-| Avec des alias | `SELECT count(*) AS requests` | `requests` du libellé de la colonne |
+| Avec des alias | `SELECT count(*) AS requests` | Libellé de la colonne `requests` |
 | Alias cité | `SELECT percentile(duration, 95) AS 'p95 latency'` | Libellé avec espaces |
 
 Liste des événements :
@@ -562,16 +562,16 @@ SELECT count(*) AS requests, average(duration) AS avgMs, max(duration) AS maxMs 
 
 Règles :
 
-- `SELECT *` n’est pas pris en charge. Répertoriez les attributs souhaités.
-- Les correspondances entre attributs ou agrégats (`sum(a) / count(*)`) ne sont pas prises en charge. Utilisez un [widget de formule](#86-combine-queries-with-formula-widgets).
-- Le mélange des attributs et des agrégats échoue avec _Les attributs bruts ne peuvent pas être mélangés avec des agrégats ; utilisez la facette pour regrouper les résultats_.
+- `SELECT *` n&#39;est pas pris en charge. Répertoriez les attributs souhaités.
+- La correspondance entre les attributs ou les agrégats (`sum(a) / count(*)`) n&#39;est pas prise en charge. Utilisez un widget [Formule](#86-combine-queries-with-formula-widgets).
+- Le mélange des attributs et des agrégats échoue avec _Les attributs bruts ne peuvent pas être mélangés avec les agrégats. Utilisez la FACETTE pour regrouper les résultats_.
 
 </details>
 
 <details>
-<summary><code>FROM</code> : entité à interroger</summary>
+<summary><code>FROM</code> - l'entité à interroger</summary>
 
-`FROM` noms exacts **un** entité du [dictionnaire de données](#5-data-dictionary). Le nom de l’entité n’est pas sensible à la casse.
+`FROM` noms exactement **une** entité du [dictionnaire de données](#5-data-dictionary). Le nom de l’entité n’est pas sensible à la casse.
 
 ```sql
 SELECT count(*) FROM Transaction
@@ -581,7 +581,7 @@ SELECT count(*) FROM Transaction
 FROM Span SELECT count(*) FACET kind
 ```
 
-Chaque entité possède une portée fixe. Par exemple, `Transaction` correspond toujours à l’étendue du serveur et `CpuUtilization` correspond toujours à la mesure CPU occupé avec `value` converti en pourcentage. Vous ne pouvez pas interroger plus d&#39;une entité dans une seule requête. Pour combiner des entités, utilisez un [widget de formule](#86-combine-queries-with-formula-widgets).
+Chaque entité possède une portée fixe. Par exemple, `Transaction` est toujours une étendue de serveur, et `CpuUtilization` est toujours la mesure CPU-occupée avec `value` converti en pourcentage. Vous ne pouvez pas interroger plus d&#39;une entité dans une seule requête. Pour combiner des entités, utilisez un widget [Formule](#86-combine-queries-with-formula-widgets).
 
 </details>
 
@@ -590,7 +590,7 @@ Chaque entité possède une portée fixe. Par exemple, `Transaction` correspond 
 <details>
 <summary><code>AS</code> — étiqueter une colonne</summary>
 
-Utilisez `AS` pour donner à un agrégat ou à un attribut un nom lisible. L’alias devient l’en-tête de colonne, le libellé de légende et le nom que vous référencez dans `ORDER BY`.
+Utilisez `AS` pour donner à un agrégat ou à un attribut un nom lisible. L&#39;alias devient l&#39;en-tête de colonne, le libellé de légende et le nom que vous référencez dans `ORDER BY`.
 
 ```sql
 SELECT count(*) AS requests, percentile(duration, 95) AS p95 FROM Transaction FACET service ORDER BY p95 DESC LIMIT 10
@@ -607,7 +607,7 @@ SELECT percentile(duration, 95) AS 'p95 latency (ms)' FROM Transaction TIMESERIE
 <details>
 <summary><code>FACET</code> — résultats du groupe</summary>
 
-`FACET` regroupe les résultats en fonction d’attributs **5** maximum, tels que les `GROUP BY` SQL.
+`FACET` regroupe les résultats en fonction d&#39;un maximum de **5** attributs, tels que SQL `GROUP BY`.
 
 ```sql
 SELECT count(*) FROM Transaction FACET service, http.method, http.statusCode LIMIT 30
@@ -616,7 +616,7 @@ SELECT count(*) FROM Transaction FACET service, http.method, http.statusCode LIM
 | Requête | Ce que `LIMIT n` signifie | Par défaut |
 | ---------------------------- | ----------------------------------------------------------------------------------------------------------------------------- | --------------------------------- |
 | `FACET` sans `TIMESERIES` | Nombre de lignes | 10 |
-| `FACET` avec `TIMESERIES` | **N premières séries**, classées par la somme du premier agrégat sur l’ensemble de la fenêtre. Chaque intervalle est conservé pour ces séries. | Toutes les séries (avec une limite de 5 000 lignes) |
+| `FACET` avec `TIMESERIES` | **Top n des séries**, classé par la somme du premier agrégat sur toute la fenêtre. Chaque intervalle est conservé pour ces séries. | Toutes les séries (avec une limite de 5 000 lignes) |
 
 Série temporelle à facettes, top 5 :
 
@@ -629,9 +629,9 @@ Les valeurs de facettes peuvent être des chaînes ou des nombres. Les chaînes 
 </details>
 
 <details>
-<summary><code>FILTER</code> — agrégats conditionnels</summary>
+<summary><code>FILTER</code> - agrégats conditionnels</summary>
 
-Ajoutez des `FILTER (WHERE condition)` à n’importe quel agrégat pour le calculer sur un sous-ensemble de lignes. Vous pouvez ainsi comparer plusieurs conditions en une seule passe.
+Ajoutez `FILTER (WHERE condition)` à n’importe quel agrégat pour le calculer sur un sous-ensemble de lignes. Vous pouvez ainsi comparer plusieurs conditions en une seule passe.
 
 ```sql
 SELECT count(*) AS total, count(*) FILTER (WHERE status = 'Error') AS errors, percentile(duration, 95) FILTER (WHERE http.method = 'GET') AS getP95 FROM Transaction FACET service LIMIT 20
@@ -642,7 +642,7 @@ SELECT count(*) AS total, count(*) FILTER (WHERE status = 'Error') AS errors, pe
 </details>
 
 <details>
-<summary><code>LIMIT</code> : nombre de lignes ou de séries</summary>
+<summary><code>LIMIT</code> - nombre de lignes ou de séries</summary>
 
 `LIMIT` prend un entier positif. Les valeurs supérieures à 5 000 sont fixées à 5 000.
 
@@ -665,7 +665,7 @@ SELECT count(*) FROM Transaction FACET urlPath LIMIT 50
 <details>
 <summary><code>ORDER BY</code> — trier les résultats</summary>
 
-`ORDER BY` trie selon un **alias sélectionné ou attribut sélectionné**. La direction par défaut est `DESC`.
+`ORDER BY` trie en fonction d&#39;un **alias ou d&#39;un attribut sélectionné**. La direction par défaut est `DESC`.
 
 ```sql
 SELECT count(*) AS requests, percentile(duration, 95) AS p95 FROM Transaction FACET name ORDER BY p95 DESC LIMIT 20
@@ -675,30 +675,30 @@ SELECT count(*) AS requests, percentile(duration, 95) AS p95 FROM Transaction FA
 | ----------------- | --------------------------------------------------------------------------- |
 | Panneau publicitaire / facette | Premier agrégat, `DESC` |
 | Série temporelle | Heure, `ASC` |
-| Événements | Première colonne sélectionnée, `DESC` (`timestamp` donc en premier pour « la plus récente ») |
+| Événements | Première colonne sélectionnée, `DESC` (placez `timestamp` en premier pour « le plus récent en premier ») |
 
 Règles :
 
-- Référencer quelque chose qui n&#39;est pas sélectionné échoue avec _ORDER BY &#39;x&#39; doit référencer une valeur ou un alias sélectionné_.
-- N’ajoutez pas de `ORDER BY` à une requête `TIMESERIES`. Il remplace l’ordre de temps nécessaire aux graphiques.
+- La référence à un élément qui n&#39;est pas sélectionné échoue avec _ORDER BY &#39;x&#39; doit référencer une valeur ou un alias sélectionné_.
+- Ne pas ajouter `ORDER BY` à une requête `TIMESERIES`. Il remplace l’ordre de temps nécessaire aux graphiques.
 
 </details>
 
 <details>
 <summary><code>SINCE</code> — début de la fenêtre</summary>
 
-`SINCE n unit [AGO]` définit l’intervalle à partir duquel la fenêtre commence. Unités : `second`, `minute`, `hour`, `day`, `week` (au singulier ou au pluriel). `AGO` est facultatif.
+`SINCE n unit [AGO]` définit l&#39;intervalle de temps avant le début de la fenêtre. Unités : `second`, `minute`, `hour`, `day`, `week` (au singulier ou au pluriel). `AGO` est facultatif.
 
 ```sql
 SELECT count(*) FROM Transaction SINCE 6 hours ago
 ```
 
 - La valeur par défaut est `SINCE 1 hour ago`.
-- La fenêtre ne peut pas dépasser **31 jours** (_la période ne peut pas dépasser 31 jours_).
+- La période ne peut pas dépasser **31 jours** (_La période ne peut pas dépasser 31 jours_).
 - Les dates absolues (`SINCE '2026-01-01'`) et `TODAY` / `YESTERDAY` ne sont pas prises en charge.
 
 >[!IMPORTANT]
-> Dans les tableaux de bord et dans Explorer, le **sélecteur d’heure) remplace** `SINCE` et `UNTIL`. Voir [&#x200B; Priorité de la fenêtre temporelle &#x200B;](#time-window-precedence).
+> Dans les tableaux de bord et dans Explorer, le sélecteur de temps **remplace** `SINCE` et `UNTIL`. Voir [Priorité de la fenêtre temporelle](#time-window-precedence).
 
 </details>
 
@@ -713,7 +713,7 @@ SELECT count(*) FROM Transaction SINCE 6 hours ago
 | `TIMESERIES AUTO` | A propos de la fenêtre ÷ 120, arrondie à 1s / 5s / 10s / 15s / 30s / 1m / 5m / 10m / 15m / 30m / 1h / 3h / 6h / 12h / 1d. **Jamais en dessous de 2 minutes.** |
 | `TIMESERIES MAX` | Intervalles d’une seconde. Utiliser seulement pendant quelques minutes. |
 
-Intervalles de `AUTO` standard :
+`AUTO` compartiments standard :
 
 | Fenêtre | 1 h | 6 h | 24 h | 7 j | 30 j |
 | ------ | ----- | ----- | ------ | --- | ---- |
@@ -728,33 +728,33 @@ SELECT count(*) FROM Transaction TIMESERIES 1 hour SINCE 1 day ago
 ```
 
 >[!TIP]
-> Privilégiez les `AUTO` sur les tableaux de bord. Il conserve environ 120 points, quelle que soit l’heure indiquée par le sélecteur. Il évite également les lignes « brisées » par hôte, car les mesures de l’hôte sont grattées environ toutes les 90 secondes.
+> Préférez `AUTO` sur les tableaux de bord. Il conserve environ 120 points, quelle que soit l’heure indiquée par le sélecteur. Il évite également les lignes « brisées » par hôte, car les mesures de l’hôte sont grattées environ toutes les 90 secondes.
 
 </details>
 
 <details>
 <summary><code>UNTIL</code> — fin de la fenêtre</summary>
 
-`UNTIL NOW` (par défaut) ou `UNTIL n unit [AGO]`. Combinez-la avec `SINCE` pour consulter une fenêtre passée :
+`UNTIL NOW` (par défaut) ou `UNTIL n unit [AGO]`. Combinez-le avec `SINCE` pour examiner une fenêtre passée :
 
 ```sql
 SELECT count(*) AS yesterday FROM Transaction SINCE 2 days ago UNTIL 1 day ago
 ```
 
-`SINCE` doit être antérieur à `UNTIL`. Sinon, la requête échoue avec _SINCE doit être antérieur à Until_.
+`SINCE` doit être antérieur à `UNTIL`. Sinon, la requête échoue avec _PUISQUE doit être antérieur à_.
 
 </details>
 
 <details>
 <summary><code>WHERE</code> — filtrer les lignes</summary>
 
-`WHERE` conserve uniquement les lignes correspondant à une condition. Combinez des conditions avec des `AND`, `OR`, `NOT` et parenthèses. Voir [Opérateurs et conditions](#45-operators-and-conditions).
+`WHERE` conserve uniquement les lignes correspondant à une condition. Combiner des conditions avec `AND`, `OR`, `NOT` et des parenthèses. Voir [Opérateurs et conditions](#45-operators-and-conditions).
 
 ```sql
 SELECT count(*) FROM Transaction WHERE service = 'checkout' AND (status = 'Error' OR http.statusCode >= 500)
 ```
 
-`WHERE` ne peut apparaître qu’une seule fois. Mettez toutes les conditions dedans.
+`WHERE` ne peut apparaître qu&#39;une fois. Mettez toutes les conditions dedans.
 
 </details>
 
@@ -766,13 +766,13 @@ SELECT count(*) FROM Transaction WHERE service = 'checkout' AND (status = 'Error
 | [`average` / `avg`](#fn-average) | numérique | Même unité que l&#39;entrée | N’importe lequel |
 | [`count`](#fn-count) | `*` ou attribut | Nombre de lignes | N’importe lequel |
 | [`derivative`](#fn-derivative) | numérique | Modification par seconde | Any (nécessite `TIMESERIES`) |
-| [`earliest`](#fn-latest) | n&#39;importe quel [, rang ] | Valeur d’attribut | N’importe lequel |
-| [`latest`](#fn-latest) | n&#39;importe quel [, rang ] | Valeur d’attribut | N’importe lequel |
+| [`earliest`](#fn-latest) | n’importe quel [, rang] | Valeur d’attribut | N’importe lequel |
+| [`latest`](#fn-latest) | n’importe quel [, rang] | Valeur d’attribut | N’importe lequel |
 | [`max` / `min`](#fn-minmax) | quelconque | Même unité que l&#39;entrée | N’importe lequel |
-| [`percentage`](#fn-percentage) | `*` ou attribut, condition de `WHERE` | % | N’importe lequel |
+| [`percentage`](#fn-percentage) | Attribut `*` ou, condition `WHERE` | % | N’importe lequel |
 | [`percentile`](#fn-percentile) | numérique, niveau `p` | Même unité que l&#39;entrée | N’importe lequel |
-| [`percentOfTotal`](#fn-percentoftotal) | numérique | % | Tous (pas de `TIMESERIES`) |
-| [`rate`](#fn-rate) | compteur numérique | Par seconde | Entités de compteur (`TIMESERIES` nécessaire) |
+| [`percentOfTotal`](#fn-percentoftotal) | numérique | % | Any (pas de `TIMESERIES`) |
+| [`rate`](#fn-rate) | compteur numérique | Par seconde | Entités de compteur (nécessite `TIMESERIES`) |
 | [`stddev`](#fn-stddev) | numérique | Même unité que l&#39;entrée | N’importe lequel |
 | [`sum`](#fn-sum) | numérique | Même unité que l&#39;entrée | N’importe lequel |
 | [`uniqueCount`](#fn-uniquecount) | quelconque | Valeurs distinctes | N’importe lequel |
@@ -782,7 +782,7 @@ SELECT count(*) FROM Transaction WHERE service = 'checkout' AND (status = 'Error
 <details>
 <summary><code>apdex(attribute, T)</code></summary>
 
-Calcule un score [Apdex](https://www.apdex.org/) compris entre 0 (frustré) et 1 (satisfait), en utilisant le seuil `T` dans l’unité de l’attribut (millisecondes pour `duration`).
+Calcule un score [Apdex](https://www.apdex.org/) de 0 (frustré) à 1 (satisfait), en utilisant le seuil `T` dans l&#39;unité de l&#39;attribut (millisecondes pour `duration`).
 
 | Compartiment | Condition | Poids |
 | ---------- | ------------------------------------ | ------ |
@@ -796,7 +796,7 @@ SELECT apdex(duration, 500) AS apdex FROM Transaction FACET service
 
 - Fonctionne uniquement sur les entités de suivi (`Transaction`, `AppRequest`, `Span`).
 - `T` doit être supérieur à 0. `FILTER` n&#39;est pas autorisé.
-- `apdex(duration, 500)` sur `Transaction` est accéléré par cumul sur de longues fenêtres.
+- Le cumul de `apdex(duration, 500)` sur `Transaction` est accéléré sur de longues fenêtres.
 
 </details>
 
@@ -818,8 +818,8 @@ SELECT average(duration) AS avgMs FROM Transaction FACET service TIMESERIES AUTO
 <details>
 <summary><code>count(*)</code> / <code>count(attribute)</code></summary>
 
-- `count(*)` compte les lignes.
-- `count(attribute)` compte les lignes dont l&#39;attribut n&#39;est **pas NULL**. Pour les attributs de chaîne, les valeurs manquantes sont vides (`''`) plutôt que NULL. Elles sont donc toujours comptabilisées (voir [&#x200B; Gestion des types &#x200B;](#46-type-handling-blank-vs-null)).
+- `count(*)` lignes.
+- `count(attribute)` compte les lignes où l&#39;attribut est **non nul**. Pour les attributs de chaîne, les valeurs manquantes sont vides (`''`) plutôt que NULL. Elles sont donc toujours comptabilisées (voir [Gestion des types](#46-type-handling-blank-vs-null)).
 
 ```sql
 SELECT count(*) AS requests, count(http.statusCode) AS withStatusCode FROM Transaction
@@ -832,13 +832,13 @@ SELECT count(*) AS requests, count(http.statusCode) AS withStatusCode FROM Trans
 <details>
 <summary><code>derivative(attribute)</code></summary>
 
-Changement de `average(attribute)` par seconde entre des intervalles consécutifs : (cet intervalle − l’intervalle précédent) ÷ intervalles de secondes. Le résultat peut être négatif. Utilisez-la sur des jauges pour voir si une valeur augmente ou diminue.
+Changement par seconde de `average(attribute)` entre deux compartiments consécutifs : (ce compartiment − le compartiment précédent) ÷ secondes de compartiment. Le résultat peut être négatif. Utilisez-la sur des jauges pour voir si une valeur augmente ou diminue.
 
 ```sql
 SELECT derivative(value) AS heapGrowthPerSec FROM JvmHeapUsed WHERE host = 'publish-1' TIMESERIES 5 minutes
 ```
 
-- Nécessite `TIMESERIES` et doit être le **seul** agrégat. `FILTER` n&#39;est pas autorisé.
+- Nécessite `TIMESERIES`, et doit être l’agrégat **uniquement**. `FILTER` n&#39;est pas autorisé.
 - Le premier compartiment n’a pas de prédécesseur.
 
 </details>
@@ -849,7 +849,7 @@ SELECT derivative(value) AS heapGrowthPerSec FROM JvmHeapUsed WHERE host = 'publ
 <summary><code>latest(attribute [, rankAttribute])</code> / <code>earliest(…)</code></summary>
 
 - `latest(attr)` renvoie la valeur de la ligne la plus récente. `earliest(attr)` renvoie la valeur de la ligne la plus ancienne.
-- Avec un deuxième argument, la ligne est choisie par cet attribut plutôt que par le temps. `latest(traceId, duration)` renvoie l’ID de suivi de la requête **lest**. `earliest(traceId, duration)` renvoie le plus rapide.
+- Avec un deuxième argument, la ligne est choisie par cet attribut plutôt que par le temps. `latest(traceId, duration)` renvoie l’ID de suivi de la requête **slower**. `earliest(traceId, duration)` renvoie le plus rapide.
 
 ```sql
 SELECT latest(value) AS current FROM MemoryUtilization FACET host
@@ -889,7 +889,7 @@ SELECT percentage(*, WHERE status = 'Error') AS errorPct FROM Transaction FACET 
 SELECT percentage(*, WHERE duration > 2000) AS slowPct FROM Transaction
 ```
 
-`percentage` a sa propre condition, donc cela ne prend pas de `FILTER`.
+`percentage` a sa propre condition, donc il ne faut pas `FILTER`.
 
 </details>
 
@@ -898,13 +898,13 @@ SELECT percentage(*, WHERE duration > 2000) AS slowPct FROM Transaction
 <details>
 <summary><code>percentile(attribute, p)</code></summary>
 
-Le p-ième centile approximatif, où `0 < p ≤ 100`. Utilisez une `percentile` par niveau.
+p-ième centile approximatif, où `0 < p ≤ 100`. Utiliser un `percentile` par niveau.
 
 ```sql
 SELECT percentile(duration, 50) AS p50, percentile(duration, 95) AS p95, percentile(duration, 99) AS p99 FROM Transaction TIMESERIES AUTO
 ```
 
-p50, p95 et p99 sur `Transaction` sont accélérés par cumul sur de longues fenêtres.
+les p50, p95 et p99 sur `Transaction` sont accélérés par cumul sur de longues fenêtres.
 
 </details>
 
@@ -913,7 +913,7 @@ p50, p95 et p99 sur `Transaction` sont accélérés par cumul sur de longues fen
 <details>
 <summary><code>percentOfTotal(attribute)</code></summary>
 
-Part de chaque ligne de facette dans la **somme totale** d’un attribut numérique. Les lignes s’additionnent jusqu’à 100 %.
+Part de chaque ligne de facette dans la **somme totale** d&#39;un attribut numérique. Les lignes s’additionnent jusqu’à 100 %.
 
 ```sql
 SELECT sum(duration) AS totalMs, percentOfTotal(duration) AS shareOfTime FROM Transaction FACET name LIMIT 15
@@ -928,17 +928,17 @@ Non autorisé avec `TIMESERIES`.
 <details>
 <summary><code>rate(attribute)</code></summary>
 
-Taux par seconde d&#39;un **compteur cumulé**. Dans chaque intervalle, `rate` prend le relevé de compteur le plus élevé par série et le diffère par rapport à l&#39;intervalle précédent. Les réinitialisations de compteur sont planifiées à 0, et le premier compartiment est 0.
+Taux par seconde d&#39;un compteur cumulé ****. Dans chaque compartiment, `rate` prend le relevé de compteur le plus élevé par série et le diffère par rapport au compartiment précédent. Les réinitialisations de compteur sont planifiées à 0, et le premier compartiment est 0.
 
 ```sql
 SELECT rate(value) AS bytesPerSec FROM NetworkReceiveRate FACET host TIMESERIES AUTO
 ```
 
 - Fonctionne uniquement sur les entités de compteur (marquées ✔ dans le [dictionnaire de données](#53-curated-metric-entities)).
-- Nécessite `TIMESERIES` et doit être le **seul** agrégat. `FILTER` n&#39;est pas autorisé.
+- Nécessite `TIMESERIES`, et doit être l’agrégat **uniquement**. `FILTER` n&#39;est pas autorisé.
 
 >[!WARNING]
-> Toujours `FACET host` ou filtrer sur un seul hôte. Un `rate()` sans facettes sur de nombreux hôtes compare les compteurs des différents hôtes et produit des nombres dénués de sens. Les compteurs de disque sont par périphérique, donc `FACET host, device` est le plus précis.
+> Toujours `FACET host` ou filtrer sur un seul hôte. Un `rate()` sans facette sur de nombreux hôtes compare les compteurs de différents hôtes et produit des nombres dénués de sens. Les compteurs de disque sont par appareil, `FACET host, device` est donc le plus précis.
 
 </details>
 
@@ -973,7 +973,7 @@ SELECT sum(callCount) AS calls FROM SpanBreakdown FACET segment LIMIT 20
 <details>
 <summary><code>uniqueCount(attribute)</code></summary>
 
-Nombre **exact** de valeurs distinctes.
+Le nombre **exact** de valeurs distinctes.
 
 ```sql
 SELECT uniqueCount(host) AS hosts, uniqueCount(traceId) AS traces FROM Transaction FACET service
@@ -986,7 +986,7 @@ Contraintes de fonction en un coup d’œil :
 | Contrainte | Fonctions |
 | ------------------------------------- | ----------------------------------------------------------------------------------------- |
 | Attribut numérique obligatoire | `average`, `sum`, `percentile`, `stddev`, `percentOfTotal`, `rate`, `derivative`, `apdex` |
-| Aucune `FILTER (WHERE …)` | `apdex`, `rate`, `derivative`, `percentage` |
+| Pas de `FILTER (WHERE …)` | `apdex`, `rate`, `derivative`, `percentage` |
 | Nécessite `TIMESERIES`, agrégat uniquement | `rate`, `derivative` |
 | Pas avec `TIMESERIES` | `percentOfTotal` |
 | Trace des entités uniquement | `apdex` |
@@ -1016,10 +1016,10 @@ SELECT count(*) FROM Transaction WHERE (status = 'Error' OR duration > 2000) AND
 
 ### 4.6 Gestion des types : vide ou NULL
 
-Chaque attribut possède un type dans le catalogue : `string`, `number`, `boolean` ou `timestamp`. SQL vérifie les fonctions associées (par exemple, `average(service)` est rejeté). Aucune fonction de conversion de type n’est nécessaire ou disponible.
+Chaque attribut possède un type dans le catalogue : `string`, `number`, `boolean` ou `timestamp`. Les fonctions de vérification de type SQL s&#39;y rapportent (par exemple, `average(service)` est rejeté). Aucune fonction de conversion de type n’est nécessaire ou disponible.
 
 >[!IMPORTANT]
-> **Vide ou NUL.** La plupart des attributs de chaîne proviennent de mappages d’attributs OpenTelemetry, où une clé _manquante_ se lit comme une `''` de chaîne vide, et non comme une `NULL`. Pour ne conserver que les plages comportant un attribut, utilisez **`attr != ''`** plutôt que `IS NOT NULL`. Les attributs numériques tels que `http.statusCode` sont véritablement `NULL` en cas d’absence, donc `IS NOT NULL` fonctionne pour eux.
+> **Vide ou NUL.** La plupart des attributs de chaîne proviennent de mappages d&#39;attributs OpenTelemetry, où une clé _manquante_ est lue comme une chaîne vide `''`, et non `NULL`. Pour conserver uniquement les plages qui comportent un attribut, utilisez **`attr != ''`** plutôt que `IS NOT NULL`. Les attributs numériques tels que `http.statusCode` sont véritablement `NULL` en cas d’absence. Par conséquent, `IS NOT NULL` fonctionne pour eux.
 
 ```sql
 SELECT count(*) AS jcrCalls FROM Span WHERE jcr.operation != '' FACET jcr.operation
@@ -1049,42 +1049,42 @@ Si vous connaissez la requête existante, voici le détail de la migration
 
 | Requête existante | SQL | Remarques |
 | ------------------------------------------- | ------------------------------------------------------------------ | ------------------------------------------------------------ |
-| `FROM Transaction SELECT count(*)` | Identique | Le `FROM`-first order est pris en charge |
+| `FROM Transaction SELECT count(*)` | Identique | `FROM`-First order est pris en charge |
 | `SINCE 1 day ago` | Identique | Ignoré sur les tableaux de bord ; le sélecteur gagne |
-| `TIMESERIES AUTO` / `MAX` / `5 minutes` | Identique | `AUTO` étage est à 2 minutes |
+| `TIMESERIES AUTO` / `MAX` / `5 minutes` | Identique | `AUTO` étage est de 2 minutes |
 | `FACET appName` | `FACET appName` / `FACET service` |                                                              |
 | `percentage(count(*), WHERE error IS true)` | `percentage(*, WHERE status = 'Error')` |                                                              |
 | `filter(count(*), WHERE …)` | `count(*) FILTER (WHERE …)` | Formulaire standard SQL |
-| `apdex(duration, t: 0.5)` | `apdex(duration, 500)` | `duration` est en **ms** |
+| `apdex(duration, t: 0.5)` | `apdex(duration, 500)` | `duration` est dans **ms** |
 | `latest(x)` / `earliest(x)` | Identique | Plus un formulaire avec classement : `latest(x, rankAttr)` |
 | `uniqueCount(x)` | Identique | Exact |
 | `rate(count(*), 1 minute)` | `count(*)` avec `TIMESERIES 1 minute` | SQL `rate()` est réservé aux compteurs |
 | `derivative(x, 1 minute)` | `derivative(x)` + `TIMESERIES` | Par seconde |
 | `uniques(x)` | `count(*) … FACET x LIMIT n` |                                                              |
-| `keyset()` / `SHOW EVENT TYPES` | [Requêtes de découverte](#101-data-discovery) ou le panneau du guide de requête |                                                              |
-| `histogram(duration, …)` | `FILTER` compartiments | Voir [&#x200B; Tutoriel 3](#84-build-a-latency-histogram) |
-| `FACET CASES (…)` | `FILTER` colonnes | Voir [&#x200B; Tutoriel 3](#83-group-values-into-cases-with-filter) |
-| `COMPARE WITH 1 week ago` | Non pris en charge. | Modifiez le sélecteur d’heure ou utilisez `SINCE … UNTIL …` via l’API |
+| `keyset()` / `SHOW EVENT TYPES` | [Requêtes de découverte](#101-data-discovery), ou le panneau du guide de requêtes |                                                              |
+| `histogram(duration, …)` | `FILTER` intervalles | Voir Le [Tutoriel 3](#84-build-a-latency-histogram) |
+| `FACET CASES (…)` | `FILTER` colonnes | Voir Le [Tutoriel 3](#83-group-values-into-cases-with-filter) |
+| `COMPARE WITH 1 week ago` | Non pris en charge. | Modifier le sélecteur d’heure ou utiliser `SINCE … UNTIL …` via l’API |
 | `RLIKE` | `LIKE` / `IN` |                                                              |
-| Mathématiques dans l’agrégation `SELECT`/imbriquée | **Formule** widget |                                                              |
+| Mathématiques dans l’agrégation imbriquée `SELECT` | Widget **Formule** |                                                              |
 | `WITH TIMEZONE`, `EXTRAPOLATE`, `SLIDE BY` | Non pris en charge. |                                                              |
 
 [↑ Haut de la page](#top)
 
 ## &#x200B;5. Dictionnaire de données
 
-Il s’agit de chaque entité et attribut que vous pouvez interroger. Le catalogue en direct, avec ses descriptions, se trouve également dans le panneau **Guide de requête** dans Explorer et dans la boîte de dialogue Ajouter un widget.
+Il s’agit de chaque entité et attribut que vous pouvez interroger. Le catalogue dynamique, avec ses descriptions, se trouve également dans le panneau **Guide de requête** dans Explorer et dans la boîte de dialogue Ajouter un widget.
 
 ### 5.1 Trace des entités
 
 | Entité | Contient | Portée fixe | Cumuls |
 | ------------- | --------------------------------------------------------- | ---------------------------- | --------------------------------------------- |
-| `Transaction` | Requêtes de serveur entrantes | `kind = Server` | 1m / 5m / 1h ([Performance](#12-performance)) |
-| `AppRequest` | Requêtes **et** message client entrantes du serveur | `kind IN (Server, Consumer)` | — |
+| `Transaction` | Requêtes de serveur entrantes | `kind = Server` | 1m / 5m / 1h ([Performances](#12-performance)) |
+| `AppRequest` | Requêtes de consommateurs de messages du serveur entrant **et** | `kind IN (Server, Consumer)` | — |
 | `Span` | Chaque étendue (serveur, client, producteur, consommateur, interne) | — | — |
 
 <details open>
-<summary><strong>Attributs de suivi</strong> (identique sur les trois entités)</summary>
+<summary><strong>Attributs de suivi</strong> (identiques sur les trois entités)</summary>
 
 | Attribut | Type | Description |
 | --------------------------------------------------- | ----------- | ----------------------------------------------------------------------------------------------- |
@@ -1108,7 +1108,7 @@ Il s’agit de chaque entité et attribut que vous pouvez interroger. Le catalog
 | `http.statusCode` | nombre | Statut de réponse HTTP |
 | `http.route` | chaîne | Modèle d&#39;itinéraire normalisé |
 | `url` | chaîne | URL complète |
-| `urlPath` | chaîne | Partie path de l’URL (`/content/site/en.html`) |
+| `urlPath` | chaîne | Partie chemin de l&#39;URL (`/content/site/en.html`) |
 | `externalDomain` | chaîne | Domaine d’une URL sortante (à utiliser sur les plages clientes) |
 | `peer.service` | chaîne | Service en aval appelé |
 | `db.system`, `db.operation`, `db.namespace` | chaîne | Technologie de base de données, fonctionnement et schéma |
@@ -1151,16 +1151,16 @@ Utilisez-les pour la **découverte** ou pour les mesures qui n’ont pas d’ent
 
 ### 5.3 Entités de mesures sélectionnées
 
-Chaque entité traitée enveloppe une mesure OpenTelemetry avec le filtre approprié et la conversion d’unité, `value` est donc déjà significatif. **Compteur** les entités (✔) contiennent des totaux cumulés. Exécutez-les avec `rate(value)` et `TIMESERIES`.
+Chaque entité traitée englobe une mesure OpenTelemetry avec le filtre approprié et la conversion d’unité, de sorte que `value` a déjà du sens. **Compteur** entités (✔) contiennent des totaux cumulés. Exécutez-les une requête avec `rate(value)` et `TIMESERIES`.
 
 | Entité | `value` signifie | Unité | Compteur | Remarques |
 | ------------------------------------------------------------------------------ | ----------------------------------- | --------- | ------- | -------------------------------------------- |
-| `CpuUtilization` | CPU occupé | % |         | Cumul de 1 minute pour les `average(value)` par hôte |
+| `CpuUtilization` | CPU occupé | % |         | Cumul de 1 minute pour `average(value)` par hôte |
 | `CpuUserPercent` / `CpuSystemPercent` / `CpuIowaitPercent` / `CpuStealPercent` | CPU time by mode | % |         |                                              |
-| `MemoryUtilization` | Mémoire utilisée | % |         | Cumul de 1 minute pour les `average(value)` |
+| `MemoryUtilization` | Mémoire utilisée | % |         | Cumul de 1 minute pour `average(value)` |
 | `LoadAverage1m` / `LoadAverage5m` / `LoadAverage15m` | Charge moyenne | — |         |                                              |
 | `LoadAverageWithFallback` | 5 m de charge, retour à 1 m | — |         |                                              |
-| `DiskUtilization` | Disque utilisé par montage | % |         | Facette par `mountpoint` |
+| `DiskUtilization` | Disque utilisé par montage | % |         | Facet par `mountpoint` |
 | `DiskFreeBytes` | Système de fichiers racine libre | octets |         |                                              |
 | `DiskReadRate` / `DiskWriteRate` | Débit du disque | octets/s | ✔ |                                              |
 | `DiskReadOpsRate` / `DiskWriteOpsRate` | IOPS du disque | ops/s | ✔ |                                              |
@@ -1169,7 +1169,7 @@ Chaque entité traitée enveloppe une mesure OpenTelemetry avec le filtre approp
 | `NetworkIoRate` | Toutes directions et appareils confondus | octets/s | ✔ |                                              |
 | `NetworkReceiveErrorRate` / `NetworkTransmitErrorRate` | Erreurs réseau | erreurs/s | ✔ |                                              |
 | `NetworkReceivePacketRate` / `NetworkTransmitPacketRate` | Paquets | paquets/s | ✔ |                                              |
-| `ProcessCpuUtilization` | CPU par processus | % |         | Facette par `process.name` |
+| `ProcessCpuUtilization` | CPU par processus | % |         | Facet par `process.name` |
 | `ProcessMemoryUsage` | Mémoire par processus | Mo |         |                                              |
 | `JvmHeapUsed` / `JvmHeapLimit` | Tas JVM | Mo |         | Signalé par pool de mémoire |
 | `JvmThreadCount` | Threads JVM | — |         |                                              |
@@ -1177,9 +1177,9 @@ Chaque entité traitée enveloppe une mesure OpenTelemetry avec le filtre approp
 | `DispatcherRequestRate` | Requêtes HTTP du Dispatcher AEM | req/s | ✔ |                                              |
 
 >[!NOTE]
-> Les mesures de mémoire JVM sont signalées **par pool de mémoire**, donc `average(value)` sur les moyennes `JvmHeapUsed`/`JvmHeapLimit` entre les pools. Utilisez `FACET host, pool` pour obtenir une vue exacte par pool.
+> Les mesures de mémoire JVM sont signalées **par pool de mémoire**, donc `average(value)` sur les moyennes de `JvmHeapUsed` / `JvmHeapLimit` entre les pools. Utilisez `FACET host, pool` pour une vue exacte par pool.
 
-### 5.4 `SpanBreakdown` : composition préagrégée des transactions
+### 5.4 `SpanBreakdown` : composition des transactions préagrégées
 
 `SpanBreakdown` contient la composition enfant-span par minute de chaque transaction. Il est calculé à l&#39;ingestion, donc il est bon marché à interroger.
 
@@ -1190,22 +1190,22 @@ Chaque entité traitée enveloppe une mesure OpenTelemetry avec le filtre approp
 | `rootOperation` | chaîne | Nom de la transaction parent |
 | `segment` | chaîne | Nom de l’étendue enfant |
 | `callCount` | nombre | Appels de ce segment dans l’intervalle |
-| `avgDurationMs` | nombre | Durée moyenne du segment dans l’intervalle (définissez l’unité sur `ms` manuellement) |
+| `avgDurationMs` | nombre | Durée moyenne du segment dans l’intervalle (définissez manuellement l’unité sur `ms`) |
 
 [↑ Haut de la page](#top)
 
-&#x200B;# Tutoriels
+# Tutoriels
 
 ## &#x200B;6. Tutoriel 1 : Vos premières requêtes
 
 Bienvenue dans SQL. Dans ce tutoriel, vous allez écrire vos premières requêtes, contrôler la fenêtre temporelle, tracer des tendances, filtrer et regrouper les résultats et placer votre premier graphique sur un tableau de bord. Chaque étape s’appuie sur la précédente.
 
-**Dans ce tutoriel :** [Avant de commencer](#before-you-begin) · [6.1 Événements de requête](#61-query-events-with-select-from-and-limit) · [6.2 Agrégat](#62-aggregate-your-data) · [6.3 Plusieurs agrégats](#63-return-several-aggregates-at-once) · [6.4 Fenêtre temporelle](#64-set-the-time-window) · [6.5 SÉRIES TEMPORELLES](#65-plot-trends-with-timeseries) · [6.6 WHERE](#66-filter-with-where) · [6.7 FACET](#67-group-with-facet) · [6.8 Enregistrer dans un tableau de bord](#68-save-your-query-to-a-dashboard)
+**Dans ce tutoriel :** [Avant de commencer](#before-you-begin) · [6.1 Événements de requête](#61-query-events-with-select-from-and-limit) · [6.2 Agrégat](#62-aggregate-your-data) · [6.3 Plusieurs agrégats](#63-return-several-aggregates-at-once) · [6.4 Fenêtre temporelle](#64-set-the-time-window) · [6.5 SÉRIES TEMPORELLES](#65-plot-trends-with-timeseries) · [6.6 WHERE](#66-filter-with-where) · [6.7 FACET](#67-group-with-facet) · [6.8 Enregistrer sur un tableau de bord](#68-save-your-query-to-a-dashboard)
 
 ### Avant de commencer
 
 - Vous devez accéder à Observability Insights et à au moins un client qui envoie des traces ou des mesures.
-- Sélectionnez ce **client** dans le sélecteur de client. SQL ne s&#39;exécute pas lorsque **Tous les comptes** est sélectionné.
+- Select ce **client** dans le sélecteur de client. SQL ne s&#39;exécute pas lorsque **Tous les comptes** sont sélectionnés.
 - Ouvrez **Explorer** et passez à l’onglet **SQL**. Utilisez **Exécuter** (⌘/Ctrl + Entrée) après chaque requête.
 
 ### 6.1 Événements de requête avec `SELECT`, `FROM` et `LIMIT`
@@ -1216,20 +1216,20 @@ Chaque requête nécessite deux clauses : `SELECT` indique ce qu’il faut renvo
 SELECT timestamp, service, name, duration FROM Transaction
 ```
 
-Il s’agit d’une requête **événement**. Chaque ligne correspond à une requête. Sans `LIMIT`, vous obtenez jusqu’à 100 lignes. Demander moins :
+Il s’agit d’une requête d’événement ****. Chaque ligne correspond à une requête. Sans `LIMIT`, vous obtenez jusqu’à 100 lignes. Demander moins :
 
 ```sql
 SELECT timestamp, service, name, duration FROM Transaction LIMIT 10
 ```
 
-Les lignes sont triées en fonction de la première colonne, par ordre décroissant. Ainsi, si vous placez `timestamp` en premier, vous obtenez les requêtes les plus récentes en haut.
+Les lignes sont triées par première colonne, par ordre décroissant. Par conséquent, placer `timestamp` en premier vous donne les demandes les plus récentes en haut.
 
 >[!NOTE]
-> SQL n&#39;a pas de `SELECT *`. Les attributs de liste permettent de conserver des résultats petits et lisibles. Le [dictionnaire de données](#5-data-dictionary) et la saisie semi-automatique dans l’éditeur, affichent les éléments disponibles.
+> SQL n&#39;a pas de `SELECT *`. Les attributs de liste permettent de conserver des résultats petits et lisibles. Le [dictionnaire de données](#5-data-dictionary) et la saisie semi-automatique dans l’éditeur affichent les éléments disponibles.
 
 ### 6.2 Agréger vos données
 
-La plupart des tableaux de bord n’affichent pas d’événements individuels. Ils les résument. Remplacez les attributs par une **fonction d’agrégation** :
+La plupart des tableaux de bord n’affichent pas d’événements individuels. Ils les résument. Remplacez les attributs par une **fonction d&#39;agrégation** :
 
 ```sql
 SELECT count(*) FROM Transaction
@@ -1251,14 +1251,14 @@ SELECT uniqueCount(host) FROM Transaction
 
 ### 6.3 Renvoyer plusieurs agrégats à la fois
 
-Séparez les agrégats par des virgules et attribuez à chacun un nom `AS` :
+Séparez les agrégats par des virgules et attribuez à chacun un nom comportant `AS` :
 
 ```sql
 SELECT count(*) AS requests, average(duration) AS avgMs, max(duration) AS maxMs FROM Transaction
 ```
 
 >[!TIP]
-> Les alias deviennent les en-têtes de colonne et les libellés de légende, et ils sont ce que vous référencez dans `ORDER BY`. Prenez l’habitude de nommer chaque agrégat.
+> Les alias deviennent les en-têtes de colonne et les libellés de légende, et ils sont ceux que vous référencez dans `ORDER BY`. Prenez l’habitude de nommer chaque agrégat.
 
 ### 6.4 Définition de la fenêtre temporelle
 
@@ -1277,11 +1277,11 @@ SELECT count(*) AS requests FROM Transaction SINCE 2 days ago UNTIL 1 day ago
 Les unités peuvent être `second`, `minute`, `hour`, `day` ou `week`. La fenêtre ne peut pas excéder 31 jours.
 
 >[!IMPORTANT]
-> Dans **Explorer** et dans **tableaux de bord**, le **sélecteur d’heure** situé en haut de la page contrôle la fenêtre et remplace `SINCE`/`UNTIL`. Pour consulter une autre période, modifiez le sélecteur. Pour cette raison, le reste de ce guide `SINCE` exclut des requêtes de tableau de bord.
+> Dans **Explorer** et sur **les tableaux de bord**, le **sélecteur de temps** en haut de la page contrôle la fenêtre et remplace `SINCE`/`UNTIL`. Pour consulter une autre période, modifiez le sélecteur. Pour cette raison, le reste de ce guide exclut `SINCE` des requêtes de tableau de bord.
 
 ### 6.5 Tracer les tendances avec `TIMESERIES`
 
-Ajoutez des `TIMESERIES` pour transformer un nombre unique en ligne au fil du temps :
+Ajoutez `TIMESERIES` pour transformer un nombre unique en une ligne au fil du temps :
 
 ```sql
 SELECT count(*) AS requests FROM Transaction TIMESERIES AUTO
@@ -1295,13 +1295,13 @@ SELECT average(duration) AS avgMs FROM Transaction TIMESERIES 5 minutes
 
 ### 6.6 Filtrer avec `WHERE`
 
-`WHERE` ne conserve que les lignes qui vous intéressent. Compter uniquement les requêtes ayant échoué :
+`WHERE` conserve uniquement les lignes qui vous intéressent. Compter uniquement les requêtes ayant échoué :
 
 ```sql
 SELECT count(*) AS errors FROM Transaction WHERE status = 'Error'
 ```
 
-Combinez des conditions avec des `AND`, des `OR` et des parenthèses :
+Combiner des conditions avec `AND`, `OR` et des parenthèses :
 
 ```sql
 SELECT count(*) AS slowOrFailed FROM Transaction WHERE service = 'checkout' AND (status = 'Error' OR duration > 2000)
@@ -1314,17 +1314,17 @@ SELECT count(*) AS contentRequests FROM Transaction WHERE urlPath LIKE '/content
 ```
 
 >[!NOTE]
-> Les valeurs de chaîne respectent la casse et utilisent des guillemets simples : `'Error'`, pas `"Error"` ni `'error'`. Remplacez `checkout` par un service de votre client. L’étape suivante indique comment les répertorier.
+> Les valeurs de chaîne respectent la casse et utilisent des guillemets simples : `'Error'`, et non `"Error"` ou `'error'`. Remplacez `checkout` par un service de votre client. L’étape suivante indique comment les répertorier.
 
-### 6.7 Regrouper avec des `FACET`
+### 6.7 Regrouper avec `FACET`
 
-`FACET` groupe les résultats, comme les `GROUP BY` de SQL. Répertoriez vos services et le niveau d’occupation de chacun :
+`FACET` groupe les résultats, comme celui de SQL `GROUP BY`. Répertoriez vos services et le niveau d’occupation de chacun :
 
 ```sql
 SELECT count(*) AS requests FROM Transaction FACET service
 ```
 
-Une requête à facettes renvoie les 10 premiers groupes par défaut. Utilisez `LIMIT` pour en savoir plus :
+Une requête à facettes renvoie les 10 premiers groupes par défaut. Utiliser `LIMIT` pour en savoir plus :
 
 ```sql
 SELECT count(*) AS requests, average(duration) AS avgMs FROM Transaction FACET service LIMIT 50
@@ -1336,22 +1336,22 @@ Combinez `FACET` et `TIMESERIES` pour obtenir une ligne par groupe :
 SELECT count(*) AS requests FROM Transaction FACET service TIMESERIES AUTO LIMIT 5
 ```
 
-Ici, `LIMIT 5` garde les cinq séries les plus occupées.
+Ici, `LIMIT 5` conserve les cinq séries les plus occupées.
 
 ### 6.8 Enregistrer votre requête dans un tableau de bord
 
 1. Ouvrez **Tableaux de bord → Créer un tableau de bord → Créez un tableau de bord personnalisé** et nommez-le _Mon premier tableau de bord_.
 2. Cliquez sur **Ajouter un widget**, choisissez **Requête unique** et basculez le bouton (bascule) sur **SQL**.
-3. Collez la requête à partir de l’étape 6.7 et cliquez sur **Exécuter la requête**.
+3. Collez la requête de l’étape 6.7 et cliquez sur **Exécuter la requête**.
 4. Définissez le **Titre** sur _Demandes par service_ et choisissez le type de graphique **Ligne**.
-5. Cliquez sur **Enregistrer le widget**, puis **Enregistrer** dans la barre supérieure.
+5. Cliquez sur **Enregistrer le widget**, puis sur **Enregistrer** dans la barre supérieure.
 
 Vous avez créé votre premier tableau de bord.
 
 ### Prochaines étapes
 
-- [Tutoriel 2 : contrôler vos données](#7-tutorial-2-control-your-data) couvre les valeurs uniques, les pourcentages, les centiles, les caractères génériques et le tri.
-- La [référence SQL](#4-SQL-reference) contient toutes les clauses et fonctions.
+- [Tutoriel 2 : le contrôle de vos données](#7-tutorial-2-control-your-data) couvre les valeurs uniques, les pourcentages, les centiles, les caractères génériques et le tri.
+- La référence [SQL](#4-SQL-reference) comporte toutes les clauses et fonctions.
 
 [↑ Haut de la page](#top)
 
@@ -1359,7 +1359,7 @@ Vous avez créé votre premier tableau de bord.
 
 Dans ce tutoriel, vous découvrirez les fonctions et les clauses qui transforment les décomptes bruts en réponses : décomptes distincts, dernières valeurs, pourcentages, centiles, caractères génériques, tri et regroupement multidimensionnel.
 
-**Dans ce tutoriel :** [7.1 uniqueCount](#71-count-distinct-values-with-uniquecount) · [7.2 au plus tard/au plus tôt](#72-find-the-latest-and-earliest-values) · [7.3 pourcentage](#73-calculate-percentages) · [7.4 percentile](#74-understand-latency-with-percentile) · [7.5 Libellés](#75-make-results-readable-with-labels) · [7.6 Caractères génériques et listes](#76-match-patterns-and-lists) · [7.7 Tri](#77-sort-and-rank-with-order-by) · [7.8 Facettes multiples](#78-group-by-several-attributes) · [7.9 Fenêtres passées](#79-look-at-a-past-window)
+**Dans ce tutoriel :** [7.1 uniqueCount](#71-count-distinct-values-with-uniquecount) · [7.2 au plus tard/au plus tôt](#72-find-the-latest-and-earliest-values) · [7.3 pourcentage](#73-calculate-percentages) · [7.4 percentile](#74-understand-latency-with-percentile) · [7.5 libellés](#75-make-results-readable-with-labels) · [7.6 caractères génériques et listes](#76-match-patterns-and-lists) · [7.7 tri](#77-sort-and-rank-with-order-by) · [7.8 facettes multiples](#78-group-by-several-attributes) · [7.9 Fenêtres passées](#79-look-at-a-past-window)
 
 ### 7.1 Compter les valeurs distinctes avec `uniqueCount`
 
@@ -1369,7 +1369,7 @@ Combien d’hôtes et de traces distinctes chaque service possède-t-il ?
 SELECT uniqueCount(host) AS hosts, uniqueCount(traceId) AS traces FROM Transaction FACET service
 ```
 
-`uniqueCount` est exact, pas une estimation.
+`uniqueCount` est exact, il ne s&#39;agit pas d&#39;une estimation.
 
 Pour **répertorier** les valeurs distinctes elles-mêmes (ce que NRQL appelle `uniques()`), facettez sur l’attribut :
 
@@ -1418,11 +1418,11 @@ SELECT percentile(duration, 50) AS p50, percentile(duration, 95) AS p95, percent
 ```
 
 >[!TIP]
-> p50, p95 et p99 de `Transaction.duration` sont servis à partir de rollups sur de longues fenêtres, de sorte qu&#39;ils restent rapides pour des vues hebdomadaires.
+> p50, p95 et p99 sur `Transaction.duration` sont diffusés par cumul sur de longues fenêtres, ils restent donc rapides pour les vues hebdomadaires.
 
 ### 7.5 Rendre les résultats lisibles avec les étiquettes
 
-Utilisez des `AS` avec des guillemets simples pour les libellés contenant des espaces :
+Utilisez `AS` avec des guillemets simples pour les libellés contenant des espaces :
 
 ```sql
 SELECT count(*) AS 'Requests', percentile(duration, 95) AS 'p95 (ms)' FROM Transaction FACET service
@@ -1445,16 +1445,16 @@ Exclure les ressources statiques avec `NOT LIKE` :
 SELECT count(*) AS requests FROM Transaction WHERE urlPath NOT LIKE '%.js' AND urlPath NOT LIKE '%.css' AND urlPath NOT LIKE '%.png' FACET urlPath LIMIT 20
 ```
 
-Correspondance avec une liste comportant `IN` et `NOT IN` (jusqu’à 100 valeurs) :
+Faire correspondre à une liste avec `IN` et `NOT IN` (jusqu&#39;à 100 valeurs) :
 
 ```sql
 SELECT count(*) AS requests FROM Transaction WHERE http.method IN ('POST', 'PUT', 'DELETE') FACET service
 ```
 
 >[!NOTE]
-> SQL n&#39;a pas d&#39;expressions régulières (`RLIKE`). Combinez des modèles de `LIKE` avec des `OR` ou utilisez des `IN`.
+> SQL ne comporte aucune expression régulière (`RLIKE`). Combinez `LIKE` modèles avec `OR` ou utilisez `IN`.
 
-### 7.7 Trier et classer par `ORDER BY`
+### 7.7 Trier et classer avec `ORDER BY`
 
 Par défaut, les résultats à facettes sont triés selon le premier agrégat. Utilisez `ORDER BY` pour établir un classement selon autre chose, par exemple les opérations les plus lentes par p95 :
 
@@ -1469,11 +1469,11 @@ SELECT count(*) AS requests FROM Transaction FACET service ORDER BY requests ASC
 ```
 
 >[!TIP]
-> Il n&#39;y a pas de `HAVING`. Pour rechercher uniquement les opérations « occupées », classez par `requests` et conservez le N premiers ou ajoutez une `WHERE` qui supprime le bruit (par exemple `WHERE http.method != 'OPTIONS'`).
+> Il n&#39;y a pas de `HAVING`. Pour rechercher uniquement les opérations « occupées », classez par `requests` et conservez le N premiers ou ajoutez un `WHERE` qui supprime le bruit (par exemple `WHERE http.method != 'OPTIONS'`).
 
 ### 7.8 Regrouper par plusieurs attributs
 
-`FACET` accepte jusqu’à cinq attributs. Chaque combinaison devient une ligne ou une série :
+`FACET` accepte jusqu&#39;à cinq attributs. Chaque combinaison devient une ligne ou une série :
 
 ```sql
 SELECT count(*) AS requests FROM Transaction WHERE http.statusCode >= 400 FACET service, http.method, http.statusCode LIMIT 30
@@ -1481,7 +1481,7 @@ SELECT count(*) AS requests FROM Transaction WHERE http.statusCode >= 400 FACET 
 
 ### 7.9 Regarder une fenêtre passée
 
-Il n&#39;y a pas de `COMPARE WITH`. Dans les tableaux de bord et dans Explorer, modifiez le **sélecteur d’heure**. Lorsque vous appelez l’API sans plage explicite, `SINCE … UNTIL …` vous donne une fenêtre passée :
+Il n&#39;y a pas de `COMPARE WITH`. Dans les tableaux de bord et dans Explorer, modifiez le **sélecteur de temps**. Lorsque vous appelez l’API sans plage explicite, `SINCE … UNTIL …` vous donne une fenêtre passée :
 
 ```sql
 SELECT count(*) AS lastWeekSameHour FROM Transaction SINCE 169 hours ago UNTIL 168 hours ago
@@ -1497,11 +1497,11 @@ SELECT count(*) AS lastWeekSameHour FROM Transaction SINCE 169 hours ago UNTIL 1
 
 Dans ce tutoriel, vous allez créer les composants d’un tableau de bord de niveau production : scores d’expérience utilisateur, taux de compteur, regroupement des cas, histogrammes, mosaïques d’indicateurs clés de performance avec seuils, sections, widgets de formule et variables.
 
-**Dans ce tutoriel :** [8.1 apdex](#81-score-user-experience-with-apdex) · [8.2 taux](#82-turn-counters-into-rates-with-rate) · [8.3 Cas](#83-group-values-into-cases-with-filter) · [8.4 Histogrammes](#84-build-a-latency-histogram) · [8.5 IPC tuiles et sections](#85-build-kpi-tiles-and-sections) · [8.6 Formules](#86-combine-queries-with-formula-widgets) · [8.7 Variables](#87-make-dashboards-reusable-with-variables) · [8.8 Assemblez-le](#88-put-it-together)
+**Dans ce tutoriel :** [8.1 apdex](#81-score-user-experience-with-apdex) · [8.2 taux](#82-turn-counters-into-rates-with-rate) · [8.3 Cas](#83-group-values-into-cases-with-filter) · [8.4 Histogrammes](#84-build-a-latency-histogram) · [8.5 mosaïques et sections d’indicateurs de performance clés](#85-build-kpi-tiles-and-sections) · [8.6 Formules](#86-combine-queries-with-formula-widgets) · [8.7 Variables](#87-make-dashboards-reusable-with-variables) · [8.8.8 Assemblez-les](#88-put-it-together)
 
 ### 8.1 Noter l’expérience utilisateur avec `apdex`
 
-Apdex transforme la latence et les erreurs en un score compris entre 0 et 1. Avec un seuil de 500 ms, une requête est _satisfaite_ inférieure ou égale à 500 ms, _tolérée_ jusqu’à 2 000 ms et _frustrée_ supérieure à ce **ou en cas d’échec** :
+Apdex transforme la latence et les erreurs en un score compris entre 0 et 1. Avec un seuil de 500 ms, une requête est _satisfaite_ à ou en dessous de 500 ms, _tolérant_ jusqu&#39;à 2 000 ms et _frustrée_ au-dessus de ce **ou en cas d&#39;échec** :
 
 ```sql
 SELECT apdex(duration, 500) AS apdex FROM Transaction
@@ -1513,11 +1513,11 @@ Tendance par service :
 SELECT apdex(duration, 500) AS apdex FROM Transaction FACET service TIMESERIES AUTO LIMIT 8
 ```
 
-Insérez-le dans un widget **Nombre** avec des seuils `0 → Red`, `0.7 → Amber` et `0.85 → Green`. Le groupe qui correspond le mieux gagne, donc les scores bas restent rouges.
+Placez-le dans un widget **Number** avec les seuils `0 → Red`, `0.7 → Amber`, `0.85 → Green`. Le groupe qui correspond le mieux gagne, donc les scores bas restent rouges.
 
 ### 8.2 Transformer les compteurs en taux avec `rate`
 
-Les entités de compteur (✔ dans le [dictionnaire de données](#53-curated-metric-entities)) stockent des totaux toujours croissants. `rate(value)` les convertit en valeurs par seconde. Elle a besoin d’`TIMESERIES` et doit être le seul agrégat :
+Les entités de compteur (✔ dans le [dictionnaire de données](#53-curated-metric-entities)) stockent des totaux toujours croissants. `rate(value)` les convertit en valeurs par seconde. Il a besoin de `TIMESERIES`, et il doit s&#39;agir du seul agrégat :
 
 ```sql
 SELECT rate(value) AS rxBytesPerSec FROM NetworkReceiveRate FACET host TIMESERIES AUTO
@@ -1528,7 +1528,7 @@ SELECT rate(value) AS writeBytesPerSec FROM DiskWriteRate FACET host, device TIM
 ```
 
 >[!WARNING]
-> Toujours facettiser les `rate()` par `host` (et par `device` pour les disques) ou les filtrer sur un hôte. Sans cela, les lectures des différents hôtes se mélangent et le résultat est dénué de sens.
+> Facettez toujours `rate()` par `host` (et par `device` pour les disques) ou filtrez sur un hôte. Sans cela, les lectures des différents hôtes se mélangent et le résultat est dénué de sens.
 
 Pour obtenir un taux de **requête** à partir des traces, comptez plutôt les requêtes dans des intervalles fixes. Cela donne des requêtes par minute :
 
@@ -1538,7 +1538,7 @@ SELECT count(*) AS requestsPerMinute FROM Transaction TIMESERIES 1 minute
 
 ### 8.3 Regrouper les valeurs en cas avec `FILTER`
 
-La `FACET CASES` de NRQL regroupe les lignes dans des compartiments nommés. Dans SQL, écrivez une colonne `FILTER` par cas. Voici les classes de statut par service :
+`FACET CASES` de NRQL regroupe les lignes dans des compartiments nommés. Dans SQL, écrivez une colonne `FILTER` par cas. Voici les classes de statut par service :
 
 ```sql
 SELECT count(*) FILTER (WHERE http.statusCode < 400) AS ok, count(*) FILTER (WHERE http.statusCode >= 400 AND http.statusCode < 500) AS clientErrors, count(*) FILTER (WHERE http.statusCode >= 500) AS serverErrors FROM Transaction FACET service LIMIT 20
@@ -1552,19 +1552,19 @@ SELECT count(*) FILTER (WHERE urlPath LIKE '/content/%') AS pages, count(*) FILT
 
 ### 8.4 Création d’un histogramme de latence
 
-SQL n&#39;a pas de fonction `histogram()`. Créez vous-même les compartiments avec des `FILTER` et effectuez le rendu du résultat sous la forme d’un widget **Barre** ou **Tableau** :
+SQL n&#39;a pas de fonction `histogram()`. Créez vous-même les compartiments avec `FILTER` et effectuez le rendu du résultat sous la forme d’un widget **Barre** ou **Tableau** :
 
 ```sql
 SELECT count(*) FILTER (WHERE duration <= 100) AS 'le 100ms', count(*) FILTER (WHERE duration > 100 AND duration <= 250) AS '100-250ms', count(*) FILTER (WHERE duration > 250 AND duration <= 500) AS '250-500ms', count(*) FILTER (WHERE duration > 500 AND duration <= 1000) AS '0.5-1s', count(*) FILTER (WHERE duration > 1000 AND duration <= 2000) AS '1-2s', count(*) FILTER (WHERE duration > 2000) AS 'over 2s' FROM Transaction
 ```
 
-Ajoutez des `FACET service` pour comparer les distributions de plusieurs services côte à côte.
+Ajoutez `FACET service` pour comparer les distributions de plusieurs services côte à côte.
 
 ### 8.5 Créer des mosaïques et des sections d’indicateurs de performance clés
 
 Un bon tableau de bord commence par une ligne de mosaïques d’indicateurs clés de performance, puis regroupe les graphiques de détails en sections.
 
-1. Ajoutez quatre widgets **Nombre** de 3 colonnes chacun :
+1. Ajoutez quatre widgets **Number**, chacun d’une largeur de 3 colonnes :
 
    | Titre | Requête | Unité | Seuils |
    | -------- | --------------------------------------------------------------------------- | ---- | ---------------------------------------- |
@@ -1573,27 +1573,27 @@ Un bon tableau de bord commence par une ligne de mosaïques d’indicateurs clé
    | p95 | `SELECT percentile(duration, 95) AS p95 FROM Transaction` | `ms` | `0 → Green`, `800 → Amber`, `2000 → Red` |
    | Apdex | `SELECT apdex(duration, 500) AS apdex FROM Transaction` |      | `0 → Red`, `0.7 → Amber`, `0.85 → Green` |
 
-2. Ajoutez un widget **Texte**, cochez la case _En-tête de section_, puis appelez-le **LATENCE**. Ajoutez des graphiques de latence en dessous.
+2. Ajoutez un widget **Texte**, cochez _En faire un en-tête de section_ et l’appeler **LATENCE**. Ajoutez des graphiques de latence en dessous.
 3. Ajoutez un autre en-tête de section, **ERREURS**, suivi de graphiques d’erreurs. Réduisez une section avec son chevron pour mettre l’accent sur l’autre.
-4. Utilisez **onglets** pour différentes audiences, par exemple _Présentation_, _AEM_, _Infrastructure_. Seul l&#39;onglet visible exécute ses requêtes.
+4. Utilisez les **onglets** pour différentes audiences, par exemple _Présentation_, _AEM_, _Infrastructure_. Seul l&#39;onglet visible exécute ses requêtes.
 
 ### 8.6 Combiner des requêtes avec des widgets de formule
 
-SQL ne peut pas faire de maths dans `SELECT` et n&#39;a pas de sous-requêtes. **Les widgets de formule** comblent ce vide : ils exécutent 2 à 6 requêtes nommées et combinent leurs résultats avec des `+ - * / ( )`.
+SQL ne peut pas faire de maths dans `SELECT` et n&#39;a pas de sous-requêtes. **Les widgets de formule** comblent cet écart : ils exécutent 2 à 6 requêtes nommées et combinent leurs résultats avec `+ - * / ( )`.
 
 **Exemple : requêtes par hôte au fil du temps** (formule, ligne)
 
-1. **Ajouter un widget → une formule**.
-2. Nommez la première `requests` de requête et la seconde `hosts`.
+1. **Ajouter un widget → Formule**.
+2. Nommez la première requête `requests` et la seconde `hosts`.
 3. Saisissez les requêtes et la formule, puis cliquez sur **Exécuter la formule**.
 
-`requests` de requête :
+Requête `requests`:
 
 ```sql
 SELECT count(*) AS v FROM Transaction TIMESERIES AUTO
 ```
 
-`hosts` de requête :
+Requête `hosts`:
 
 ```sql
 SELECT uniqueCount(host) AS v FROM Transaction TIMESERIES AUTO
@@ -1605,15 +1605,15 @@ Formule :
 requests / hosts
 ```
 
-**Exemple : part de temps passé dans la base de données** (Formule, Nombre, `%` unitaires)
+**Exemple : partage du temps passé dans la base de données** (formule, nombre, unité `%`)
 
-`db` de requête :
+Requête `db`:
 
 ```sql
 SELECT sum(duration) AS v FROM Span WHERE db.system != ''
 ```
 
-`server` de requête :
+Requête `server`:
 
 ```sql
 SELECT sum(duration) AS v FROM Transaction
@@ -1629,38 +1629,38 @@ Règles pour les requêtes de formule :
 
 | Règle | Détails |
 | --------------- | -------------------------------------------------------------------------------------------------------------------- |
-| leur nom ; | Lettres, chiffres et `_`, commençant par une lettre ou un `_` ; jusqu’à 40 caractères ; unique |
-| Expression | `+ - * / ( )`, nombres et noms de requête ; jusqu’à 500 caractères |
-| Même forme | Toutes les requêtes sont des totaux simples (Nombre), **ou** toutes sont `TIMESERIES` avec la **même taille de compartiment** (Ligne / Zone / Barre) |
-| Une mesure chacune | Chaque requête renvoie exactement un agrégat et aucune `FACET` |
-| Données manquantes | Une valeur manquante ou une division par zéro génère un point vide, jamais `Infinity` ni `NaN` |
+| leur nom ; | Lettres, chiffres et `_`, commençant par une lettre ou `_` ; jusqu&#39;à 40 caractères ; unique |
+| Expression | `+ - * / ( )`, nombres et noms de requête ; jusqu&#39;à 500 caractères |
+| Même forme | Toutes les requêtes sont des totaux simples (nombre), **ou** toutes sont `TIMESERIES` avec **la même taille de compartiment** (Ligne/Zone/Barre) |
+| Une mesure chacune | Chaque requête renvoie exactement un agrégat et aucun `FACET` |
+| Données manquantes | Une valeur manquante ou une division par zéro génère un point vide, jamais `Infinity` ou `NaN` |
 
 >[!TIP]
-> Utilisez des `TIMESERIES AUTO` dans chaque requête d’une formule de série temporelle. Comme les requêtes partagent une fenêtre, elles sont toujours résolues sur la même taille de compartiment.
+> Utilisez `TIMESERIES AUTO` dans chaque requête d’une formule de série temporelle. Comme les requêtes partagent une fenêtre, elles sont toujours résolues sur la même taille de compartiment.
 
 ### 8.7 Rendre les tableaux de bord réutilisables avec des variables
 
 Les variables permettent à un tableau de bord de servir plusieurs services, niveaux ou seuils. Chaque variable est un sélecteur dans la barre des variables. Référencez-le en tant que `{{name}}` dans les titres de widget et les widgets de texte (et, une fois la limitation ci-dessous corrigée, dans le code SQL du widget).
 
-**Créez une variable** (_org et super admins_) : cliquez sur **+ Variable**.
+**Créez une variable** (_org et super administrateurs_) : cliquez sur **+ Variable**.
 
 | Champ | Remarques |
 | ----------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **Nom** | Lettres, chiffres et `_`, en commençant par une lettre ou un `_`. Doit être unique. Utilisé comme `{{name}}`. |
+| **Nom** | Lettres, chiffres et `_`, commençant par une lettre ou `_`. Doit être unique. Utilisé comme `{{name}}`. |
 | **Libellé** | Affichage du sélecteur (facultatif). |
-| **Type** | **Liste personnalisée** (une valeur par ligne), **À partir d’une requête** (une requête SQL avec un seul `FACET` ; ses valeurs distinctes deviennent des options) ou **Zone de texte** (texte libre). |
+| **Type** | **Liste personnalisée** (une valeur par ligne), **À partir d&#39;une requête** (une requête SQL avec un `FACET` ; ses valeurs distinctes deviennent des options), ou **Zone de texte** (texte libre). |
 | **Autoriser la sélection de plusieurs valeurs** | Se développe en liste séparée par des virgules. Utilisez-le avec `IN (…)`. |
-| **Les valeurs sont des nombres** | Injecte les valeurs sans guillemet (`500` au lieu de `'500'`). |
+| **Les valeurs sont des nombres** | Injecte des valeurs non citées (`500` au lieu de `'500'`). |
 
-**Comment fonctionne la substitution**
+**Fonctionnement de la substitution**
 
 | Sélection | `{{svc}}` devient |
 | ---------------------------------- | ------------------------------------------------------- |
-| `checkout` à chaîne unique | `'checkout'` |
+| Chaîne unique `checkout` | `'checkout'` |
 | Valeurs multiples `checkout`, `cart` | `'checkout', 'cart'` |
 | Nombre `500` | `500` |
-| Valeur contenant des `'` | placée dans une séquence d’échappement `''` |
-| Aucune sélection | Le widget attend et affiche _Sélectionnez une valeur pour{{svc}}_ |
+| Valeur contenant `'` | PLACÉ dans une séquence d&#39;échappement en tant que `''` |
+| Aucune sélection | Le widget attend et affiche _Select une valeur pour{{svc}}_ |
 
 ```text
 WHERE service = {{svc}}            single select
@@ -1668,7 +1668,7 @@ WHERE service IN ({{svc}})         multiple select
 WHERE duration > {{slowMs}}        numeric text box
 ```
 
-Pour une variable pilotée par une requête, **ajoutez toujours une`LIMIT`**. Une requête à facettes renvoie uniquement les 10 premières valeurs par défaut. Vous y trouverez jusqu’à 200 services :
+Pour une variable pilotée par une requête, **ajoutez toujours un`LIMIT`**. Une requête à facettes renvoie uniquement les 10 premières valeurs par défaut. Vous y trouverez jusqu’à 200 services :
 
 ```sql
 SELECT count(*) FROM Transaction FACET service LIMIT 200
@@ -1677,20 +1677,20 @@ SELECT count(*) FROM Transaction FACET service LIMIT 200
 Les options sont actualisées lorsque le client ou le sélecteur d’heure change et sont triées par ordre alphabétique. Lorsque la sélection en cours n’est plus valide, la première valeur (sélection unique) ou toutes les valeurs (sélection multiple) sont automatiquement sélectionnées. La requête d’une variable ne peut pas référencer d’autres variables.
 
 >[!WARNING]
-> **Limitation actuelle de build.** La substitution se produit dans la grille du tableau de bord, mais l’aperçu **Ajouter un widget** et le contrôle d’enregistrement côté serveur **server-side save check** reçoivent le jeton de `{{name}}` brut et le rejettent avec `Unexpected character '{'`. En pratique :
+> **Limitation de build actuelle.** La substitution se produit dans la grille du tableau de bord, mais l’aperçu **Ajouter un widget** et le contrôle d’enregistrement côté serveur **3} reçoivent le jeton `{{name}}` brut et le rejettent avec `Unexpected character '{'`.** En pratique :
 >
-> - `{{variables}}` dans les widgets **titres de widget** et **texte** fonctionnent de bout en bout.
-> - `{{variables}}` à l’intérieur du **widget SQL** le rendu est correct après une **importation**, mais le tableau de bord ne peut pas être **enregistré** tant que de tels widgets existent.
+> - `{{variables}}` dans **titres de widgets** et **widgets de texte** fonctionnent de bout en bout.
+> - `{{variables}}` dans le **widget SQL** s’affiche correctement après une **importation**, mais le tableau de bord ne peut pas être **enregistré** tant que de tels widgets existent.
 >
 > Tant que ce problème n’est pas résolu, créez des widgets par contexte avec des filtres littéraux (par exemple, `WHERE service = 'checkout'`) et utilisez **Dupliquer** pour les cloner.
 
 ### 8.8 Assemblez
 
-Chaque bloc de création est désormais utilisé dans les [plans directeurs de tableau de bord](#11-dashboard-blueprints) : mosaïques d’indicateurs clés de performance avec seuils, sections, centiles, index, taux, colonnes de cas, histogrammes, formules et variables. Les plans directeurs montrent comment les combiner dans des tableaux de bord complets de signal d’or, de tri d’erreurs, d’AEM, d’infrastructure et JVM.
+Chaque bloc de création est désormais utilisé dans les [plans directeurs de tableaux de bord](#11-dashboard-blueprints) : mosaïques d’indicateurs de performance clés avec seuils, sections, centiles, Apdex, taux, colonnes de cas, histogrammes, formules et variables. Les plans directeurs montrent comment les combiner dans des tableaux de bord complets de signal d’or, de tri d’erreurs, d’AEM, d’infrastructure et JVM.
 
 ### Prochaines étapes
 
-- [Tutoriel 4 : fonctions avancées](#9-tutorial-4-advanced-functions) couvre les `stddev`, `derivative`, `latest` de classement, `percentOfTotal`, composition d’étendue et découverte de mesures.
+- [Tutoriel 4 : les fonctions avancées](#9-tutorial-4-advanced-functions) couvrent `stddev`, `derivative`, les `latest` classés, `percentOfTotal`, la composition d’étendue et la découverte de mesures.
 
 [↑ Haut de la page](#top)
 
@@ -1698,9 +1698,9 @@ Chaque bloc de création est désormais utilisé dans les [plans directeurs de t
 
 Ce tutoriel couvre les fonctions et les entités qui alimentent des investigations plus approfondies : la variabilité, la croissance, les recherches du « pire exemple », la part du total, la composition des transactions et les mesures arbitraires OpenTelemetry.
 
-**Dans ce tutoriel :** [9.1 stddev](#91-measure-consistency-with-stddev) · [9.2 dérivée](#92-spot-growth-with-derivative) · [9.3 Classée en dernier](#93-find-the-worst-example-with-ranked-latest) · [9.4 pourcentOfTotal](#94-find-where-time-goes-with-percentoftotal) · [9.5 SpanBreakdown](#95-break-down-transactions-with-spanbreakdown) · [9.6 N’importe quelle mesure](#96-discover-and-query-any-metric) · [9.7 Choisissez l’entité](#97-choose-the-right-trace-entity) · [9.8 Agrégation imbriquée](#98-work-around-nested-aggregation)
+**Dans ce tutoriel :** [9.1 stddev](#91-measure-consistency-with-stddev) · [9.2 dérivé](#92-spot-growth-with-derivative) · [9.3 Classé en dernier](#93-find-the-worst-example-with-ranked-latest) · [9.4 percentOfTotal](#94-find-where-time-goes-with-percentoftotal) · [9.5 SpanBreakdown](#95-break-down-transactions-with-spanbreakdown) · [9.6 Toute mesure](#96-discover-and-query-any-metric) · [9.7 Choisissez l’entité](#97-choose-the-right-trace-entity) · [9.8 Agrégation imbriquée](#98-work-around-nested-aggregation)
 
-### 9.1 Mesurer la cohérence avec les `stddev`
+### 9.1 Cohérence des mesures avec `stddev`
 
 Deux opérations peuvent partager une moyenne et se comporter très différemment. L’écart type indique l’ampleur de la latence :
 
@@ -1718,11 +1718,11 @@ Un écart type supérieur à la moyenne indique une opération avec des requête
 SELECT derivative(value) AS heapMBPerSec FROM JvmHeapUsed FACET host TIMESERIES 5 minutes
 ```
 
-Une ligne positive soutenue signifie une croissance. Les valeurs négatives signifient que la jauge est en train de tomber (par exemple, après le nettoyage). Comme `rate`, `derivative` a besoin de `TIMESERIES` et doit être le seul agrégat.
+Une ligne positive soutenue signifie une croissance. Les valeurs négatives signifient que la jauge est en train de tomber (par exemple, après le nettoyage). Comme `rate`, `derivative` nécessite `TIMESERIES` et doit être le seul agrégat.
 
-### 9.3 Trouver le pire exemple avec des `latest` classés
+### 9.3 Trouver le pire exemple avec le classement `latest`
 
-Le deuxième argument de `latest` et `earliest` remplace « le plus récent » par « le plus élevé par cet attribut ». `latest(traceId, duration)` renvoie l’ID de trace de la requête la plus lente, afin que vous puissiez le coller dans la recherche de trace :
+Le deuxième argument de `latest` et `earliest` change « le plus récent » en « le plus élevé par cet attribut ». `latest(traceId, duration)` renvoie l’ID de trace de la requête la plus lente, afin que vous puissiez le coller dans la recherche de trace :
 
 ```sql
 SELECT count(*) AS requests, max(duration) AS slowestMs, latest(traceId, duration) AS slowestTrace, latest(urlPath, duration) AS slowestPath FROM Transaction FACET name ORDER BY slowestMs DESC LIMIT 15
@@ -1738,11 +1738,11 @@ Utilisez `earliest(traceId, duration)` pour récupérer l’exemple le plus rapi
 SELECT count(*) AS requests, sum(duration) AS totalMs, percentOfTotal(duration) AS shareOfServerTime FROM Transaction FACET name LIMIT 15
 ```
 
-`percentOfTotal` ne peut pas être combiné avec `TIMESERIES`.
+Impossible de combiner `percentOfTotal` avec `TIMESERIES`.
 
-### 9.5 Ventiler les transactions avec `SpanBreakdown`
+### 9.5 Répartir les transactions avec `SpanBreakdown`
 
-`SpanBreakdown` est préagrégé lors de l’ingestion. Il enregistre dans quelle opération enfant (`segment`) chaque transaction (`rootOperation`) passe du temps, minute par minute. Il répond « À quoi sert ce point d’entrée ? » bon marché :
+`SpanBreakdown` est préagrégé lors de l’ingestion. Il enregistre les opérations enfants (`segment`) dans lesquelles chaque transaction (`rootOperation`) passe du temps, minute par minute. Il répond « À quoi sert ce point d’entrée ? » bon marché :
 
 ```sql
 SELECT sum(callCount) AS calls, average(avgDurationMs) AS avgMs FROM SpanBreakdown WHERE rootOperation LIKE '%GET%' FACET rootOperation, segment LIMIT 25
@@ -1755,11 +1755,11 @@ SELECT average(avgDurationMs) AS avgMs FROM SpanBreakdown FACET segment TIMESERI
 ```
 
 >[!NOTE]
-> `avgDurationMs` n’est pas automatiquement balisé avec une unité. Définissez le widget **Unit** sur `ms`.
+> `avgDurationMs` n&#39;est pas balisé automatiquement avec une unité. Définissez le widget **Unit** sur `ms`.
 
 ### 9.6 Découvrir et interroger n’importe quelle mesure
 
-SQL n&#39;a ni `keyset()` ni `SHOW EVENT TYPES`. Au lieu de cela, répertoriez chaque mesure qui génère des rapports, ainsi que son unité et sa dernière valeur :
+SQL n&#39;a pas de `keyset()` ou `SHOW EVENT TYPES`. Au lieu de cela, répertoriez chaque mesure qui génère des rapports, ainsi que son unité et sa dernière valeur :
 
 ```sql
 SELECT count(*) AS samples, latest(value) AS latestValue FROM MetricGauge FACET metric, unit LIMIT 200
@@ -1775,7 +1775,7 @@ Interrogez ensuite une mesure par nom. Par exemple, la mémoire JVM utilisée, p
 SELECT latest(value) AS bytesUsed FROM MetricSum WHERE metric = 'jvm.memory.used' FACET host, pool LIMIT 50
 ```
 
-Pour voir quels **attributs d’étendue** sont renseignés pour chaque service, comptez les valeurs non vides :
+Pour voir quels **attributs d&#39;étendue** sont renseignés pour chaque service, comptez les valeurs non vides :
 
 ```sql
 SELECT count(*) FILTER (WHERE http.route != '') AS withRoute, count(*) FILTER (WHERE db.system != '') AS dbCalls, count(*) FILTER (WHERE peer.service != '') AS withPeer, count(*) FILTER (WHERE error.type != '') AS withErrorType FROM Span FACET service LIMIT 50
@@ -1789,7 +1789,7 @@ SELECT count(*) FILTER (WHERE http.route != '') AS withRoute, count(*) FILTER (W
 | Utiliser | Quand vous voulez | Exemple |
 | ------------- | ------------------------------------------------------------------------------------------- | --------------------------------- |
 | `Transaction` | KPI des requêtes HTTP/RPC entrantes (débit, latence, erreurs, Index). Cumul accéléré. | Signaux d’or |
-| `AppRequest` | Les mêmes KPI, **y compris les consommateurs de messages** (Kafka et similaires) | Services pilotés par les événements |
+| `AppRequest` | Mêmes KPI, **y compris les consommateurs de messages** (Kafka et similaires) | Services pilotés par les événements |
 | `Span` | Tout ce qui se trouve sous la requête : HTTP sortant, BD, messagerie, AEM Sling/JCR/JSP, plages internes | Analyse des dépendances et des chemins de code |
 
 Comptez chaque type d’étendue pour voir ce qui est instrumenté :
@@ -1813,7 +1813,7 @@ NRQL vous permet d’agréger un agrégat avec une sous-requête, par exemple «
 | Valeur par groupe, puis classement des groupes | `FACET group` + `ORDER BY alias` + `LIMIT` |
 | Un ratio de deux agrégats | [Widget de formule](#86-combine-queries-with-formula-widgets) |
 | Valeur par hôte, puis « pire hôte » | `FACET host ORDER BY alias DESC LIMIT 1` |
-| Moyenne par hôte dans le temps | `FACET host TIMESERIES AUTO` et lisez la série |
+| Moyenne par hôte dans le temps | `FACET host TIMESERIES AUTO`, et lire la série |
 
 Exemple : le pire hôte par p95 :
 
@@ -1823,12 +1823,12 @@ SELECT percentile(duration, 95) AS p95 FROM Transaction FACET host ORDER BY p95 
 
 ### Prochaines étapes
 
-- Parcourez le [livre de cookie des requêtes](#10-query-cookbook) pour obtenir des requêtes prêtes à l’emploi.
+- Parcourez le [guide de requêtes](#10-query-cookbook) pour obtenir des requêtes prêtes à l’emploi.
 - Créez un tableau complet à partir des [plans directeurs de tableau de bord](#11-dashboard-blueprints).
 
 [↑ Haut de la page](#top)
 
-&#x200B;# Exemples
+# Exemples
 
 ## &#x200B;10. Demander le guide pas à pas
 
@@ -1847,7 +1847,7 @@ Le guide pas à pas est une bibliothèque de requêtes prêtes à l’emploi, re
 SELECT count(*) AS requests, uniqueCount(host) AS hosts FROM Transaction FACET service LIMIT 200
 ```
 
-**Tableau** — quels sont les hôtes/niveaux :
+**Tableau** — quels hôtes/niveaux existent :
 
 ```sql
 SELECT count(*) AS requests FROM Transaction FACET hostTierPrefix, host LIMIT 200
@@ -1871,7 +1871,7 @@ SELECT count(*) AS samples, latest(value) AS latestValue FROM MetricGauge FACET 
 SELECT count(*) AS samples, latest(value) AS latestValue FROM MetricSum FACET metric, unit LIMIT 200
 ```
 
-**Tableau** — Attributs d’étendue renseignés (exemple AEM) :
+**Tableau** — Attributs d&#39;étendue renseignés (exemple AEM) :
 
 ```sql
 SELECT count(*) FILTER (WHERE sling.script != '') AS slingScripts, count(*) FILTER (WHERE jcr.operation != '') AS jcrOps, count(*) FILTER (WHERE db.system != '') AS dbCalls, count(*) FILTER (WHERE graphql.operation != '') AS graphql FROM Span FACET service LIMIT 50
@@ -1885,13 +1885,13 @@ SELECT count(*) FILTER (WHERE sling.script != '') AS slingScripts, count(*) FILT
 SELECT count(*) AS requests FROM Transaction
 ```
 
-**Line** — Tendance du débit :
+**Ligne** — Tendance du débit :
 
 ```sql
 SELECT count(*) AS requests FROM Transaction TIMESERIES AUTO
 ```
 
-**Zone** — Débit par service, top 8 :
+**Zone** — débit par service, top 8 :
 
 ```sql
 SELECT count(*) AS requests FROM Transaction FACET service TIMESERIES AUTO LIMIT 8
@@ -1909,7 +1909,7 @@ SELECT count(*) AS requests FROM Transaction FACET http.method LIMIT 10
 SELECT count(*) AS requests, percentile(duration, 95) AS p95 FROM Transaction FACET urlPath ORDER BY requests DESC LIMIT 50
 ```
 
-**Nombre** — traces distinctes :
+**Numéro** — traces distinctes :
 
 ```sql
 SELECT uniqueCount(traceId) AS traces FROM Span
@@ -1923,19 +1923,19 @@ SELECT uniqueCount(traceId) AS traces FROM Span
 SELECT percentile(duration, 95) AS p95 FROM Transaction
 ```
 
-**Ligne** — p50 / p95 / p99 sur un graphique :
+**Ligne** — p50/p95/p99 sur un graphique :
 
 ```sql
 SELECT percentile(duration, 50) AS p50, percentile(duration, 95) AS p95, percentile(duration, 99) AS p99 FROM Transaction TIMESERIES AUTO
 ```
 
-**Ligne** — p95 par service, top 10 les plus occupés :
+**Ligne** — p95 par service, les 10 plus occupés :
 
 ```sql
 SELECT percentile(duration, 95) AS p95 FROM Transaction FACET service TIMESERIES AUTO LIMIT 10
 ```
 
-**Bar** — opérations les plus lentes par p95 :
+**Barre** — opérations les plus lentes par p95 :
 
 ```sql
 SELECT percentile(duration, 95) AS p95 FROM Transaction FACET name ORDER BY p95 DESC LIMIT 20
@@ -1947,7 +1947,7 @@ SELECT percentile(duration, 95) AS p95 FROM Transaction FACET name ORDER BY p95 
 SELECT count(*) AS calls, average(duration) AS avgMs, percentile(duration, 50) AS p50, percentile(duration, 95) AS p95, percentile(duration, 99) AS p99, max(duration) AS maxMs, stddev(duration) AS stddevMs FROM Transaction FACET name ORDER BY p95 DESC LIMIT 50
 ```
 
-**Bar** — part du temps total passé par opération (où va le budget temps) :
+**Barre** — part du temps total passé par opération (où va le budget temps) :
 
 ```sql
 SELECT percentOfTotal(duration) AS timeShare FROM Transaction FACET name LIMIT 20
@@ -1959,7 +1959,7 @@ SELECT percentOfTotal(duration) AS timeShare FROM Transaction FACET name LIMIT 2
 SELECT count(*) AS calls, max(duration) AS slowestMs, latest(traceId, duration) AS slowestTraceId FROM Transaction FACET name ORDER BY slowestMs DESC LIMIT 50
 ```
 
-**Nombre** — part des demandes inférieures à 2 s :
+**Nombre** — part de requêtes plus lentes que 2 s :
 
 ```sql
 SELECT percentage(*, WHERE duration > 2000) AS slowShare FROM Transaction
@@ -1979,7 +1979,7 @@ SELECT count(*) FILTER (WHERE duration <= 100) AS under100ms, count(*) FILTER (W
 SELECT percentage(*, WHERE status = 'Error') AS errorRate FROM Transaction
 ```
 
-**Line** — taux d&#39;erreur % par service :
+**Ligne** — Taux d&#39;erreur % par service :
 
 ```sql
 SELECT percentage(*, WHERE status = 'Error') AS errorRate FROM Transaction FACET service TIMESERIES AUTO LIMIT 10
@@ -1991,19 +1991,19 @@ SELECT percentage(*, WHERE status = 'Error') AS errorRate FROM Transaction FACET
 SELECT count(*) AS errors FROM Transaction WHERE status = 'Error' TIMESERIES AUTO
 ```
 
-**circulaire** — Mélange de classes d’état HTTP :
+**Secteurs** — Mélange de classes de statut HTTP :
 
 ```sql
 SELECT count(*) AS requests FROM Transaction WHERE http.statusCode IS NOT NULL FACET http.statusCode LIMIT 15
 ```
 
-**Tableau** — Points chauds 5xx :
+**Tableau** — Zones réactives 5xx :
 
 ```sql
 SELECT count(*) AS errors5xx FROM Transaction WHERE http.statusCode >= 500 FACET service, urlPath, http.statusCode LIMIT 50
 ```
 
-**Table** — erreurs par type d&#39;exception :
+**Tableau** — erreurs par type d&#39;exception :
 
 ```sql
 SELECT count(*) AS errors, uniqueCount(traceId) AS traces, latest(statusMessage) AS lastMessage FROM Span WHERE status = 'Error' FACET service, error.type LIMIT 50
@@ -2023,19 +2023,19 @@ SELECT timestamp, service, name, urlPath, http.statusCode, duration, traceId FRO
 
 ### 10.5 Apdex et expérience utilisateur
 
-**Nombre** — Apdex (T = 500 ms) :
+**Numéro** — Apdex (T = 500 ms) :
 
 ```sql
 SELECT apdex(duration, 500) AS apdex FROM Transaction
 ```
 
-**Line** — Apdex par service :
+**Ligne** — Apdex par service :
 
 ```sql
 SELECT apdex(duration, 500) AS apdex FROM Transaction FACET service TIMESERIES AUTO LIMIT 10
 ```
 
-**Bar** — Chemin Apdex par URL le plus mauvais (cible plus stricte de 300 ms) :
+**Barre** - Chemin Apdex par URL le plus défavorable (cible plus stricte de 300 ms) :
 
 ```sql
 SELECT apdex(duration, 300) AS apdex, count(*) AS requests FROM Transaction WHERE urlPath LIKE '/content/%' FACET urlPath ORDER BY apdex ASC LIMIT 20
@@ -2043,7 +2043,7 @@ SELECT apdex(duration, 300) AS apdex, count(*) AS requests FROM Transaction WHER
 
 ### 10.6 Services, hôtes et instances
 
-**Tableau** — Fiche d&#39;évaluation du service :
+**Tableau** — Carte de performance du service :
 
 ```sql
 SELECT count(*) AS requests, percentage(*, WHERE status = 'Error') AS errorPct, percentile(duration, 95) AS p95, apdex(duration, 500) AS apdex, uniqueCount(host) AS hosts FROM Transaction FACET serviceKey ORDER BY requests DESC LIMIT 50
@@ -2055,13 +2055,13 @@ SELECT count(*) AS requests, percentage(*, WHERE status = 'Error') AS errorPct, 
 SELECT count(*) AS requests, percentage(*, WHERE status = 'Error') AS errorPct, percentile(duration, 95) AS p95 FROM AppRequest FACET appInstance ORDER BY requests DESC LIMIT 50
 ```
 
-**Line** — Débit par hôte :
+**Ligne** — débit par hôte :
 
 ```sql
 SELECT count(*) AS requests FROM Transaction FACET host TIMESERIES AUTO LIMIT 10
 ```
 
-**Bar** — vérification de la répartition de la charge (partage des requêtes par hôte) :
+**Barre** — vérification de la répartition de charge (partage des requêtes par hôte) :
 
 ```sql
 SELECT count(*) AS requests FROM Transaction FACET host LIMIT 30
@@ -2081,25 +2081,25 @@ SELECT count(*) AS calls, percentile(duration, 95) AS p95, percentage(*, WHERE s
 SELECT count(*) AS calls, percentile(duration, 95) AS p95, count(*) FILTER (WHERE status = 'Error') AS errors FROM Span WHERE kind = 'Client' AND externalDomain != '' FACET externalDomain ORDER BY calls DESC LIMIT 50
 ```
 
-**Bar** — latence de la base de données par système et opération :
+**Barre** — latence de la base de données par système et opération :
 
 ```sql
 SELECT count(*) AS calls, percentile(duration, 95) AS p95 FROM Span WHERE db.system != '' FACET db.system, db.operation LIMIT 30
 ```
 
-**Table** — Espaces de noms de base de données lents :
+**Tableau** — Espaces de noms de base de données lents :
 
 ```sql
 SELECT count(*) AS calls, average(duration) AS avgMs, percentile(duration, 99) AS p99 FROM Span WHERE db.system != '' FACET db.system, db.namespace ORDER BY p99 DESC LIMIT 30
 ```
 
-**Line** — Débit de messagerie par destination :
+**Ligne** — débit de messagerie par destination :
 
 ```sql
 SELECT count(*) AS messages FROM Span WHERE messaging.system != '' FACET messaging.destination TIMESERIES AUTO LIMIT 10
 ```
 
-**Tableau** — Producteur/Consommateur par thème :
+**Tableau** — producteur/consommateur par topic :
 
 ```sql
 SELECT count(*) FILTER (WHERE kind = 'Producer') AS produced, count(*) FILTER (WHERE kind = 'Consumer') AS consumed, percentile(duration, 95) AS p95 FROM Span WHERE messaging.system != '' FACET messaging.system, messaging.destination LIMIT 30
@@ -2119,13 +2119,13 @@ SELECT count(*) AS calls, percentile(duration, 95) AS p95, count(*) FILTER (WHER
 SELECT count(*) AS requests FROM Transaction WHERE hostTierPrefix != '' FACET hostTierPrefix TIMESERIES AUTO LIMIT 10
 ```
 
-**Line** — niveau publication p95 :
+**Ligne** — p95 de niveau publication :
 
 ```sql
 SELECT percentile(duration, 95) AS p95 FROM Transaction WHERE host LIKE '%publish%' FACET host TIMESERIES AUTO LIMIT 10
 ```
 
-**Line** — niveau auteur p95 :
+**Ligne** — niveau auteur p95 :
 
 ```sql
 SELECT percentile(duration, 95) AS p95 FROM Transaction WHERE host LIKE '%author%' FACET host TIMESERIES AUTO LIMIT 10
@@ -2143,19 +2143,19 @@ SELECT count(*) FILTER (WHERE urlPath LIKE '/content/%') AS pages, count(*) FILT
 SELECT count(*) AS calls, percentile(duration, 95) AS p95, percentage(*, WHERE status = 'Error') AS errorPct FROM Transaction WHERE urlPath LIKE '/bin/%' FACET urlPath ORDER BY p95 DESC LIMIT 30
 ```
 
-**Table** — URI de requête Sling :
+**Tableau** — URI de requête Sling :
 
 ```sql
 SELECT count(*) AS requests, percentile(duration, 95) AS p95 FROM Transaction WHERE sling.requestUri != '' FACET sling.requestUri ORDER BY requests DESC LIMIT 100
 ```
 
-**Table** — Scripts Sling lents :
+**Tableau** — Scripts Sling lents :
 
 ```sql
 SELECT count(*) AS executions, percentile(duration, 95) AS p95, sum(duration) AS totalMs FROM Span WHERE sling.script != '' FACET sling.script ORDER BY totalMs DESC LIMIT 50
 ```
 
-**Bar** — Servlets Sling par partage temporel :
+**Barre** — Servlets Sling par partage temporel :
 
 ```sql
 SELECT percentOfTotal(duration) AS timeShare FROM Span WHERE sling.servlet != '' FACET sling.servlet LIMIT 20
@@ -2167,7 +2167,7 @@ SELECT percentOfTotal(duration) AS timeShare FROM Span WHERE sling.servlet != ''
 SELECT count(*) AS executions, percentile(duration, 95) AS p95 FROM Span WHERE jsp.path != '' FACET jsp.path ORDER BY p95 DESC LIMIT 50
 ```
 
-**Bar** — Combinaison d’opérations JCR :
+**Bar** — Mélange d’opérations JCR :
 
 ```sql
 SELECT count(*) AS operations FROM Span WHERE jcr.operation != '' FACET jcr.operation LIMIT 20
@@ -2185,13 +2185,13 @@ SELECT count(*) AS operations, percentile(duration, 95) AS p95, sum(duration) AS
 SELECT count(*) AS calls, percentile(duration, 95) AS p95, count(*) FILTER (WHERE status = 'Error') AS errors FROM Span WHERE graphql.operation != '' FACET graphql.operation ORDER BY calls DESC LIMIT 50
 ```
 
-**Line** — Taux de requêtes du Dispatcher par hôte :
+**Ligne** — Taux de requêtes du Dispatcher par hôte :
 
 ```sql
 SELECT rate(value) AS requestsPerSecond FROM DispatcherRequestRate FACET host TIMESERIES AUTO
 ```
 
-**Tableau** — de quoi est faite une transaction (répartition des segments ; définir des `ms` unitaires) :
+**Tableau** — de quoi est faite une transaction (répartition des segments ; définir l&#39;unité `ms`) :
 
 ```sql
 SELECT sum(callCount) AS calls, average(avgDurationMs) AS avgMs FROM SpanBreakdown WHERE rootOperation LIKE 'GET /content%' FACET rootOperation, segment ORDER BY calls DESC LIMIT 50
@@ -2199,13 +2199,13 @@ SELECT sum(callCount) AS calls, average(avgDurationMs) AS avgMs FROM SpanBreakdo
 
 ### 10.9 Infrastructure
 
-**Line** — CPU par hôte :
+**Ligne** — CPU par hôte :
 
 ```sql
 SELECT average(value) AS cpu FROM CpuUtilization FACET host TIMESERIES AUTO
 ```
 
-**Line** — Temps utilisateur CPU :
+**Ligne** — Heure de l&#39;utilisateur CPU :
 
 ```sql
 SELECT average(value) AS userPct FROM CpuUserPercent TIMESERIES AUTO
@@ -2214,7 +2214,7 @@ SELECT average(value) AS userPct FROM CpuUserPercent TIMESERIES AUTO
 >[!NOTE]
 > SQL lit une entité par requête, donc user/system/iowait/steal a besoin de quatre widgets côte à côte (voir [blueprint 11.6](#116-infrastructure-capacity-board) W7-W10). Une formule les réduirait en un seul nombre, et non en quatre séries.
 
-**Bar** — CPU p95 par hôte :
+**Barre** — CPU p95 par hôte :
 
 ```sql
 SELECT percentile(value, 95) AS cpuP95 FROM CpuUtilization FACET host LIMIT 30
@@ -2232,7 +2232,7 @@ SELECT average(value) AS avgCpu, max(value) AS peakCpu, latest(value) AS nowCpu 
 SELECT average(value) AS memory FROM MemoryUtilization FACET host TIMESERIES AUTO
 ```
 
-**Ligne** — taux de croissance de la mémoire (recherche de fuites) :
+**Ligne** — Taux de croissance de la mémoire (recherche de fuite) :
 
 ```sql
 SELECT derivative(value) AS memoryTrend FROM MemoryUtilization FACET host TIMESERIES AUTO
@@ -2244,7 +2244,7 @@ SELECT derivative(value) AS memoryTrend FROM MemoryUtilization FACET host TIMESE
 SELECT latest(value) AS usedPct FROM DiskUtilization FACET host, mountpoint ORDER BY usedPct DESC LIMIT 50
 ```
 
-**Nombre** — disque racine libre le plus bas entre les hôtes (valeur en octets ; définissez l&#39;unité `bytes`) :
+**Numéro** — disque racine libre le plus bas entre les hôtes (valeur en octets ; définir l&#39;unité `bytes`) :
 
 ```sql
 SELECT min(value) AS freeBytes FROM DiskFreeBytes
@@ -2260,7 +2260,7 @@ SELECT rate(value) AS readBytesPerSec FROM DiskReadRate FACET host TIMESERIES AU
 SELECT rate(value) AS writeBytesPerSec FROM DiskWriteRate FACET host TIMESERIES AUTO
 ```
 
-**Line** — réception/transmission réseau :
+**Ligne** — réception/transmission réseau :
 
 ```sql
 SELECT rate(value) AS rxBytesPerSec FROM NetworkReceiveRate FACET host TIMESERIES AUTO
@@ -2270,13 +2270,13 @@ SELECT rate(value) AS rxBytesPerSec FROM NetworkReceiveRate FACET host TIMESERIE
 SELECT rate(value) AS txBytesPerSec FROM NetworkTransmitRate FACET host TIMESERIES AUTO
 ```
 
-**Line** — erreurs réseau :
+**Ligne** — Erreurs réseau :
 
 ```sql
 SELECT rate(value) AS rxErrors FROM NetworkReceiveErrorRate FACET host TIMESERIES AUTO
 ```
 
-**Ligne** — charge moyenne :
+**Ligne** — Charge moyenne :
 
 ```sql
 SELECT average(value) AS load5m FROM LoadAverage5m FACET host TIMESERIES AUTO
@@ -2312,19 +2312,19 @@ SELECT average(value) AS heapMb FROM JvmHeapUsed FACET host TIMESERIES AUTO
 SELECT latest(value) AS heapLimitMb FROM JvmHeapLimit FACET host LIMIT 50
 ```
 
-**Line** — Threads JVM :
+**Ligne** — Threads JVM :
 
 ```sql
 SELECT latest(value) AS threads FROM JvmThreadCount FACET host TIMESERIES AUTO
 ```
 
-**Line** — CPU du processus JVM :
+**Ligne** — CPU du processus JVM :
 
 ```sql
 SELECT average(value) AS jvmCpu FROM JvmCpuRecentUtilization FACET host TIMESERIES AUTO
 ```
 
-**Tableau** — Groupes de mémoire JVM (mesure de somme générique) :
+**Tableau** — Pools de mémoire JVM (mesure de somme générique) :
 
 ```sql
 SELECT latest(value) AS bytesUsed FROM MetricSum WHERE metric = 'jvm.memory.used' FACET host, pool LIMIT 100
@@ -2338,23 +2338,23 @@ Chaque plan directeur est un tableau de bord complet et complexe. Il répertorie
 
 | Blueprint | Audience | Tons clairs |
 | ------------------------------------------------------------------------------------ | --------------------- | ---------------------------------------------------------------------------------- |
-| [11.1 Golden Signals / SLO](#111-golden-signals--slo-board) | SRE, sur appel | Mosaïques de KPI avec seuils, Apdex, pourcentage d’erreur, saturation. |
+| [11.1 Signaux d&#39;or / SLO](#111-golden-signals--slo-board) | SRE, sur appel | Mosaïques de KPI avec seuils, Apdex, pourcentage d’erreur, saturation. |
 | [11.2 Triage des erreurs](#112-error-triage-board) | De garde | Classes d’erreurs, zones réactives 5xx, requêtes ayant échoué avec des ID de suivi |
-| [11.3 Exploration détaillée de la latence](#113-latency-deep-dive-board) | Ingénieurs de performance | Percentiles, intervalles de latence, variabilité, composition des transactions, traces les plus lentes |
-| [11.4 Dépendances en aval](#114-downstream-dependencies-board) | Propriétaires des services | HTTP sortant, base de données, messagerie, RPC |
-| [11.5 AEM Auteur / Publication / Dispatcher](#115-aem-author--publish--dispatcher-board) | équipes AEM | Sections par niveau, Sling/JSP/JCR, chargement du Dispatcher |
-| [11.6 Capacité de l&#39;infrastructure](#116-infrastructure-capacity-board) | Plateforme/capacité | modes CPU, mémoire, disque, taux réseau, formules |
+| [11.3 Exploration Approfondie De La Latence](#113-latency-deep-dive-board) | Ingénieurs de performance | Percentiles, intervalles de latence, variabilité, composition des transactions, traces les plus lentes |
+| [11.4 Dépendances En Aval](#114-downstream-dependencies-board) | Propriétaires des services | HTTP sortant, base de données, messagerie, RPC |
+| [11.5 Création / Publication AEM / Dispatcher](#115-aem-author--publish--dispatcher-board) | équipes AEM | Sections par niveau, Sling/JSP/JCR, chargement du Dispatcher |
+| [11,6 Capacité De L&#39;Infrastructure](#116-infrastructure-capacity-board) | Plateforme/capacité | modes CPU, mémoire, disque, taux réseau, formules |
 | [11.7 Intégrité JVM](#117-jvm-health-board) | Équipes Java | Formules de % du tas, tas par hôte et pool, threads, JVM CPU |
-| [11,8 Mur exécutif/CNP](#118-executive--noc-wall-board) | CNO, direction | Mosaïques d’indicateurs de performance clés, formule de disponibilité, trafic par niveau, note de SLO |
+| [11,8 Mur exécutif/CNO](#118-executive--noc-wall-board) | CNO, direction | Mosaïques d’indicateurs de performance clés, formule de disponibilité, trafic par niveau, note de SLO |
 | [11,9 Ratios &amp; Headroom](#119-ratios--headroom-board-formula-showcase) | Tout le monde | Présentation du widget de formule |
-| [11.10 Service Explorer](#1110-service-explorer-variable-driven) | Chaque équipe | Piloté par des variables, réutilisable |
+| [11.10 Explorateur De Services](#1110-service-explorer-variable-driven) | Chaque équipe | Piloté par des variables, réutilisable |
 
-**Légende du graphique :** **N** = Nombre, **L** = Ligne, **A** = Aire, **B** = Barre, **P** = Secteurs, **T** = Tableau.
+**Légende du graphique :** **N** = Nombre, **L** = Ligne, **A** = Aire, **B** = Barre, **P** = Secteur, **T** = Tableau.
 
 ### 11.1 Signaux d&#39;or / carte SLO
 
 **Objectif :** un écran qui répond « la plateforme est-elle saine en ce moment ? » — trafic, erreurs, latence, saturation.
-**Sélecteur d’heure :** dure 1 h (incident) ou 24 h (examen quotidien).
+**Sélecteur d’heure :** dernière heure (incident) ou 24 heures (révision quotidienne).
 
 ```text
 ┌──────────── Section: SLO KPIs ────────────────────────────────┐
@@ -2368,7 +2368,7 @@ Chaque plan directeur est un tableau de bord complet et complexe. Il répertorie
 └───────────────────────────────────────────────────────────────┘
 ```
 
-**W1 · Demandes** — N, 2×2
+**S1 · Demandes** — N, 2×2
 
 ```sql
 SELECT count(*) AS requests FROM Transaction
@@ -2410,13 +2410,13 @@ SELECT uniqueCount(host) AS hosts FROM Transaction
 SELECT count(*) AS requests FROM Transaction FACET service TIMESERIES AUTO LIMIT 8
 ```
 
-**W8 · % d&#39;erreur par service** — L, unité `%`, 6×4
+**S8 · Erreur % par service** — L, unité `%`, 6×4
 
 ```sql
 SELECT percentage(*, WHERE status = 'Error') AS errorRate FROM Transaction FACET service TIMESERIES AUTO LIMIT 8
 ```
 
-**W9 · Percentiles de latence** — L, `ms` unitaire, 6×4
+**W9 · Percentiles de latence** — L, unité `ms`, 6×4
 
 ```sql
 SELECT percentile(duration, 50) AS p50, percentile(duration, 95) AS p95, percentile(duration, 99) AS p99 FROM Transaction TIMESERIES AUTO
@@ -2463,7 +2463,7 @@ Tab "Drill-down"
 
 **Onglet Aperçu**
 
-**W1 · Erreurs** — N, seuils `0 → Green`, `1 → Amber`, `100 → Red`
+**S1 · Erreurs** — N, seuils `0 → Green`, `1 → Amber`, `100 → Red`
 
 ```sql
 SELECT count(*) AS errors FROM Transaction WHERE status = 'Error'
@@ -2481,7 +2481,7 @@ SELECT percentage(*, WHERE status = 'Error') AS errorRate FROM Transaction
 SELECT uniqueCount(traceId) AS traces FROM Span WHERE status = 'Error'
 ```
 
-**W4 · HTTP 5xx** — N, seuils `0 → Green`, `1 → Red`
+**S4 · HTTP 5xx** — N, seuils `0 → Green`, `1 → Red`
 
 ```sql
 SELECT count(*) AS http5xx FROM Transaction WHERE http.statusCode >= 500
@@ -2525,7 +2525,7 @@ SELECT count(*) AS errors, latest(statusMessage) AS lastMessage FROM Span WHERE 
 SELECT count(*) AS failures, percentile(duration, 95) AS p95 FROM Span WHERE kind = 'Client' AND status = 'Error' FACET service, peer.service, externalDomain ORDER BY failures DESC LIMIT 50
 ```
 
-**W11 · Dernières demandes ayant échoué** — T, 12×6
+**S11 · Dernières demandes ayant échoué** — T, 12×6
 
 ```sql
 SELECT timestamp, service, host, name, urlPath, http.statusCode, duration, statusMessage, traceId FROM Transaction WHERE status = 'Error' LIMIT 200
@@ -2533,7 +2533,7 @@ SELECT timestamp, service, host, name, urlPath, http.statusCode, duration, statu
 
 ### 11.3 Panorama d’exploration approfondie de la latence
 
-**Objectif :** trouver _où_ le temps passe - quelles opérations, quels segments, dans quelle mesure est la cohérence.
+**Objectif :** trouver _où_ va le temps — quelles opérations, quels segments, à quel point est-il cohérent.
 
 ```text
 │ L p50/p95/p99 (8w)               │ N p99 (4w)                │
@@ -2544,7 +2544,7 @@ SELECT timestamp, service, host, name, urlPath, http.statusCode, duration, statu
 │ T Slowest trace per operation (12w)                           │
 ```
 
-**W1 · Percentiles** — L, `ms`, 8×4
+**S1 · Percentiles** — L, `ms`, 8×4
 
 ```sql
 SELECT percentile(duration, 50) AS p50, percentile(duration, 95) AS p95, percentile(duration, 99) AS p99 FROM Transaction TIMESERIES AUTO
@@ -2556,13 +2556,13 @@ SELECT percentile(duration, 50) AS p50, percentile(duration, 95) AS p95, percent
 SELECT percentile(duration, 99) AS p99 FROM Transaction
 ```
 
-**W3 · Répartition du temps par opération** — B, `%`, 6×4
+**S3 · Partage de temps par opération** — B, `%`, 6×4
 
 ```sql
 SELECT percentOfTotal(duration) AS timeShare FROM Transaction FACET name LIMIT 15
 ```
 
-**W4 · Opérations les plus lentes (p95)** — B, `ms`, 6×4
+**S4 · Opérations les plus lentes (p95)** — B, `ms`, 6×4
 
 ```sql
 SELECT percentile(duration, 95) AS p95 FROM Transaction FACET name ORDER BY p95 DESC LIMIT 15
@@ -2580,13 +2580,13 @@ SELECT count(*) AS calls, average(duration) AS avgMs, percentile(duration, 50) A
 SELECT count(*) FILTER (WHERE duration <= 100) AS fast, count(*) FILTER (WHERE duration > 100 AND duration <= 500) AS ok, count(*) FILTER (WHERE duration > 500 AND duration <= 2000) AS slow, count(*) FILTER (WHERE duration > 2000) AS verySlow FROM Transaction FACET service LIMIT 20
 ```
 
-**W7 · Variabilité de latence** — B, `ms`, 6×4
+**S7 · Variabilité de latence** — B, `ms`, 6×4
 
 ```sql
 SELECT stddev(duration) AS stddevMs FROM Transaction FACET service ORDER BY stddevMs DESC LIMIT 15
 ```
 
-**W8 · Composition des opérations** — T, `ms` unitaire, 12×5
+**W8 · Composition de la transaction** — T, unité `ms`, 12×5
 
 ```sql
 SELECT sum(callCount) AS calls, average(avgDurationMs) AS avgMs FROM SpanBreakdown FACET service, rootOperation, segment ORDER BY calls DESC LIMIT 100
@@ -2611,7 +2611,7 @@ SELECT count(*) AS calls, max(duration) AS slowestMs, latest(traceId, duration) 
 │ T RPC methods (12w)                                               │
 ```
 
-**W1 · Appels sortants** — N
+**S1 · Appels sortants** — N
 
 ```sql
 SELECT count(*) AS calls FROM Span WHERE kind = 'Client'
@@ -2623,13 +2623,13 @@ SELECT count(*) AS calls FROM Span WHERE kind = 'Client'
 SELECT percentage(*, WHERE status = 'Error') AS errorPct FROM Span WHERE kind = 'Client'
 ```
 
-**W3 · p95 sortant** — N, `ms`
+**S3 · p95 sortant** — N, `ms`
 
 ```sql
 SELECT percentile(duration, 95) AS p95 FROM Span WHERE kind = 'Client'
 ```
 
-**W4 · Services en aval** — T, 12×5
+**S4 · Services en aval** — T, 12×5
 
 ```sql
 SELECT count(*) AS calls, percentile(duration, 95) AS p95, percentage(*, WHERE status = 'Error') AS errorPct FROM Span WHERE kind = 'Client' FACET service, peer.service ORDER BY calls DESC LIMIT 100
@@ -2659,13 +2659,13 @@ SELECT percentile(duration, 95) AS p95 FROM Span WHERE db.system != '' FACET db.
 SELECT count(*) AS calls, average(duration) AS avgMs, percentile(duration, 99) AS p99, count(*) FILTER (WHERE status = 'Error') AS errors FROM Span WHERE db.system != '' FACET service, db.system, db.namespace ORDER BY p99 DESC LIMIT 50
 ```
 
-**W9 · Messages par destination** — L, 6×4
+**S9 · Messages par destination** — L, 6×4
 
 ```sql
 SELECT count(*) AS messages FROM Span WHERE messaging.system != '' FACET messaging.destination TIMESERIES AUTO LIMIT 10
 ```
 
-**W10 · Producteur et consommateur** — T, 6×4
+**W10 · Producteur/consommateur** — T, 6×4
 
 ```sql
 SELECT count(*) FILTER (WHERE kind = 'Producer') AS produced, count(*) FILTER (WHERE kind = 'Consumer') AS consumed, percentile(duration, 95) AS p95 FROM Span WHERE messaging.system != '' FACET messaging.system, messaging.destination LIMIT 50
@@ -2679,8 +2679,8 @@ SELECT count(*) AS calls, percentile(duration, 95) AS p95, percentage(*, WHERE s
 
 ### 11.5 Panorama AEM Auteur / Publication / Dispatcher
 
-**Objectif :** un tableau des opérations d’AEM regroupé par niveau, reflétant la mise en page New Relic AEM classique.
-Utilisez des **en-têtes de section** nommés `PUBLISH`, `AUTHOR`, `DISPATCHER` et des titres de widget de fin avec `- PUBLISH` / `- AUTHOR` pour obtenir l’indice de couleur.
+**Objectif :** un tableau des opérations AEM regroupé par niveau, reflétant la disposition classique d’AEM New Relic.
+Utilisez **les en-têtes de section** nommés `PUBLISH`, `AUTHOR`, `DISPATCHER` et les titres des widgets de fin avec `- PUBLISH` / `- AUTHOR` pour obtenir l’indice de couleur.
 
 ```text
 Tab "Tiers"
@@ -2704,7 +2704,7 @@ Tab "Code hot spots"
 
 **Vue d’ensemble**
 
-**W1 · Trafic par niveau** — A, 8×4
+**S1 · Trafic par niveau** — A, 8×4
 
 ```sql
 SELECT count(*) AS requests FROM Transaction WHERE hostTierPrefix != '' FACET hostTierPrefix TIMESERIES AUTO LIMIT 10
@@ -2716,15 +2716,15 @@ SELECT count(*) AS requests FROM Transaction WHERE hostTierPrefix != '' FACET ho
 SELECT count(*) FILTER (WHERE urlPath LIKE '/content/%') AS pages, count(*) FILTER (WHERE urlPath LIKE '/bin/%') AS servlets, count(*) FILTER (WHERE urlPath LIKE '/content/dam/%') AS assets FROM Transaction FACET hostTierPrefix LIMIT 20
 ```
 
-**Section Publication**
+**Publier la section**
 
-**W3 · Demandes - PUBLICATION** — N
+**S3 · Demandes - PUBLICATION** — N
 
 ```sql
 SELECT count(*) AS requests FROM Transaction WHERE host LIKE '%publish%'
 ```
 
-**W4 · Erreur % - PUBLICATION** — N, `%`, seuils `0 → Green`, `1 → Amber`, `5 → Red`
+**S4 · Erreur % - PUBLICATION** — N, `%`, seuils `0 → Green`, `1 → Amber`, `5 → Red`
 
 ```sql
 SELECT percentage(*, WHERE status = 'Error') AS errorRate FROM Transaction WHERE host LIKE '%publish%'
@@ -2766,15 +2766,15 @@ SELECT average(value) AS heapMb FROM JvmHeapUsed WHERE host LIKE '%publish%' FAC
 SELECT count(*) AS calls, percentile(duration, 95) AS p95, percentage(*, WHERE status = 'Error') AS errorPct FROM Transaction WHERE host LIKE '%publish%' AND urlPath LIKE '/bin/%' FACET urlPath ORDER BY p95 DESC LIMIT 30
 ```
 
-**Section Auteur** — dupliquez W3-W9 et remplacez `'%publish%'` par `'%author%'` et le suffixe du titre par `- AUTHOR`. Widget supplémentaire :
+**Section de création** — dupliquez W3-W9 et modifiez `'%publish%'` en `'%author%'` et le suffixe du titre en `- AUTHOR`. Widget supplémentaire :
 
-**W11 · Hôtes auteur actifs - AUTEUR** — N
+**W11 · Hôtes Auteur actifs - AUTEUR** — N
 
 ```sql
 SELECT uniqueCount(host) AS hosts FROM Transaction WHERE host LIKE '%author%'
 ```
 
-**Section**
+**Section Dispatcher**
 
 **W12 · Dispatcher req/s** — L, `req/s`, 8×4
 
@@ -2788,7 +2788,7 @@ SELECT rate(value) AS requestsPerSecond FROM DispatcherRequestRate FACET host TI
 SELECT average(value) AS cpu FROM CpuUtilization WHERE host LIKE '%dispatcher%' FACET host TIMESERIES AUTO
 ```
 
-**Onglet Zone réactive du code**
+**Onglet Zones réactives du code**
 
 **W14 · Scripts Sling lents** — T
 
@@ -2820,13 +2820,13 @@ SELECT count(*) AS operations FROM Span WHERE jcr.operation != '' FACET jcr.oper
 SELECT count(*) AS requests, percentile(duration, 95) AS p95 FROM Transaction WHERE sling.requestUri != '' FACET sling.requestUri ORDER BY requests DESC LIMIT 100
 ```
 
-**W19 · Opérations GraphQL** — T
+**S19 · Opérations GraphQL** — T
 
 ```sql
 SELECT count(*) AS calls, percentile(duration, 95) AS p95, count(*) FILTER (WHERE status = 'Error') AS errors FROM Span WHERE graphql.operation != '' FACET graphql.operation ORDER BY calls DESC LIMIT 50
 ```
 
-**W20 · Partage de temps du servlet Sling** — B, `%`, 12×4
+**W20 · Partage du temps du servlet Sling** — B, `%`, 12×4
 
 ```sql
 SELECT percentOfTotal(duration) AS timeShare FROM Span WHERE sling.servlet != '' FACET sling.servlet LIMIT 20
@@ -2835,7 +2835,7 @@ SELECT percentOfTotal(duration) AS timeShare FROM Span WHERE sling.servlet != ''
 ### 11.6 Comité de la capacité de l&#39;infrastructure
 
 **Objectif :** planification de la capacité et recherche de la saturation entre les hôtes.
-**Sélecteur d’heure :** 7 j pour les tendances (les cumuls rendent cela rapide), 1 h pour les incidents.
+**Sélecteur de temps :** 7 j pour les tendances (les cumuls accélèrent), 1 h pour les incidents.
 
 ```text
 Tab "Compute"
@@ -2851,7 +2851,7 @@ Tab "Storage & Network"
 │ L Total network I/O for one host – formula (12w)                   │
 ```
 
-**W1 · Rapports des hôtes** — N
+**S1 · Rapports des hôtes** — N
 
 ```sql
 SELECT uniqueCount(host) AS hosts FROM CpuUtilization
@@ -2869,7 +2869,7 @@ SELECT max(value) AS peakCpu FROM CpuUtilization
 SELECT max(value) AS peakMemory FROM MemoryUtilization
 ```
 
-**W4 · Charge maximale 5m** — N
+**W4 · Charge maximale de 5m** — N
 
 ```sql
 SELECT max(value) AS maxLoad FROM LoadAverage5m
@@ -2887,7 +2887,7 @@ SELECT average(value) AS cpu FROM CpuUtilization FACET host TIMESERIES AUTO
 SELECT average(value) AS memory FROM MemoryUtilization FACET host TIMESERIES AUTO
 ```
 
-**W7-W10 · CPU par mode** — L, `%`, 3×4 chacune
+**W7-W10 · CPU par mode** — L, `%`, 3×4 chacun
 
 ```sql
 SELECT average(value) AS userPct FROM CpuUserPercent FACET host TIMESERIES AUTO LIMIT 10
@@ -2905,13 +2905,13 @@ SELECT average(value) AS iowaitPct FROM CpuIowaitPercent FACET host TIMESERIES A
 SELECT average(value) AS stealPct FROM CpuStealPercent FACET host TIMESERIES AUTO LIMIT 10
 ```
 
-**W11 · Instantané de l’hôte** — T, 12×5
+**W11 · Instantané de l&#39;hôte** — T, 12×5
 
 ```sql
 SELECT average(value) AS avgCpu, percentile(value, 95) AS p95Cpu, max(value) AS peakCpu, latest(value) AS nowCpu FROM CpuUtilization FACET host ORDER BY p95Cpu DESC LIMIT 100
 ```
 
-**W12 · Meilleurs processus de CPU** — T, 6×5
+**W12 · Principaux processus par CPU** — T, 6×5
 
 ```sql
 SELECT average(value) AS cpuPct, max(value) AS peakPct FROM ProcessCpuUtilization FACET host, process.name ORDER BY cpuPct DESC LIMIT 30
@@ -2925,7 +2925,7 @@ SELECT average(value) AS memMb, max(value) AS peakMb FROM ProcessMemoryUsage FAC
 
 **Onglet Stockage et réseau**
 
-**W14 · Disque utilisé par support** — T, `%`
+**W14 · Disque utilisé par montage** — T, `%`
 
 ```sql
 SELECT latest(value) AS usedPct, max(value) AS peakPct FROM DiskUtilization FACET host, mountpoint ORDER BY usedPct DESC LIMIT 50
@@ -2957,15 +2957,15 @@ SELECT rate(value) AS rxBytesPerSec FROM NetworkReceiveRate FACET host TIMESERIE
 SELECT rate(value) AS txBytesPerSec FROM NetworkTransmitRate FACET host TIMESERIES AUTO
 ```
 
-**W20 · E/S réseau totale pour un hôte (formule)** — Widget de formule, L, `bytes/s`, 12×4. Les formules ne peuvent pas `FACET`, et `rate()` doivent être limitées à un hôte (voir [Entités de mesure traitées](data-dictionary.md#curated-metric-entities)), donc épinglez l’hôte — remplacez `web-publish-01` par un nom d’hôte réel de W5.
+**W20 · E/S réseau totale pour un hôte (formule)** — Widget de formule, L, `bytes/s`, 12×4. Les formules ne peuvent pas `FACET`, et `rate()` doivent être incluses dans la portée d’un hôte (voir [Entités de mesures sélectionnées](data-dictionary.md#curated-metric-entities)), épinglez donc l’hôte — remplacez `web-publish-01` par un nom d’hôte réel provenant de l’adresse W5.
 
-`netRx` de requête :
+Requête `netRx`:
 
 ```sql
 SELECT rate(value) AS v FROM NetworkReceiveRate WHERE host = 'web-publish-01' TIMESERIES AUTO
 ```
 
-`netTx` de requête :
+Requête `netTx`:
 
 ```sql
 SELECT rate(value) AS v FROM NetworkTransmitRate WHERE host = 'web-publish-01' TIMESERIES AUTO
@@ -2989,15 +2989,15 @@ netRx + netTx
 │ T Memory pools (12w)                                                   │
 ```
 
-**W1 · Pourcentage d&#39;utilisation du tas (formule)** — Formule, N, `%`, seuils `0 → Green`, `75 → Amber`, `90 → Red`
+**S1 · % utilisé du tas (formule)** — Formule, N, `%`, seuils `0 → Green`, `75 → Amber`, `90 → Red`
 
-`used` de requête :
+Requête `used`:
 
 ```sql
 SELECT average(value) AS v FROM JvmHeapUsed
 ```
 
-`limit` de requête :
+Requête `limit`:
 
 ```sql
 SELECT average(value) AS v FROM JvmHeapLimit
@@ -3009,33 +3009,33 @@ Formule :
 (used / limit) * 100
 ```
 
-**W2 · Threads de pointe** — N
+**W2 · Threads max.** — N
 
 ```sql
 SELECT max(value) AS peakThreads FROM JvmThreadCount
 ```
 
-**W3 · JVM CPU** — N, `%`
+**S3 · JVM CPU** — N, `%`
 
 ```sql
 SELECT average(value) AS jvmCpu FROM JvmCpuRecentUtilization
 ```
 
-**W4 · Nombre maximal de tas utilisés** — N, `MB`
+**W4 · Nombre maximal de segments de mémoire utilisés** — N, `MB`
 
 ```sql
 SELECT max(value) AS maxHeapMb FROM JvmHeapUsed
 ```
 
-**W5 · Pourcentage d’utilisation du tas dans le temps (formule)** — Formule, L, `%`, 12×4
+**W5 · % utilisé du tas dans le temps (formule)** — Formule, L, `%`, 12×4
 
-`used` de requête :
+Requête `used`:
 
 ```sql
 SELECT average(value) AS v FROM JvmHeapUsed TIMESERIES AUTO
 ```
 
-`limit` de requête :
+Requête `limit`:
 
 ```sql
 SELECT average(value) AS v FROM JvmHeapLimit TIMESERIES AUTO
@@ -3048,7 +3048,7 @@ Formule :
 ```
 
 >[!NOTE]
-> Pour étendre une formule à un hôte, ajoutez des `WHERE host = 'my-publish-01'` aux requêtes **les deux**.
+> Pour étendre une formule à un hôte, ajoutez `WHERE host = 'my-publish-01'` aux **requêtes**.
 
 **W6 · Tas utilisé par l’hôte** — L, `MB`, 6×4
 
@@ -3082,7 +3082,7 @@ SELECT latest(value) AS bytesUsed, max(value) AS peakBytes FROM MetricSum WHERE 
 
 ### 11.8 Panneau mural exécutif/CNP
 
-**Objectif :** un écran mural lisible et aux couleurs acidulées. Principalement des widgets numériques avec des seuils, une tendance par ligne.
+**Objectif :** un écran mural encollable aux couleurs codées. Principalement des widgets numériques avec des seuils, une tendance par ligne.
 
 ```text
 │ N Requests │ N Availability % (formula) │ N Apdex │ N p95 │ N 5xx │ N Hosts │
@@ -3091,7 +3091,7 @@ SELECT latest(value) AS bytesUsed, max(value) AS peakBytes FROM MetricSum WHERE 
 │ Text: "SLO: 99.9 % availability, p95 < 800 ms. Owner: platform-sre" (12w×1h) │
 ```
 
-**W1 · Demandes** — N
+**S1 · Demandes** — N
 
 ```sql
 SELECT count(*) AS requests FROM Transaction
@@ -3099,13 +3099,13 @@ SELECT count(*) AS requests FROM Transaction
 
 **W2 · Disponibilité % (formule)** — Formule, N, `%`, seuils `0 → Red`, `99 → Amber`, `99.9 → Green`
 
-`ok` de requête :
+Requête `ok`:
 
 ```sql
 SELECT count(*) AS v FROM Transaction WHERE status != 'Error'
 ```
 
-`total` de requête :
+Requête `total`:
 
 ```sql
 SELECT count(*) AS v FROM Transaction
@@ -3117,19 +3117,19 @@ Formule :
 (ok / total) * 100
 ```
 
-**W3 · Apdex** — N, seuils `0 → Red`, `0.7 → Amber`, `0.85 → Green`
+**S3 · Apdex** — N, seuils `0 → Red`, `0.7 → Amber`, `0.85 → Green`
 
 ```sql
 SELECT apdex(duration, 500) AS apdex FROM Transaction
 ```
 
-**W4 · p95** — N, `ms`, seuils `0 → Green`, `800 → Amber`, `2000 → Red`
+**S4 · p95** — N, `ms`, seuils `0 → Green`, `800 → Amber`, `2000 → Red`
 
 ```sql
 SELECT percentile(duration, 95) AS p95 FROM Transaction
 ```
 
-**W5 · 5xx** — N, seuils `0 → Green`, `1 → Amber`, `50 → Red`
+**S5 · 5xx** — N, seuils `0 → Green`, `1 → Amber`, `50 → Red`
 
 ```sql
 SELECT count(*) AS http5xx FROM Transaction WHERE http.statusCode >= 500
@@ -3147,7 +3147,7 @@ SELECT uniqueCount(host) AS hosts FROM Transaction
 SELECT count(*) AS requests FROM Transaction TIMESERIES AUTO
 ```
 
-**W8 · Demandes par service** — B, 6×4
+**S8 · Demandes par service** — B, 6×4
 
 ```sql
 SELECT count(*) AS requests FROM Transaction FACET service LIMIT 10
@@ -3163,17 +3163,17 @@ SELECT count(*) AS requests FROM Transaction WHERE hostTierPrefix != '' FACET ho
 
 ### 11.9 Ratios &amp; Headroom board (Formule de présentation)
 
-**Objectif :** indicateurs de performance clés dérivés qui nécessitent plusieurs requêtes.
+**Objectif :** indicateurs de performance clés dérivés nécessitant plusieurs requêtes.
 
-**W1 · Demandes par hôte** — Formule, L, `req/host`
+**S1 · Demandes par hôte** — Formule, L, `req/host`
 
-`requests` de requête :
+Requête `requests`:
 
 ```sql
 SELECT count(*) AS v FROM Transaction TIMESERIES AUTO
 ```
 
-`hosts` de requête :
+Requête `hosts`:
 
 ```sql
 SELECT uniqueCount(host) AS v FROM Transaction TIMESERIES AUTO
@@ -3185,15 +3185,15 @@ Formule :
 requests / hosts
 ```
 
-**W2 · 5xx part de toutes les erreurs** — Formule, N, `%`
+**W2 · Part de 5xx de toutes les erreurs** — Formule, N, `%`
 
-`e5xx` de requête :
+Requête `e5xx`:
 
 ```sql
 SELECT count(*) AS v FROM Transaction WHERE http.statusCode >= 500
 ```
 
-`errors` de requête :
+Requête `errors`:
 
 ```sql
 SELECT count(*) AS v FROM Transaction WHERE http.statusCode >= 400
@@ -3207,13 +3207,13 @@ Formule :
 
 **S3 · Temps dans la base de données par rapport au temps total du serveur** — Formule, L, `%`
 
-`db` de requête :
+Requête `db`:
 
 ```sql
 SELECT sum(duration) AS v FROM Span WHERE db.system != '' TIMESERIES AUTO
 ```
 
-`server` de requête :
+Requête `server`:
 
 ```sql
 SELECT sum(duration) AS v FROM Transaction TIMESERIES AUTO
@@ -3225,15 +3225,15 @@ Formule :
 (db / server) * 100
 ```
 
-**W4 · Espace de mémoire (Mo)** — Formule, L, `MB`
+**W4 · Décalage (Mo)** — Formule, L, `MB`
 
-`limit` de requête :
+Requête `limit`:
 
 ```sql
 SELECT average(value) AS v FROM JvmHeapLimit TIMESERIES AUTO
 ```
 
-`used` de requête :
+Requête `used`:
 
 ```sql
 SELECT average(value) AS v FROM JvmHeapUsed TIMESERIES AUTO
@@ -3247,13 +3247,13 @@ limit - used
 
 **W5 · Taux d’entrée/sortie réseau pour un hôte** — Formule, L (épingler l’hôte ; voir [Entités de mesure traitées](data-dictionary.md#curated-metric-entities))
 
-`rx` de requête :
+Requête `rx`:
 
 ```sql
 SELECT rate(value) AS v FROM NetworkReceiveRate WHERE host = 'web-publish-01' TIMESERIES AUTO
 ```
 
-`tx` de requête :
+Requête `tx`:
 
 ```sql
 SELECT rate(value) AS v FROM NetworkTransmitRate WHERE host = 'web-publish-01' TIMESERIES AUTO
@@ -3267,13 +3267,13 @@ tx / rx
 
 **W6 · Taux de trafic de publication par rapport au trafic de création** — Formule, N
 
-`publish` de requête :
+Requête `publish`:
 
 ```sql
 SELECT count(*) AS v FROM Transaction WHERE host LIKE '%publish%'
 ```
 
-`author` de requête :
+Requête `author`:
 
 ```sql
 SELECT count(*) AS v FROM Transaction WHERE host LIKE '%author%'
@@ -3285,15 +3285,15 @@ Formule :
 publish / author
 ```
 
-**W7 · Erreur pondérée de budget brûlure (SLO 99,9 %)** — Formule, L
+**S7 · Erreur pondérée budget burn (SLO 99,9 %)** — Formule, L
 
-`errors` de requête :
+Requête `errors`:
 
 ```sql
 SELECT count(*) AS v FROM Transaction WHERE status = 'Error' TIMESERIES AUTO
 ```
 
-`total` de requête :
+Requête `total`:
 
 ```sql
 SELECT count(*) AS v FROM Transaction TIMESERIES AUTO
@@ -3307,18 +3307,18 @@ Formule (taux de combustion : 1,0 = consommation du budget exactement selon le c
 
 ### 11.10 Explorateur de services (piloté par les variables)
 
-**Objectif :** un panorama que toute équipe peut pointer vers _son service et son environnement_
+**Objectif :** un panorama que toute équipe peut pointer vers _son service et environnement_.
 
 >[!WARNING]
-> Consultez la **limitation de build actuelle** dans [tutoriel 3, étape 8.7](#87-make-dashboards-reusable-with-variables) : les `{{variables}}` dans le widget SQL ne peuvent pas encore être prévisualisées ni enregistrées. Tant que cela n’est pas corrigé, remplacez chaque `{{…}}` par un littéral (par exemple, `'checkout'`) et utilisez _Dupliquer_ pour cloner la carte par service. La conception ci-dessous est prête pour le cas où la substitution serait prise en charge de bout en bout.
+> Consultez la **limitation de build actuelle** dans [Tutoriel 3, étape 8.7](#87-make-dashboards-reusable-with-variables) : `{{variables}}` dans le widget SQL ne peut pas encore être prévisualisé ni enregistré. Jusqu’à ce que cela soit corrigé, remplacez chaque `{{…}}` par un littéral (par exemple, `'checkout'`) et utilisez _Dupliquer_ pour cloner le panorama par service. La conception ci-dessous est prête pour le cas où la substitution serait prise en charge de bout en bout.
 
 **Variables**
 
-| Nom | Libellé | Type | Multi | Numérique | Définition |
+| Nom | Libellé | Type&amp;nbsp; | Multi | Numérique | Définition |
 | -------- | ------------------- | ------------ | ----- | ------- | ---------------------------------------------------------- |
 | `svc` | Service | À partir d’une requête | ✔ |         | `SELECT count(*) FROM Transaction FACET service LIMIT 200` |
 | `env` | Environnement | À partir d’une requête | ✔ |         | `SELECT count(*) FROM Span FACET environment LIMIT 50` |
-| `slowMs` | Seuil lent (ms) | Zone de texte |       | ✔ | `2000` par défaut |
+| `slowMs` | Seuil lent (ms) | Zone de texte |       | ✔ | par défaut `2000` |
 
 ```text
 Section: "{{svc}} in {{env}}"
@@ -3329,7 +3329,7 @@ Section: "{{svc}} in {{env}}"
 │ T Downstream calls (12w)                               │
 ```
 
-**W1 · Demandes —{{svc}}** — N
+**S1 · Demandes —{{svc}}** — N
 
 ```sql
 SELECT count(*) AS requests FROM Transaction WHERE service IN ({{svc}}) AND environment IN ({{env}})
@@ -3341,13 +3341,13 @@ SELECT count(*) AS requests FROM Transaction WHERE service IN ({{svc}}) AND envi
 SELECT percentage(*, WHERE status = 'Error') AS errorRate FROM Transaction WHERE service IN ({{svc}}) AND environment IN ({{env}})
 ```
 
-**W3 · p95** — N, `ms`
+**S3 · p95** — N, `ms`
 
 ```sql
 SELECT percentile(duration, 95) AS p95 FROM Transaction WHERE service IN ({{svc}}) AND environment IN ({{env}})
 ```
 
-**W4 · Demandes lentes** — N
+**S4 · Demandes lentes** — N
 
 ```sql
 SELECT count(*) AS slow FROM Transaction WHERE service IN ({{svc}}) AND environment IN ({{env}}) AND duration > {{slowMs}}
@@ -3365,13 +3365,13 @@ SELECT count(*) AS requests FROM Transaction WHERE service IN ({{svc}}) AND envi
 SELECT percentile(duration, 95) AS p95 FROM Transaction WHERE service IN ({{svc}}) AND environment IN ({{env}}) FACET service TIMESERIES AUTO
 ```
 
-**W7 · Exploitation** — T
+**S7 · Opérations** — T
 
 ```sql
 SELECT count(*) AS calls, percentile(duration, 95) AS p95, percentage(*, WHERE status = 'Error') AS errorPct FROM Transaction WHERE service IN ({{svc}}) AND environment IN ({{env}}) FACET service, name ORDER BY calls DESC LIMIT 100
 ```
 
-**W8 · Demandes lentes (événements)** — T
+**S8 · Demandes lentes (événements)** — T
 
 ```sql
 SELECT timestamp, service, host, name, urlPath, duration, traceId FROM Transaction WHERE service IN ({{svc}}) AND duration > {{slowMs}} ORDER BY duration DESC LIMIT 200
@@ -3385,7 +3385,7 @@ SELECT count(*) AS calls, percentile(duration, 95) AS p95, count(*) FILTER (WHER
 
 [↑ Haut de la page](#top)
 
-&#x200B;# Fonctionner
+# Fonctionner
 
 ## 12. Performance
 
@@ -3393,26 +3393,26 @@ Chaque requête s’exécute avec un délai d’expiration de 15 secondes et un 
 
 ### 12.1 Accélération de cumul (automatique)
 
-Les graphiques `Transaction` lisent les tableaux préagrégés lorsque **tous** ceux-ci sont conservés :
+`Transaction` graphiques lisent les tableaux préagrégés lorsque **tous** d’entre eux contiennent :
 
 | Condition | Condition requise |
 | ----------------- | ------------------------------------------------------------------------------------------------------------------------ |
 | Forme | La requête a `TIMESERIES` (les totaux des nombres/tableaux sont toujours lus en brut pour l&#39;exactitude) |
 | Fenêtre | ≥ 3 h (niveau 1 min) · ≥ 1 j (niveau 5 min) · ≥ 7 j (niveau 1 h) |
 | Agrégats | uniquement `count(*)`, `percentage(*, WHERE status = 'Error')`, `apdex(duration, 500)`, `percentile(duration, 50 \| 95 \| 99)` |
-| `FACET` / `WHERE` | uniquement le `service`, le `appInstance` et le `kind` |
+| `FACET` / `WHERE` | uniquement le `service`, `appInstance`, `kind` |
 
-`CpuUtilization` et `MemoryUtilization` (`average(value)`) et `JvmCpuRecentUtilization` (`average(value)`) graphiques avec `FACET host`/`WHERE host …` sur ≥ 3 h lisent des cumuls d’une minute.
+`CpuUtilization` et `MemoryUtilization` (`average(value)`) et `JvmCpuRecentUtilization` (`average(value)`) graphiques avec `FACET host` / `WHERE host …` sur ≥ 3 h ont lu des cumuls d’une minute.
 
-**Conseil de conception :** pour les widgets de tendance de 7 à 31 jours, restez fidèle à l’ensemble adapté au cumul (p95, pourcentage d’erreur, Apdex @ 500, nombre, service FACET) - ils restent rapides quelle que soit la plage. Enregistrez les filtres `FACET host`/`name`, `average(duration)` ou `urlPath` pour les fenêtres ou les tableaux plus courts.
+**Conseil de conception :** pour les widgets de tendance de 7 à 31 jours, tenez-vous en à l&#39;ensemble de cumuls conviviaux (p95, pourcentage d&#39;erreur, Apdex @ 500, count, service FACET) — ils restent rapides à n&#39;importe quelle plage. Enregistrez les filtres `FACET host`/`name`, `average(duration)` ou `urlPath` pour des fenêtres ou des tableaux plus courts.
 
 ### 12.2 Conseils généraux
 
-- Utilisez des `LIMIT` sur chaque requête à facettes, en particulier `FACET urlPath`, `traceId` et `jcr.path` (cardinalité élevée).
-- Filtrez tôt avec des `WHERE` sur les attributs de faible cardinalité (`service`, `kind`, `status`).
-- Préférez la `Transaction` à la `Span` lorsque vous n’avez besoin que de requêtes entrantes, avec beaucoup moins de lignes.
-- `uniqueCount` est exact ; sur les attributs de cardinalité élevée sur de longues fenêtres, il s’agit de l’agrégat le plus cher.
-- Evitez les `TIMESERIES MAX` sauf les fenêtres de quelques minutes.
+- Utilisez `LIMIT` sur chaque requête à facettes, en particulier `FACET urlPath`, `traceId`, `jcr.path` (cardinalité élevée).
+- Filtrez tôt avec `WHERE` sur les attributs de faible cardinalité (`service`, `kind`, `status`).
+- Préférez `Transaction` à `Span` lorsque vous n’avez besoin que de requêtes entrantes ; beaucoup moins de lignes.
+- `uniqueCount` est exact ; sur les attributs à cardinalité élevée sur de longues fenêtres, il s’agit de l’agrégat le plus coûteux.
+- Évitez `TIMESERIES MAX` sauf pour les fenêtres de quelques minutes.
 - Les widgets du tableau de bord sont mis en cache pendant 30 s ; le bouton d’actualisation force une nouvelle exécution.
 - Un widget qui atteint le délai d’expiration de 15 secondes ou les erreurs de budget de lecture d’octets : rétrécit la fenêtre, ajoute des filtres ou réduit les facettes.
 
@@ -3420,37 +3420,37 @@ Les graphiques `Transaction` lisent les tableaux préagrégés lorsque **tous** 
 
 ## &#x200B;13. Résolution des problèmes
 
-Des messages d’erreur s’affichent sous l’éditeur lorsque vous **Valider** ou **Exécuter** une requête, ainsi que sur le widget lui-même dans un tableau de bord. Recherchez le message dans la première colonne.
+Les messages d’erreur s’affichent sous l’éditeur lorsque vous **Validez** ou **Exécutez** une requête, ainsi que sur le widget lui-même dans un tableau de bord. Recherchez le message dans la première colonne.
 
-| Message/symptôme | Cause | Correctif |
+| Message/symptôme | Cause | Corriger |
 | ---------------------------------------------------------------------------- | ------------------------------------------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------- |
-| `Unknown entity 'X'` | Nom de faute de frappe ou de non-catalogue | Cochez [Dictionnaire de données](#5-data-dictionary) / le panneau du guide de requête . |
-| `Attribute 'x' is not available on Entity` | Attribut qui ne figure pas sur cette entité (par exemple, `duration` sur `CpuUtilization`) | Attributs de trace par rapport aux attributs de mesure — voir [Dictionnaire de données](#5-data-dictionary). |
+| `Unknown entity 'X'` | Nom de faute de frappe ou de non-catalogue | Vérifiez [Dictionnaire de données](#5-data-dictionary)/le panneau du guide de requête. |
+| `Attribute 'x' is not available on Entity` | Attribut non présent dans cette entité (par exemple `duration` sur `CpuUtilization`) | Attributs de trace par rapport aux attributs de mesure — voir [Dictionnaire de données](#5-data-dictionary). |
 | `Raw attributes cannot be mixed with aggregates; use FACET to group results` | `SELECT service, count(*)` | `SELECT count(*) … FACET service`. |
 | `FACET and TIMESERIES require an aggregate query` | Requête d’événement avec FACET/TIMESERIES | Utilisez un agrégat. |
 | `FACET supports at most five attributes` | > 5 facettes | Réduire. |
 | `average requires a numeric attribute` | e.g. `average(service)` | Utilisez `uniqueCount`/`latest` ou un attribut numérique. |
-| `rate requires TIMESERIES` / `rate is only available for counter measures` | `rate()` sans TIMESERIES ou sur une jauge | Ajoutez des `TIMESERIES AUTO` ; utilisez une entité de compteur de ✔ ([entités de mesure traitées](data-dictionary.md#curated-metric-entities)) ; pour les jauges, utilisez `derivative()`. |
+| `rate requires TIMESERIES` / `rate is only available for counter measures` | `rate()` sans TIMESERIES ou sur une jauge | Ajoutez `TIMESERIES AUTO` ; utilisez une entité de compteur ✔ ([Entités de mesure sélectionnées](data-dictionary.md#curated-metric-entities)) ; pour les jauges, utilisez `derivative()`. |
 | `rate cannot be combined with other aggregates` | Plusieurs éléments avec `rate()` | Un `rate()` par widget ; à combiner avec une formule. |
 | `percentOfTotal cannot be combined with TIMESERIES` | — | Supprimez des SÉRIES CHRONOLOGIQUES. |
-| `apdex requires an entity with a status attribute` | `apdex` sur une entité de mesure | Utilisez `Transaction`/`Span`/`AppRequest`. |
+| `apdex requires an entity with a status attribute` | `apdex` sur une entité de mesure | Utiliser `Transaction`/`Span`/`AppRequest`. |
 | `ORDER BY 'x' must reference a selected value or alias` | Tri par un élément non sélectionné | Alias l’agrégat et classement par alias. |
 | `IN requires between 1 and 100 values` | — | Fractionner ou utiliser `LIKE`. |
 | `Use IS NULL or IS NOT NULL for null comparisons` | `attr = NULL` | Utilisation `IS NULL`. |
-| `Unexpected character '{'` | `{{variable}}` dans l’aperçu du widget Ajouter ou sur Enregistrer | Voir [Tutoriel 3, étape 8.7](#87-make-dashboards-reusable-with-variables) limitation. |
-| `Unexpected character ';'` / `'"'` | Points-virgules ou guillemets doubles | Supprimez `;` ; utilisez des guillemets simples. |
-| `Expected a positive duration such as 30 minutes` | `TIMESERIES 5m` | Écrivez `TIMESERIES 5 minutes`. |
+| `Unexpected character '{'` | `{{variable}}` dans l’aperçu du widget Ajouter ou lors de l’enregistrement | Voir [Tutoriel 3, étape 8.7](#87-make-dashboards-reusable-with-variables) limitation. |
+| `Unexpected character ';'` / `'"'` | Points-virgules ou guillemets doubles | Supprimer `;` ; utiliser des guillemets simples. |
+| `Expected a positive duration such as 30 minutes` | `TIMESERIES 5m` | Écrire `TIMESERIES 5 minutes`. |
 | `Time range cannot exceed 31 days` | Sélecteur > 31 j | Étroite la fenêtre. |
 | `Select a customer before running a SQL query` | Aucun client/client de démonstration | Sélectionnez un client dans le sélecteur de client. |
-| `All queries in a formula must be the same kind…` | Combinaison du total et des SÉRIES TEMPORELLES, ou une FACETTE | Rendre toutes les sous-requêtes simples ou `TIMESERIES AUTO` ; supprimer la FACETTE. |
+| `All queries in a formula must be the same kind…` | Combinaison du total et des SÉRIES TEMPORELLES, ou une FACETTE | Rendre toutes les sous-requêtes simples ou toutes les `TIMESERIES AUTO` ; supprimer la FACETTE. |
 | `Query 'x' must select exactly one metric…` | La sous-requête comporte deux agrégats | Un agrégat par sous-requête. |
 | `Unknown query name 'x' - must be one of: …` | La formule référence un nom manquant. | Faire correspondre exactement les noms (respect de la casse). |
-| **Échec de l’enregistrement** | Une requête de widget est non valide côté serveur (souvent `{{var}}`) | Ouvrez chaque widget récemment modifié et **Exécuter** ; corrigez ou supprimez le widget non valide. |
-| _Sélectionner une valeur pour{{x}}_ | La variable n’a pas de sélection. | Sélectionnez une valeur dans la barre des variables. |
-| _Aucune activité au cours de la dernière ..._ | Aucune ligne dans la fenêtre | Élargissez la fenêtre ; vérifiez les filtres avec une requête de découverte ([découverte des données](#101-data-discovery)). |
+| **Échec de l’enregistrement** | Une requête de widget n’est pas valide côté serveur (souvent `{{var}}`) | Ouvrez chaque widget récemment modifié et **Exécutez-le** ; corrigez ou supprimez le widget non valide. |
+| _Select une valeur pour{{x}}_ | La variable n’a pas de sélection. | Sélectionnez une valeur dans la barre des variables. |
+| _Aucune activité au cours de la dernière ..._ | Aucune ligne dans la fenêtre | Élargissez la fenêtre ; vérifiez les filtres avec une requête de découverte ([Découverte des données](#101-data-discovery)). |
 | Lignes brisées en points | Compartiment inférieur au rythme des données | Utilisez `TIMESERIES AUTO` (≥ 2 min) ou un graphique à barres. |
 | La facette affiche un groupe de chaînes vide | Attribut manquant sur certaines lignes | Ajoutez `WHERE attr != ''`. |
-| _Ce panneau SQL hérité n’est plus exécuté_ | Panneau de l’ancien créateur raw-SQL | Modifier → recréer dans SQL. |
+| _Ce panneau SQL hérité n&#39;est plus exécuté_ | Panneau de l’ancien créateur raw-SQL | Modifier → recréer dans SQL. |
 
 [↑ Haut de la page](#top)
 
@@ -3477,7 +3477,7 @@ Des messages d’erreur s’affichent sous l’éditeur lorsque vous **Valider**
 
 ### 14.2 Format du fichier d’exportation
 
-Utilisez **Export** pour le produire ; **Import** pour le charger. Utile pour les tableaux de bord de contrôle de version ou pour les promouvoir entre les clients.
+Utilisez **Export** pour produire ceci ; **Import** pour le charger. Utile pour les tableaux de bord de contrôle de version ou pour les promouvoir entre les clients.
 
 ```json
 {
@@ -3555,7 +3555,7 @@ Utilisez **Export** pour le produire ; **Import** pour le charger. Utile pour le
 }
 ```
 
-`vizType` valeurs : `timeseries` (ligne), `area`, `bar`, `pie`, `stat` (nombre), `table`. Seuil `status` : `ok` (vert), `warning` (ambre), `error` (rouge).
+`vizType` valeurs : `timeseries` (ligne), `area`, `bar`, `pie`, `stat` (nombre), `table`. Seuil `status` : `ok` (vert), `warning` (orange), `error` (rouge).
 
 ### 14.3 Aide-mémoire d&#39;une page
 

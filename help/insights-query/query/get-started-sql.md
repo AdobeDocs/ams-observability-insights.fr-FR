@@ -9,11 +9,11 @@ ht-degree: 1%
 
 # Commencer
 
-**Langage de requête d’Adobe Observability Insights (SQL)** — interroger, représenter sous forme de graphique et de tableau de bord votre télémétrie dans Adobe Observability Insights.
+**Langage de requête d’Adobe Observability Insights (SQL)** — interrogez, représentez sous forme de graphique et de tableau de bord votre télémétrie dans Adobe Observability Insights.
 
 |                |                                                                  |
 | -------------- | ---------------------------------------------------------------- |
-| **S’applique à** | Interface utilisateur d’Insights → **Explorer** et **Tableaux de bord** (tableaux de bord personnalisés) |
+| **S’applique à** | → de l’interface utilisateur d’Insights **Explorer** et **Tableaux de bord** (tableaux de bord personnalisés) |
 | **Audience** | Ingénieurs, ingénieurs et utilisatrices et utilisateurs et utilisatrices expérimentés qui connaissent SQL |
 
 >[!TIP]
@@ -24,7 +24,7 @@ ht-degree: 1%
 
 Le langage de requête d’Insights est un langage de requête de type SQL pour vos données Observability Insights. Il s’agit de la même langue derrière chaque widget de tableau de bord personnalisé et la page **Explorer**, afin que vous puissiez créer les vues dont votre équipe a besoin.
 
-SQL fonctionne avec des **entités**, qui sont des vues logiques conviviales telles que `Transaction`, `Span` ou `CpuUtilization`. Vous ne devez jamais interroger directement des tables de stockage. Observability Insights compile chaque requête SQL en une requête d’entrepôt de données paramétrée et sécurisée. Il étend toujours cette requête à votre client et à la fenêtre temporelle sélectionnée.
+SQL fonctionne avec **entities**, qui sont des vues logiques conviviales telles que `Transaction`, `Span` ou `CpuUtilization`. Vous ne devez jamais interroger directement des tables de stockage. Observability Insights compile chaque requête SQL en une requête d’entrepôt de données paramétrée et sécurisée. Il étend toujours cette requête à votre client et à la fenêtre temporelle sélectionnée.
 
 ```sql
 SELECT count(*) AS requests FROM Transaction TIMESERIES AUTO
@@ -34,13 +34,13 @@ SELECT count(*) AS requests FROM Transaction TIMESERIES AUTO
 
 Utilisez SQL pour :
 
-- **Créer des graphiques** du débit, du taux d’erreur, de la latence, d’Apdex, de CPU, de la mémoire, du tas JVM, du disque et du réseau au fil du temps.
-- **Répondez à des questions spécifiques** telles que « Quels chemins d’URL au niveau de publication ont la pire p95 ? » ou « quel domaine en aval échoue ? »
-- **Enquêter sur les incidents** en analysant en profondeur les requêtes individuelles et les ID de suivi, à partir d’un KPI.
-- **Créer des tableaux de bord** avec des indicateurs clés de performance, des tendances, des tableaux, des formules, des notes, des en-têtes de section et des variables.
-- **Charges de travail Profile AEM** (Adobe Experience Manager) à l’aide des attributs Sling, JSP, JCR, Dispatcher et GraphQL.
+- **Créer des graphiques** de débit, taux d’erreur, latence, Apdex, CPU, mémoire, tas JVM, disque et réseau au fil du temps.
+- **Répondez à des questions spécifiques**, par exemple « Quels chemins d’URL au niveau de publication ont le plus mauvais p95 ? » ou « quel domaine en aval échoue ? »
+- **Enquêter sur les incidents** en analysant en profondeur les requêtes individuelles et les ID de suivi à partir d’un KPI.
+- **Créez des tableaux de bord** avec des KPI, des tendances, des tableaux, des formules, des notes, des en-têtes de section et des variables.
+- **Charges de travail de Profile AEM** (Adobe Experience Manager) à l’aide des attributs Sling, JSP, JCR, Dispatcher et GraphQL.
 
-SQL prend en charge les requêtes **événement**, qui renvoient des lignes de requête individuelles, et les requêtes **agrégées**, qui renvoient des totaux, des centiles, des taux, des répartitions et des séries temporelles.
+SQL prend en charge les **requêtes d’événement**, qui renvoient des lignes de requête individuelles, et les **requêtes agrégées**, qui renvoient des totaux, des centiles, des taux, des répartitions et des séries temporelles.
 
 >[!TIP]
 >
@@ -53,7 +53,7 @@ SQL peut interroger quatre familles de données. La liste complète se trouve da
 | Famille | Entités | Questions courantes |
 | ------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------ | -------------------------------------------------------------------- |
 | **Traces (APM)** | `Transaction` (requêtes entrantes), `AppRequest` (requêtes + consommateurs de messages), `Span` (chaque étendue) | Débit, latence, erreurs, Apdex, appels en aval, chemins de code AEM |
-| **Mesures d’exécution et d’hôte traitées** | `CpuUtilization`, `MemoryUtilization`, `LoadAverage5m`, `DiskUtilization`, `NetworkReceiveRate`, `JvmHeapUsed`, `JvmThreadCount`, `DispatcherRequestRate` et plus encore | Saturation, capacité, intégrité de JVM, charge du Dispatcher |
+| **Mesures d’exécution et d’hôte sélectionnées** | `CpuUtilization`, `MemoryUtilization`, `LoadAverage5m`, `DiskUtilization`, `NetworkReceiveRate`, `JvmHeapUsed`, `JvmThreadCount`, `DispatcherRequestRate` et plus | Saturation, capacité, intégrité de JVM, charge du Dispatcher |
 | **Mesures génériques** | `MetricGauge`, `MetricSum` | Toute mesure OpenTelemetry par nom, découverte de mesures |
 | **Composition d’étendue préagrégée** | `SpanBreakdown` | Les opérations enfants qui constituent une transaction |
 
@@ -65,10 +65,10 @@ SQL peut interroger quatre familles de données. La liste complète se trouve da
 
 | Où : | Comment l’ouvrir | C&#39;est pour quoi ? |
 | ----------------------- | ------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| **Explorer** | Navigation de gauche → **Explorer** | Analyse ad hoc. Utilisez l&#39;onglet **Visual Builder** ou **SQL**, **Valider**, puis **Exécuter** (⌘/Ctrl + Entrée). Comprend des requêtes **Historique** et **Enregistrées** ainsi qu’un panneau **Guide de requête**. |
-| **Tableaux de bord** | La navigation de gauche → **Tableaux de bord** → ouvrir ou créer un tableau de bord → **Ajouter un widget** | Graphiques, KPI et tableaux persistants, combinés en tableaux de bord. |
-| **Widgets de formule** | **Ajouter un widget → une formule** | Combinez 2 à 6 requêtes SQL avec des opérations arithmétiques (ratios, headroom, taux de combustion). |
-| **Variables de tableau de bord** | **+ Variable → d’une requête** | Renseignez un sélecteur à partir des valeurs distinctes d’une requête SQL `FACET`. |
+| **Explorer** | → de navigation de gauche **Explorer** | Analyse ad hoc. Utilisez **Visual Builder** ou l’onglet **SQL**, **Valider**, puis **Exécuter** (⌘/Ctrl + Entrée). Inclut les requêtes **History** et **Enregistrées** ainsi qu’un panneau de **Guide de requête**. |
+| **Tableaux De Bord** | → de navigation de gauche **Tableaux de bord** → ouvrir ou créer un tableau de bord → **Ajouter un widget** | Graphiques, KPI et tableaux persistants, combinés en tableaux de bord. |
+| **Widgets de formule** | **Ajouter un widget → Formule** | Combinez 2 à 6 requêtes SQL avec des opérations arithmétiques (ratios, headroom, taux de combustion). |
+| **Variables du tableau de bord** | **+ Variable → à partir d&#39;une requête** | Renseignez un sélecteur à partir des valeurs distinctes d’une requête SQL `FACET`. |
 | **Inspection des requêtes** | Survoler un graphique → inspecter la requête | Affichez le code SQL sous-jacent à un graphique intégré ou de tableau de bord. |
 
 ### Structure de requête SQL
@@ -101,10 +101,10 @@ Les règles SQL sont les suivantes :
 | **Clauses obligatoires** | `SELECT` et `FROM` sont requis. Toutes les autres clauses sont facultatives. Vous pouvez commencer par : `FROM Transaction SELECT count(*)` est également valide. |
 | **Ordre des clauses** | Les clauses après `FROM` peuvent apparaître dans n’importe quel ordre. Chaque clause ne peut apparaître qu&#39;une seule fois. |
 | **Taille de la requête** | Une requête doit faire 4 Ko ou moins. |
-| **Respect de la casse** | Les mots-clés, noms de fonction, noms d’entité et noms d’attribut ne respectent **pas** la casse. Valeurs de chaîne **sont sensibles** la casse (`'Error'` ≠ `'error'`). |
-| **chaînes** | Utilisez des guillemets simples : `WHERE status = 'Error'`. Pour inclure une citation, doublez-la : `'O''Brien'`. Les guillemets doubles ne sont pas acceptés. |
+| **Respect de la casse** | Les mots-clés, noms de fonction, noms d&#39;entité et noms d&#39;attribut ne sont **pas** sensibles à la casse. Les valeurs de chaîne **sont** sensibles à la casse (`'Error'` ≠ `'error'`). |
+| **Chaînes** | Utilisez des guillemets simples : `WHERE status = 'Error'`. Pour inclure un devis, doublez-le : `'O''Brien'`. Les guillemets doubles ne sont pas acceptés. |
 | **Littéraux** | Chaînes, nombres (y compris négatifs et décimaux), `TRUE`, `FALSE`, `NULL`. |
-| **Noms d’attributs** | Les noms peuvent contenir des lettres, des chiffres, des `_` et des `.` (par exemple, `http.statusCode`). Pas besoin de backticks. |
-| **Agrégats et attributs** | Une requête sélectionne des attributs bruts (une liste d’événements) ou des agrégats, jamais les deux. Pour regrouper, utilisez `FACET`. |
-| **Période** | La valeur par défaut est la dernière heure. La durée maximale est de 31 jours. Dans les tableaux de bord et dans Explorer, le **sélecteur d’heure** définit la fenêtre (voir [Fenêtre temporelle](how-to-query-sql.md#time-window-precedence)). |
-| **Non pris en charge** | Points-virgules, commentaires, sous-requêtes, jointures, `SELECT *`, correspondance entre les attributs dans `SELECT`, `HAVING`, `COMPARE WITH`. Voir [Ce que SQL ne fait pas](sql-query-examples.md#what-sql-doesnt-do) pour d’autres solutions. |
+| **Noms des attributs** | Les noms peuvent contenir des lettres, des chiffres, `_` et `.` (par exemple `http.statusCode`). Pas besoin de backticks. |
+| **Agrégats ou attributs** | Une requête sélectionne des attributs bruts (une liste d’événements) ou des agrégats, jamais les deux. Pour regrouper, utilisez `FACET`. |
+| **Fenêtre temporelle** | La valeur par défaut est la dernière heure. La durée maximale est de 31 jours. Dans les tableaux de bord et dans Explorer, le **sélecteur de temps** définit la fenêtre (voir [Fenêtre de temps](how-to-query-sql.md#time-window-precedence)). |
+| **Non pris en charge** | Points-virgules, commentaires, sous-requêtes, jointures, `SELECT *`, correspondance entre les attributs dans `SELECT`, `HAVING`, `COMPARE WITH`. Voir [Ce que SQL ne fait pas](sql-query-examples.md#what-sql-doesnt-do) pour d&#39;autres alternatives. |

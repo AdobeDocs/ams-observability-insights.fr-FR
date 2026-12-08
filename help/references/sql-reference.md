@@ -31,21 +31,21 @@ FROM   <Entity>
 
 >[!NOTE]
 >
-> Les annotations `--` ci-dessus sont uniquement de la documentation. SQL lui-même n&#39;accepte pas les commentaires.
+> Les `--` annotations ci-dessus sont uniquement de la documentation. SQL lui-même n&#39;accepte pas les commentaires.
 
 ### Clauses obligatoires
 
-#### `SELECT` — que retourner
+#### `SELECT` - quoi retourner ?
 
 +++Afficher les détails
 
-`SELECT` répertorie **attributs bruts** (requête d’événement) ou **fonctions d’agrégation** (requête d’agrégation). On ne peut pas mélanger les deux.
+`SELECT` répertorie **les attributs bruts** (une requête d’événement) ou **les fonctions d’agrégation** (une requête d’agrégation). On ne peut pas mélanger les deux.
 
 | Formulaire | Exemple | Résultat |
 | ------------ | -------------------------------------------------- | ------------------------------------------------- |
 | Attributs | `SELECT timestamp, name, duration` | Lignes d’événements individuels (100 par défaut) |
 | Agrégats | `SELECT count(*), average(duration)` | Une valeur par agrégat (par facette/intervalle) |
-| Avec des alias | `SELECT count(*) AS requests` | `requests` du libellé de la colonne |
+| Avec des alias | `SELECT count(*) AS requests` | Libellé de la colonne `requests` |
 | Alias cité | `SELECT percentile(duration, 95) AS 'p95 latency'` | Libellé avec espaces |
 
 Liste des événements :
@@ -62,17 +62,17 @@ SELECT count(*) AS requests, average(duration) AS avgMs, max(duration) AS maxMs 
 
 Règles :
 
-- `SELECT *` n’est pas pris en charge. Répertoriez les attributs souhaités.
-- Les correspondances entre attributs ou agrégats (`sum(a) / count(*)`) ne sont pas prises en charge. Utilisez un [widget de formule](#86-combine-queries-with-formula-widgets).
-- Le mélange des attributs et des agrégats échoue avec _Les attributs bruts ne peuvent pas être mélangés avec des agrégats ; utilisez la facette pour regrouper les résultats_.
+- `SELECT *` n&#39;est pas pris en charge. Répertoriez les attributs souhaités.
+- La correspondance entre les attributs ou les agrégats (`sum(a) / count(*)`) n&#39;est pas prise en charge. Utilisez un widget [Formule](#86-combine-queries-with-formula-widgets).
+- Le mélange des attributs et des agrégats échoue avec _Les attributs bruts ne peuvent pas être mélangés avec les agrégats. Utilisez la FACETTE pour regrouper les résultats_.
 
 +++
 
-#### `FROM` : entité à interroger
+#### `FROM` - l&#39;entité à interroger
 
 +++Afficher les détails
 
-`FROM` noms exacts **un** entité du [dictionnaire de données](#data-dictionary). Le nom de l’entité n’est pas sensible à la casse.
+`FROM` noms exactement **une** entité du [dictionnaire de données](#data-dictionary). Le nom de l’entité n’est pas sensible à la casse.
 
 ```sql
 SELECT count(*) FROM Transaction
@@ -82,7 +82,7 @@ SELECT count(*) FROM Transaction
 FROM Span SELECT count(*) FACET kind
 ```
 
-Chaque entité possède une portée fixe. Par exemple, `Transaction` correspond toujours à l’étendue du serveur et `CpuUtilization` correspond toujours à la mesure CPU occupé avec `value` converti en pourcentage. Vous ne pouvez pas interroger plus d&#39;une entité dans une seule requête. Pour combiner des entités, utilisez un [widget de formule](#86-combine-queries-with-formula-widgets).
+Chaque entité possède une portée fixe. Par exemple, `Transaction` est toujours une étendue de serveur, et `CpuUtilization` est toujours la mesure CPU-occupée avec `value` converti en pourcentage. Vous ne pouvez pas interroger plus d&#39;une entité dans une seule requête. Pour combiner des entités, utilisez un widget [Formule](#86-combine-queries-with-formula-widgets).
 
 +++
 
@@ -92,7 +92,7 @@ Chaque entité possède une portée fixe. Par exemple, `Transaction` correspond 
 
 +++Afficher les détails
 
-Utilisez `AS` pour donner à un agrégat ou à un attribut un nom lisible. L’alias devient l’en-tête de colonne, le libellé de légende et le nom que vous référencez dans `ORDER BY`.
+Utilisez `AS` pour donner à un agrégat ou à un attribut un nom lisible. L&#39;alias devient l&#39;en-tête de colonne, le libellé de légende et le nom que vous référencez dans `ORDER BY`.
 
 ```sql
 SELECT count(*) AS requests, percentile(duration, 95) AS p95 FROM Transaction FACET service ORDER BY p95 DESC LIMIT 10
@@ -110,7 +110,7 @@ SELECT percentile(duration, 95) AS 'p95 latency (ms)' FROM Transaction TIMESERIE
 
 +++Afficher les détails
 
-`FACET` regroupe les résultats en fonction d’attributs **5** maximum, tels que les `GROUP BY` SQL.
+`FACET` regroupe les résultats en fonction d&#39;un maximum de **5** attributs, tels que SQL `GROUP BY`.
 
 ```sql
 SELECT count(*) FROM Transaction FACET service, http.method, http.statusCode LIMIT 30
@@ -119,7 +119,7 @@ SELECT count(*) FROM Transaction FACET service, http.method, http.statusCode LIM
 | Requête | Ce que `LIMIT n` signifie | Par défaut |
 | ---------------------------- | ----------------------------------------------------------------------------------------------------------------------------- | --------------------------------- |
 | `FACET` sans `TIMESERIES` | Nombre de lignes | 10 |
-| `FACET` avec `TIMESERIES` | **N premières séries**, classées par la somme du premier agrégat sur l’ensemble de la fenêtre. Chaque intervalle est conservé pour ces séries. | Toutes les séries (avec une limite de 5 000 lignes) |
+| `FACET` avec `TIMESERIES` | **Top n des séries**, classé par la somme du premier agrégat sur toute la fenêtre. Chaque intervalle est conservé pour ces séries. | Toutes les séries (avec une limite de 5 000 lignes) |
 
 Série temporelle à facettes, top 5 :
 
@@ -131,11 +131,11 @@ Les valeurs de facettes peuvent être des chaînes ou des nombres. Les chaînes 
 
 +++
 
-#### `FILTER` — agrégats conditionnels
+#### `FILTER` - agrégats conditionnels
 
 +++Afficher les détails
 
-Ajoutez des `FILTER (WHERE condition)` à n’importe quel agrégat pour le calculer sur un sous-ensemble de lignes. Vous pouvez ainsi comparer plusieurs conditions en une seule passe.
+Ajoutez `FILTER (WHERE condition)` à n’importe quel agrégat pour le calculer sur un sous-ensemble de lignes. Vous pouvez ainsi comparer plusieurs conditions en une seule passe.
 
 ```sql
 SELECT count(*) AS total, count(*) FILTER (WHERE status = 'Error') AS errors, percentile(duration, 95) FILTER (WHERE http.method = 'GET') AS getP95 FROM Transaction FACET service LIMIT 20
@@ -145,7 +145,7 @@ SELECT count(*) AS total, count(*) FILTER (WHERE status = 'Error') AS errors, pe
 
 +++
 
-#### `LIMIT` : nombre de lignes ou de séries
+#### `LIMIT` - nombre de lignes ou de séries
 
 +++Afficher les détails
 
@@ -172,7 +172,7 @@ SELECT count(*) FROM Transaction FACET urlPath LIMIT 50
 
 +++Afficher les détails
 
-`ORDER BY` trie selon un **alias sélectionné ou attribut sélectionné**. La direction par défaut est `DESC`.
+`ORDER BY` trie en fonction d&#39;un **alias ou d&#39;un attribut sélectionné**. La direction par défaut est `DESC`.
 
 ```sql
 SELECT count(*) AS requests, percentile(duration, 95) AS p95 FROM Transaction FACET name ORDER BY p95 DESC LIMIT 20
@@ -182,12 +182,12 @@ SELECT count(*) AS requests, percentile(duration, 95) AS p95 FROM Transaction FA
 | ----------------- | --------------------------------------------------------------------------- |
 | Panneau publicitaire / facette | Premier agrégat, `DESC` |
 | Série temporelle | Heure, `ASC` |
-| Événements | Première colonne sélectionnée, `DESC` (`timestamp` donc en premier pour « la plus récente ») |
+| Événements | Première colonne sélectionnée, `DESC` (placez `timestamp` en premier pour « le plus récent en premier ») |
 
 Règles :
 
-- Référencer quelque chose qui n&#39;est pas sélectionné échoue avec _ORDER BY &#39;x&#39; doit référencer une valeur ou un alias sélectionné_.
-- N’ajoutez pas de `ORDER BY` à une requête `TIMESERIES`. Il remplace l’ordre de temps nécessaire aux graphiques.
+- La référence à un élément qui n&#39;est pas sélectionné échoue avec _ORDER BY &#39;x&#39; doit référencer une valeur ou un alias sélectionné_.
+- Ne pas ajouter `ORDER BY` à une requête `TIMESERIES`. Il remplace l’ordre de temps nécessaire aux graphiques.
 
 +++
 
@@ -195,19 +195,19 @@ Règles :
 
 +++Afficher les détails
 
-`SINCE n unit [AGO]` définit l’intervalle à partir duquel la fenêtre commence. Unités : `second`, `minute`, `hour`, `day`, `week` (au singulier ou au pluriel). `AGO` est facultatif.
+`SINCE n unit [AGO]` définit l&#39;intervalle de temps avant le début de la fenêtre. Unités : `second`, `minute`, `hour`, `day`, `week` (au singulier ou au pluriel). `AGO` est facultatif.
 
 ```sql
 SELECT count(*) FROM Transaction SINCE 6 hours ago
 ```
 
 - La valeur par défaut est `SINCE 1 hour ago`.
-- La fenêtre ne peut pas dépasser **31 jours** (_la période ne peut pas dépasser 31 jours_).
+- La période ne peut pas dépasser **31 jours** (_La période ne peut pas dépasser 31 jours_).
 - Les dates absolues (`SINCE '2026-01-01'`) et `TODAY` / `YESTERDAY` ne sont pas prises en charge.
 
 >[!IMPORTANT]
 >
-> Dans les tableaux de bord et dans Explorer, le **sélecteur d’heure) remplace** `SINCE` et `UNTIL`. Voir [&#x200B; Priorité de la fenêtre temporelle &#x200B;](#time-window-precedence).
+> Dans les tableaux de bord et dans Explorer, le sélecteur de temps **remplace** `SINCE` et `UNTIL`. Voir [Priorité de la fenêtre temporelle](#time-window-precedence).
 
 +++
 
@@ -223,7 +223,7 @@ SELECT count(*) FROM Transaction SINCE 6 hours ago
 | `TIMESERIES AUTO` | A propos de la fenêtre ÷ 120, arrondie à 1s / 5s / 10s / 15s / 30s / 1m / 5m / 10m / 15m / 30m / 1h / 3h / 6h / 12h / 1d. **Jamais en dessous de 2 minutes.** |
 | `TIMESERIES MAX` | Intervalles d’une seconde. Utiliser seulement pendant quelques minutes. |
 
-Intervalles de `AUTO` standard :
+`AUTO` compartiments standard :
 
 | Fenêtre | 1 h | 6 h | 24 h | 7 j | 30 j |
 | ------ | ----- | ----- | ------ | --- | ---- |
@@ -239,7 +239,7 @@ SELECT count(*) FROM Transaction TIMESERIES 1 hour SINCE 1 day ago
 
 >[!TIP]
 >
-> Privilégiez les `AUTO` sur les tableaux de bord. Il conserve environ 120 points, quelle que soit l’heure indiquée par le sélecteur. Il évite également les lignes « brisées » par hôte, car les mesures de l’hôte sont grattées environ toutes les 90 secondes.
+> Préférez `AUTO` sur les tableaux de bord. Il conserve environ 120 points, quelle que soit l’heure indiquée par le sélecteur. Il évite également les lignes « brisées » par hôte, car les mesures de l’hôte sont grattées environ toutes les 90 secondes.
 
 +++
 
@@ -247,13 +247,13 @@ SELECT count(*) FROM Transaction TIMESERIES 1 hour SINCE 1 day ago
 
 +++Afficher les détails
 
-`UNTIL NOW` (par défaut) ou `UNTIL n unit [AGO]`. Combinez-la avec `SINCE` pour consulter une fenêtre passée :
+`UNTIL NOW` (par défaut) ou `UNTIL n unit [AGO]`. Combinez-le avec `SINCE` pour examiner une fenêtre passée :
 
 ```sql
 SELECT count(*) AS yesterday FROM Transaction SINCE 2 days ago UNTIL 1 day ago
 ```
 
-`SINCE` doit être antérieur à `UNTIL`. Sinon, la requête échoue avec _SINCE doit être antérieur à Until_.
+`SINCE` doit être antérieur à `UNTIL`. Sinon, la requête échoue avec _PUISQUE doit être antérieur à_.
 
 +++
 
@@ -261,13 +261,13 @@ SELECT count(*) AS yesterday FROM Transaction SINCE 2 days ago UNTIL 1 day ago
 
 +++Afficher les détails
 
-`WHERE` conserve uniquement les lignes correspondant à une condition. Combinez des conditions avec des `AND`, `OR`, `NOT` et parenthèses. Voir [Opérateurs et conditions](#45-operators-and-conditions).
+`WHERE` conserve uniquement les lignes correspondant à une condition. Combiner des conditions avec `AND`, `OR`, `NOT` et des parenthèses. Voir [Opérateurs et conditions](#45-operators-and-conditions).
 
 ```sql
 SELECT count(*) FROM Transaction WHERE service = 'checkout' AND (status = 'Error' OR http.statusCode >= 500)
 ```
 
-`WHERE` ne peut apparaître qu’une seule fois. Mettez toutes les conditions dedans.
+`WHERE` ne peut apparaître qu&#39;une fois. Mettez toutes les conditions dedans.
 
 +++
 
@@ -279,13 +279,13 @@ SELECT count(*) FROM Transaction WHERE service = 'checkout' AND (status = 'Error
 | [`average` / `avg`](#fn-average) | numérique | Même unité que l&#39;entrée | N’importe lequel |
 | [`count`](#fn-count) | `*` ou attribut | Nombre de lignes | N’importe lequel |
 | [`derivative`](#fn-derivative) | numérique | Modification par seconde | Any (nécessite `TIMESERIES`) |
-| [`earliest`](#fn-latest) | n&#39;importe quel [, rang ] | Valeur d’attribut | N’importe lequel |
-| [`latest`](#fn-latest) | n&#39;importe quel [, rang ] | Valeur d’attribut | N’importe lequel |
+| [`earliest`](#fn-latest) | n’importe quel [, rang] | Valeur d’attribut | N’importe lequel |
+| [`latest`](#fn-latest) | n’importe quel [, rang] | Valeur d’attribut | N’importe lequel |
 | [`max` / `min`](#fn-minmax) | quelconque | Même unité que l&#39;entrée | N’importe lequel |
-| [`percentage`](#fn-percentage) | `*` ou attribut, condition de `WHERE` | % | N’importe lequel |
+| [`percentage`](#fn-percentage) | Attribut `*` ou, condition `WHERE` | % | N’importe lequel |
 | [`percentile`](#fn-percentile) | numérique, niveau `p` | Même unité que l&#39;entrée | N’importe lequel |
-| [`percentOfTotal`](#fn-percentoftotal) | numérique | % | Tous (pas de `TIMESERIES`) |
-| [`rate`](#fn-rate) | compteur numérique | Par seconde | Entités de compteur (`TIMESERIES` nécessaire) |
+| [`percentOfTotal`](#fn-percentoftotal) | numérique | % | Any (pas de `TIMESERIES`) |
+| [`rate`](#fn-rate) | compteur numérique | Par seconde | Entités de compteur (nécessite `TIMESERIES`) |
 | [`stddev`](#fn-stddev) | numérique | Même unité que l&#39;entrée | N’importe lequel |
 | [`sum`](#fn-sum) | numérique | Même unité que l&#39;entrée | N’importe lequel |
 | [`uniqueCount`](#fn-uniquecount) | quelconque | Valeurs distinctes | N’importe lequel |
@@ -296,7 +296,7 @@ SELECT count(*) FROM Transaction WHERE service = 'checkout' AND (status = 'Error
 
 +++Afficher les détails
 
-Calcule un score [Apdex](https://www.apdex.org/) compris entre 0 (frustré) et 1 (satisfait), en utilisant le seuil `T` dans l’unité de l’attribut (millisecondes pour `duration`).
+Calcule un score [Apdex](https://www.apdex.org/) de 0 (frustré) à 1 (satisfait), en utilisant le seuil `T` dans l&#39;unité de l&#39;attribut (millisecondes pour `duration`).
 
 | Compartiment | Condition | Poids |
 | ---------- | ------------------------------------ | ------ |
@@ -310,7 +310,7 @@ SELECT apdex(duration, 500) AS apdex FROM Transaction FACET service
 
 - Fonctionne uniquement sur les entités de suivi (`Transaction`, `AppRequest`, `Span`).
 - `T` doit être supérieur à 0. `FILTER` n&#39;est pas autorisé.
-- `apdex(duration, 500)` sur `Transaction` est accéléré par cumul sur de longues fenêtres.
+- Le cumul de `apdex(duration, 500)` sur `Transaction` est accéléré sur de longues fenêtres.
 
 +++
 
@@ -334,8 +334,8 @@ SELECT average(duration) AS avgMs FROM Transaction FACET service TIMESERIES AUTO
 
 +++Afficher les détails
 
-- `count(*)` compte les lignes.
-- `count(attribute)` compte les lignes dont l&#39;attribut n&#39;est **pas NULL**. Pour les attributs de chaîne, les valeurs manquantes sont vides (`''`) plutôt que NULL. Elles sont donc toujours comptabilisées (voir [&#x200B; Gestion des types &#x200B;](#46-type-handling-blank-vs-null)).
+- `count(*)` lignes.
+- `count(attribute)` compte les lignes où l&#39;attribut est **non nul**. Pour les attributs de chaîne, les valeurs manquantes sont vides (`''`) plutôt que NULL. Elles sont donc toujours comptabilisées (voir [Gestion des types](#46-type-handling-blank-vs-null)).
 
 ```sql
 SELECT count(*) AS requests, count(http.statusCode) AS withStatusCode FROM Transaction
@@ -349,13 +349,13 @@ SELECT count(*) AS requests, count(http.statusCode) AS withStatusCode FROM Trans
 
 +++Afficher les détails
 
-Changement de `average(attribute)` par seconde entre des intervalles consécutifs : (cet intervalle − l’intervalle précédent) ÷ intervalles de secondes. Le résultat peut être négatif. Utilisez-la sur des jauges pour voir si une valeur augmente ou diminue.
+Changement par seconde de `average(attribute)` entre deux compartiments consécutifs : (ce compartiment − le compartiment précédent) ÷ secondes de compartiment. Le résultat peut être négatif. Utilisez-la sur des jauges pour voir si une valeur augmente ou diminue.
 
 ```sql
 SELECT derivative(value) AS heapGrowthPerSec FROM JvmHeapUsed WHERE host = 'publish-1' TIMESERIES 5 minutes
 ```
 
-- Nécessite `TIMESERIES` et doit être le **seul** agrégat. `FILTER` n&#39;est pas autorisé.
+- Nécessite `TIMESERIES`, et doit être l’agrégat **uniquement**. `FILTER` n&#39;est pas autorisé.
 - Le premier compartiment n’a pas de prédécesseur.
 
 +++
@@ -367,7 +367,7 @@ SELECT derivative(value) AS heapGrowthPerSec FROM JvmHeapUsed WHERE host = 'publ
 +++Afficher les détails
 
 - `latest(attr)` renvoie la valeur de la ligne la plus récente. `earliest(attr)` renvoie la valeur de la ligne la plus ancienne.
-- Avec un deuxième argument, la ligne est choisie par cet attribut plutôt que par le temps. `latest(traceId, duration)` renvoie l’ID de suivi de la requête **lest**. `earliest(traceId, duration)` renvoie le plus rapide.
+- Avec un deuxième argument, la ligne est choisie par cet attribut plutôt que par le temps. `latest(traceId, duration)` renvoie l’ID de suivi de la requête **slower**. `earliest(traceId, duration)` renvoie le plus rapide.
 
 ```sql
 SELECT latest(value) AS current FROM MemoryUtilization FACET host
@@ -409,7 +409,7 @@ SELECT percentage(*, WHERE status = 'Error') AS errorPct FROM Transaction FACET 
 SELECT percentage(*, WHERE duration > 2000) AS slowPct FROM Transaction
 ```
 
-`percentage` a sa propre condition, donc cela ne prend pas de `FILTER`.
+`percentage` a sa propre condition, donc il ne faut pas `FILTER`.
 
 +++
 
@@ -419,13 +419,13 @@ SELECT percentage(*, WHERE duration > 2000) AS slowPct FROM Transaction
 
 +++Afficher les détails
 
-Le p-ième centile approximatif, où `0 < p ≤ 100`. Utilisez une `percentile` par niveau.
+p-ième centile approximatif, où `0 < p ≤ 100`. Utiliser un `percentile` par niveau.
 
 ```sql
 SELECT percentile(duration, 50) AS p50, percentile(duration, 95) AS p95, percentile(duration, 99) AS p99 FROM Transaction TIMESERIES AUTO
 ```
 
-p50, p95 et p99 sur `Transaction` sont accélérés par cumul sur de longues fenêtres.
+les p50, p95 et p99 sur `Transaction` sont accélérés par cumul sur de longues fenêtres.
 
 +++
 
@@ -435,7 +435,7 @@ p50, p95 et p99 sur `Transaction` sont accélérés par cumul sur de longues fen
 
 +++Afficher les détails
 
-Part de chaque ligne de facette dans la **somme totale** d’un attribut numérique. Les lignes s’additionnent jusqu’à 100 %.
+Part de chaque ligne de facette dans la **somme totale** d&#39;un attribut numérique. Les lignes s’additionnent jusqu’à 100 %.
 
 ```sql
 SELECT sum(duration) AS totalMs, percentOfTotal(duration) AS shareOfTime FROM Transaction FACET name LIMIT 15
@@ -451,18 +451,18 @@ Non autorisé avec `TIMESERIES`.
 
 +++Afficher les détails
 
-Taux par seconde d&#39;un **compteur cumulé**. Dans chaque intervalle, `rate` prend le relevé de compteur le plus élevé par série et le diffère par rapport à l&#39;intervalle précédent. Les réinitialisations de compteur sont planifiées à 0, et le premier compartiment est 0.
+Taux par seconde d&#39;un compteur cumulé ****. Dans chaque compartiment, `rate` prend le relevé de compteur le plus élevé par série et le diffère par rapport au compartiment précédent. Les réinitialisations de compteur sont planifiées à 0, et le premier compartiment est 0.
 
 ```sql
 SELECT rate(value) AS bytesPerSec FROM NetworkReceiveRate FACET host TIMESERIES AUTO
 ```
 
 - Fonctionne uniquement sur les entités de compteur (marquées ✔ dans le [dictionnaire de données](#53-curated-metric-entities)).
-- Nécessite `TIMESERIES` et doit être le **seul** agrégat. `FILTER` n&#39;est pas autorisé.
+- Nécessite `TIMESERIES`, et doit être l’agrégat **uniquement**. `FILTER` n&#39;est pas autorisé.
 
 >[!WARNING]
 >
-> Toujours `FACET host` ou filtrer sur un seul hôte. Un `rate()` sans facettes sur de nombreux hôtes compare les compteurs des différents hôtes et produit des nombres dénués de sens. Les compteurs de disque sont par périphérique, donc `FACET host, device` est le plus précis.
+> Toujours `FACET host` ou filtrer sur un seul hôte. Un `rate()` sans facette sur de nombreux hôtes compare les compteurs de différents hôtes et produit des nombres dénués de sens. Les compteurs de disque sont par appareil, `FACET host, device` est donc le plus précis.
 
 +++
 
@@ -500,7 +500,7 @@ SELECT sum(callCount) AS calls FROM SpanBreakdown FACET segment LIMIT 20
 
 +++Afficher les détails
 
-Nombre **exact** de valeurs distinctes.
+Le nombre **exact** de valeurs distinctes.
 
 ```sql
 SELECT uniqueCount(host) AS hosts, uniqueCount(traceId) AS traces FROM Transaction FACET service
@@ -513,7 +513,7 @@ Contraintes de fonction en un coup d’œil :
 | Contrainte | Fonctions |
 | ------------------------------------- | ----------------------------------------------------------------------------------------- |
 | Attribut numérique obligatoire | `average`, `sum`, `percentile`, `stddev`, `percentOfTotal`, `rate`, `derivative`, `apdex` |
-| Aucune `FILTER (WHERE …)` | `apdex`, `rate`, `derivative`, `percentage` |
+| Pas de `FILTER (WHERE …)` | `apdex`, `rate`, `derivative`, `percentage` |
 | Nécessite `TIMESERIES`, agrégat uniquement | `rate`, `derivative` |
 | Pas avec `TIMESERIES` | `percentOfTotal` |
 | Trace des entités uniquement | `apdex` |
@@ -544,11 +544,11 @@ SELECT count(*) FROM Transaction WHERE (status = 'Error' OR duration > 2000) AND
 
 ### Gestion des types : vide ou NULL
 
-Chaque attribut possède un type dans le catalogue : `string`, `number`, `boolean` ou `timestamp`. SQL vérifie les fonctions associées (par exemple, `average(service)` est rejeté). Aucune fonction de conversion de type n’est nécessaire ou disponible.
+Chaque attribut possède un type dans le catalogue : `string`, `number`, `boolean` ou `timestamp`. Les fonctions de vérification de type SQL s&#39;y rapportent (par exemple, `average(service)` est rejeté). Aucune fonction de conversion de type n’est nécessaire ou disponible.
 
 > **Important**
 >
-> **Vide ou NUL.** La plupart des attributs de chaîne proviennent de mappages d’attributs OpenTelemetry, où une clé _manquante_ se lit comme une `''` de chaîne vide, et non comme une `NULL`. Pour ne conserver que les plages comportant un attribut, utilisez **`attr != ''`** plutôt que `IS NOT NULL`. Les attributs numériques tels que `http.statusCode` sont véritablement `NULL` en cas d’absence, donc `IS NOT NULL` fonctionne pour eux.
+> **Vide ou NUL.** La plupart des attributs de chaîne proviennent de mappages d&#39;attributs OpenTelemetry, où une clé _manquante_ est lue comme une chaîne vide `''`, et non `NULL`. Pour conserver uniquement les plages qui comportent un attribut, utilisez **`attr != ''`** plutôt que `IS NOT NULL`. Les attributs numériques tels que `http.statusCode` sont véritablement `NULL` en cas d’absence. Par conséquent, `IS NOT NULL` fonctionne pour eux.
 
 ```sql
 SELECT count(*) AS jcrCalls FROM Span WHERE jcr.operation != '' FACET jcr.operation
@@ -578,22 +578,22 @@ Si vous connaissez la requête existante, voici le détail de la migration
 
 | Requête existante | SQL | Remarques |
 | ------------------------------------------- | ------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------- |
-| `FROM Transaction SELECT count(*)` | Identique | Le `FROM`-first order est pris en charge |
+| `FROM Transaction SELECT count(*)` | Identique | `FROM`-First order est pris en charge |
 | `SINCE 1 day ago` | Identique | Ignoré sur les tableaux de bord ; le sélecteur gagne |
-| `TIMESERIES AUTO` / `MAX` / `5 minutes` | Identique | `AUTO` étage est à 2 minutes |
+| `TIMESERIES AUTO` / `MAX` / `5 minutes` | Identique | `AUTO` étage est de 2 minutes |
 | `FACET appName` | `FACET appName` / `FACET service` |                                                                                  |
 | `percentage(count(*), WHERE error IS true)` | `percentage(*, WHERE status = 'Error')` |                                                                                  |
 | `filter(count(*), WHERE …)` | `count(*) FILTER (WHERE …)` | Formulaire standard SQL |
-| `apdex(duration, t: 0.5)` | `apdex(duration, 500)` | `duration` est en **ms** |
+| `apdex(duration, t: 0.5)` | `apdex(duration, 500)` | `duration` est dans **ms** |
 | `latest(x)` / `earliest(x)` | Identique | Plus un formulaire avec classement : `latest(x, rankAttr)` |
 | `uniqueCount(x)` | Identique | Exact |
 | `rate(count(*), 1 minute)` | `count(*)` avec `TIMESERIES 1 minute` | SQL `rate()` est réservé aux compteurs |
 | `derivative(x, 1 minute)` | `derivative(x)` + `TIMESERIES` | Par seconde |
 | `uniques(x)` | `count(*) … FACET x LIMIT n` |                                                                                  |
-| `keyset()` / `SHOW EVENT TYPES` | [Requêtes de découverte](../examples/query-cookbook.md#data-discovery) ou le panneau du guide de requête |                                                                                  |
-| `histogram(duration, …)` | `FILTER` compartiments | Voir [&#x200B; Tutoriel 3](../tutorials/tutorial-3.md#build-a-latency-histogram) |
-| `FACET CASES (…)` | `FILTER` colonnes | Voir [&#x200B; Tutoriel 3](../tutorials/tutorial-3.md#group-values-into-cases-with-filter) |
-| `COMPARE WITH 1 week ago` | Non pris en charge. | Modifiez le sélecteur d’heure ou utilisez `SINCE … UNTIL …` via l’API |
+| `keyset()` / `SHOW EVENT TYPES` | [Requêtes de découverte](../examples/query-cookbook.md#data-discovery), ou le panneau du guide de requêtes |                                                                                  |
+| `histogram(duration, …)` | `FILTER` intervalles | Voir Le [Tutoriel 3](../tutorials/tutorial-3.md#build-a-latency-histogram) |
+| `FACET CASES (…)` | `FILTER` colonnes | Voir Le [Tutoriel 3](../tutorials/tutorial-3.md#group-values-into-cases-with-filter) |
+| `COMPARE WITH 1 week ago` | Non pris en charge. | Modifier le sélecteur d’heure ou utiliser `SINCE … UNTIL …` via l’API |
 | `RLIKE` | `LIKE` / `IN` |                                                                                  |
-| Mathématiques dans l’agrégation `SELECT`/imbriquée | **Formule** widget |                                                                                  |
+| Mathématiques dans l’agrégation imbriquée `SELECT` | Widget **Formule** |                                                                                  |
 | `WITH TIMEZONE`, `EXTRAPOLATE`, `SLIDE BY` | Non pris en charge. |                                                                                  |
