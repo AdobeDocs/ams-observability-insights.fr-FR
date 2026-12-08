@@ -451,7 +451,7 @@ Non autorisé avec `TIMESERIES`.
 
 +++Afficher les détails
 
-Taux par seconde d&#39;un compteur cumulé ****. Dans chaque compartiment, `rate` prend le relevé de compteur le plus élevé par série et le diffère par rapport au compartiment précédent. Les réinitialisations de compteur sont planifiées à 0, et le premier compartiment est 0.
+Taux par seconde d&#39;un compteur cumulé **&#x200B;**. Dans chaque compartiment, `rate` prend le relevé de compteur le plus élevé par série et le diffère par rapport au compartiment précédent. Les réinitialisations de compteur sont planifiées à 0, et le premier compartiment est 0.
 
 ```sql
 SELECT rate(value) AS bytesPerSec FROM NetworkReceiveRate FACET host TIMESERIES AUTO

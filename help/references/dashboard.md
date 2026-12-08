@@ -40,7 +40,7 @@ ht-degree: 4%
 |                 | [13. Dépannage](#13-troubleshooting) | Chaque message d’erreur, ce qu’il signifie et comment le corriger |
 |                 | [14. Annexe](#14-appendix) | Limites, format de fichier d’exportation, aide-mémoire d’une page |
 
-# Commencer
+&#x200B;# Commencer
 
 ## &#x200B;1. Prise en main de SQL : le langage de votre télémétrie
 
@@ -505,7 +505,7 @@ Une formule combine arithmétiquement 2 à 6 requêtes SQL nommées, par exemple
 
 [↑ Haut de la page](#top)
 
-# Référence
+&#x200B;# Référence
 
 ## &#x200B;4. Référence SQL
 
@@ -928,7 +928,7 @@ Non autorisé avec `TIMESERIES`.
 <details>
 <summary><code>rate(attribute)</code></summary>
 
-Taux par seconde d&#39;un compteur cumulé ****. Dans chaque compartiment, `rate` prend le relevé de compteur le plus élevé par série et le diffère par rapport au compartiment précédent. Les réinitialisations de compteur sont planifiées à 0, et le premier compartiment est 0.
+Taux par seconde d&#39;un compteur cumulé **&#x200B;**. Dans chaque compartiment, `rate` prend le relevé de compteur le plus élevé par série et le diffère par rapport au compartiment précédent. Les réinitialisations de compteur sont planifiées à 0, et le premier compartiment est 0.
 
 ```sql
 SELECT rate(value) AS bytesPerSec FROM NetworkReceiveRate FACET host TIMESERIES AUTO
@@ -1194,7 +1194,7 @@ Chaque entité traitée englobe une mesure OpenTelemetry avec le filtre appropri
 
 [↑ Haut de la page](#top)
 
-# Tutoriels
+&#x200B;# Tutoriels
 
 ## &#x200B;6. Tutoriel 1 : Vos premières requêtes
 
@@ -1216,7 +1216,7 @@ Chaque requête nécessite deux clauses : `SELECT` indique ce qu’il faut renvo
 SELECT timestamp, service, name, duration FROM Transaction
 ```
 
-Il s’agit d’une requête d’événement ****. Chaque ligne correspond à une requête. Sans `LIMIT`, vous obtenez jusqu’à 100 lignes. Demander moins :
+Il s’agit d’une requête d’événement **&#x200B;**. Chaque ligne correspond à une requête. Sans `LIMIT`, vous obtenez jusqu’à 100 lignes. Demander moins :
 
 ```sql
 SELECT timestamp, service, name, duration FROM Transaction LIMIT 10
@@ -1677,7 +1677,7 @@ SELECT count(*) FROM Transaction FACET service LIMIT 200
 Les options sont actualisées lorsque le client ou le sélecteur d’heure change et sont triées par ordre alphabétique. Lorsque la sélection en cours n’est plus valide, la première valeur (sélection unique) ou toutes les valeurs (sélection multiple) sont automatiquement sélectionnées. La requête d’une variable ne peut pas référencer d’autres variables.
 
 >[!WARNING]
-> **Limitation de build actuelle.** La substitution se produit dans la grille du tableau de bord, mais l’aperçu **Ajouter un widget** et le contrôle d’enregistrement côté serveur **3} reçoivent le jeton `{{name}}` brut et le rejettent avec `Unexpected character '{'`.** En pratique :
+> **Limitation de build actuelle.** La substitution se produit dans la grille du tableau de bord, mais l’aperçu **Ajouter un widget** et le contrôle d’enregistrement côté serveur **3&rbrace; reçoivent le jeton `{{name}}` brut et le rejettent avec `Unexpected character '{'`.** En pratique :
 >
 > - `{{variables}}` dans **titres de widgets** et **widgets de texte** fonctionnent de bout en bout.
 > - `{{variables}}` dans le **widget SQL** s’affiche correctement après une **importation**, mais le tableau de bord ne peut pas être **enregistré** tant que de tels widgets existent.
@@ -1828,7 +1828,7 @@ SELECT percentile(duration, 95) AS p95 FROM Transaction FACET host ORDER BY p95 
 
 [↑ Haut de la page](#top)
 
-# Exemples
+&#x200B;# Exemples
 
 ## &#x200B;10. Demander le guide pas à pas
 
@@ -3314,7 +3314,7 @@ Formule (taux de combustion : 1,0 = consommation du budget exactement selon le c
 
 **Variables**
 
-| Nom | Libellé | Type&amp;nbsp; | Multi | Numérique | Définition |
+| Nom | Libellé | Type&nbsp; | Multi | Numérique | Définition |
 | -------- | ------------------- | ------------ | ----- | ------- | ---------------------------------------------------------- |
 | `svc` | Service | À partir d’une requête | ✔ |         | `SELECT count(*) FROM Transaction FACET service LIMIT 200` |
 | `env` | Environnement | À partir d’une requête | ✔ |         | `SELECT count(*) FROM Span FACET environment LIMIT 50` |
@@ -3385,7 +3385,7 @@ SELECT count(*) AS calls, percentile(duration, 95) AS p95, count(*) FILTER (WHER
 
 [↑ Haut de la page](#top)
 
-# Fonctionner
+&#x200B;# Fonctionner
 
 ## 12. Performance
 

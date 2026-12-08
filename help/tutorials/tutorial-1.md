@@ -25,7 +25,7 @@ Chaque requête nécessite deux clauses : `SELECT` indique ce qu’il faut renvo
 SELECT timestamp, service, name, duration FROM Transaction
 ```
 
-Il s’agit d’une requête d’événement ****. Chaque ligne correspond à une requête. Sans `LIMIT`, vous obtenez jusqu’à 100 lignes. Demander moins :
+Il s’agit d’une requête d’événement **&#x200B;**. Chaque ligne correspond à une requête. Sans `LIMIT`, vous obtenez jusqu’à 100 lignes. Demander moins :
 
 ```sql
 SELECT timestamp, service, name, duration FROM Transaction LIMIT 10
