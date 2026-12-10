@@ -12,7 +12,7 @@ feature_v2:
 role_v2:
   - id: c66ffd68-0f65-42bb-aa23-b4020f12e0bd
     internal-label: Admin
-source-git-commit: e0cc17c9d725cad021ba99da4332bca176eae6db
+source-git-commit: cad98d9f9730d57443e35b7fe1ef10cea58aabe8
 workflow-type: tm+mt
 source-wordcount: '741'
 ht-degree: 0%
@@ -26,7 +26,7 @@ Si vous êtes responsable de la fiabilité du service, de la réponse aux incide
 
 ## Livre blanc Observability Insights
 
-[Télécharger le livre blanc Observability Insights](v2-assets/Observability_Insights_Overview.pdf)
+[Télécharger le livre blanc Observability Insights](v2-assets/Observability_Insights_Overview1.pdf)
 
 ## Pourquoi les équipes utilisent-elles Observability Insights ? {#why-teams-use-observability-insights}
 
@@ -57,8 +57,8 @@ Comme Adobe gère la configuration et l’instrumentation de la plateforme, vous
 Dans le cadre d’AEM Managed Services, vous recevez :
 
 - **Compte Observability Insights dédié** — Fourni et supervisé par Adobe Managed Services, avec accès en lecture seule à votre équipe.
-- **Surveillance approfondie des transactions AEM** — L’agent APM Observability Insights effectue le suivi des transactions significatives jusqu’aux appels de méthode (y compris les numéros de ligne), aux dépendances externes et aux opérations de référentiel.
-- **Vue unifiée des applications et des hôtes** — Combinez les applications et les mesures au niveau de l’hôte pour optimiser les performances de manière holistique.
+- **Surveillance profonde des transactions AEM** — L&#39;agent Observability Insights APM suit les transactions significatives jusqu&#39;aux appels de méthode (y compris les numéros de ligne), aux dépendances externes et aux opérations de référentiel.
+- **Vue des applications et des hôtes unifiée** — Combinez les applications et les mesures au niveau de l&#39;hôte pour optimiser les performances de manière holistique.
 
 ## À qui s’adresse cette documentation {#who-this-documentation-is-for}
 
@@ -71,22 +71,22 @@ Cette documentation est principalement conçue pour les éléments suivants :
 
 ## Ce que surveille Adobe avec Observability Insights {#what-we-monitor}
 
-Adobe surveille les niveaux AEM **création** et **publication** à l’aide du plug-in Java APM Observability Insights. Tous les serveurs hébergés dans votre topologie sont surveillés par l’agent d’infrastructure Observability Insights. La surveillance personnalisée de l’APM et de l’infrastructure est activée dans les environnements Managed Services de production et hors production.
+Adobe surveille les niveaux **Auteur** et **Publication** d’AEM à l’aide du plug-in Java APM Observability Insights. Tous les serveurs hébergés dans votre topologie sont surveillés par l’agent d’infrastructure Observability Insights. La surveillance personnalisée de l’APM et de l’infrastructure est activée dans les environnements Managed Services de production et hors production.
 
-![Diagramme présentant la surveillance de l’APM et de l’infrastructure d’Observability Insights sur les serveurs de création, de publication et hébergés d’AEM](v2-assets/login-screen.png)
+![Diagramme montrant la surveillance de l’APM et de l’infrastructure d’Observability Insights sur les serveurs AEM de création, de publication et hébergés](v2-assets/login-screen.png)
 
 ### Applications dans votre compte {#applications-in-your-account}
 
 Votre compte Observability Insights est lié à un compte principal Adobe unique et peut recevoir des données de plusieurs applications, notamment :
 
-- Une application APM pour le niveau **Auteur** par environnement AEM Managed Services.
-- Une application APM pour le niveau **Publication** par environnement AEM Managed Services
+- Une application APM pour le niveau **Auteur** par environnement AEM Managed Services
+- Une application APM pour le niveau **Publier** par environnement AEM Managed Services
 
-Chaque application possède sa propre clé de licence. Toutes les topologies de votre contrat Managed Services sont regroupées dans un seul compte Observability Insights. Les mesures et événements APM et Infrastructure sont conservés pendant 30 **maximum**.
+Chaque application possède sa propre clé de licence. Toutes les topologies de votre contrat Managed Services sont regroupées dans un seul compte Observability Insights. Les mesures et événements APM et Infrastructure sont conservés pendant **30 jours au maximum**.
 
 ## Accéder à votre compte {#access}
 
-Les données de surveillance sont consolidées dans un compte Observability Insights qu’Adobe approvisionne et gère. Les utilisateurs clients reçoivent **accès en lecture seule** aux données d’APM et d’infrastructure collectées par les agents. Adobe Managed Services conserve la propriété du compte et le contrôle administratif.
+Les données de surveillance sont consolidées dans un compte Observability Insights qu’Adobe approvisionne et gère. Les utilisateurs du client reçoivent **un accès en lecture seule** aux données APM et Infrastructure collectées par les agents. Adobe Managed Services conserve la propriété du compte et le contrôle administratif.
 
 ### Conditions préalables {#access-prerequisites}
 
