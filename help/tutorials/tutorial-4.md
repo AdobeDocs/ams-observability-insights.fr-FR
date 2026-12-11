@@ -11,7 +11,7 @@ ht-degree: 1%
 
 Ce tutoriel couvre les fonctions et les entités qui alimentent des investigations plus approfondies : la variabilité, la croissance, les recherches du « pire exemple », la part du total, la composition des transactions et les mesures arbitraires OpenTelemetry.
 
-### Mesurer la cohérence avec les `stddev`
+### Cohérence de la mesure avec `stddev`
 
 Deux opérations peuvent partager une moyenne et se comporter très différemment. L’écart type indique l’ampleur de la latence :
 
@@ -29,11 +29,11 @@ Un écart type supérieur à la moyenne indique une opération avec des requête
 SELECT derivative(value) AS heapMBPerSec FROM JvmHeapUsed FACET host TIMESERIES 5 minutes
 ```
 
-Une ligne positive soutenue signifie une croissance. Les valeurs négatives signifient que la jauge est en train de tomber (par exemple, après le nettoyage). Comme `rate`, `derivative` a besoin de `TIMESERIES` et doit être le seul agrégat.
+Une ligne positive soutenue signifie une croissance. Les valeurs négatives signifient que la jauge est en train de tomber (par exemple, après le nettoyage). Comme `rate`, `derivative` nécessite `TIMESERIES` et doit être le seul agrégat.
 
-### Trouver le pire exemple avec des `latest` classés
+### Trouver le pire exemple avec le classement `latest`
 
-Le deuxième argument de `latest` et `earliest` remplace « le plus récent » par « le plus élevé par cet attribut ». `latest(traceId, duration)` renvoie l’ID de trace de la requête la plus lente, afin que vous puissiez le coller dans la recherche de trace :
+Le deuxième argument de `latest` et `earliest` change « le plus récent » en « le plus élevé par cet attribut ». `latest(traceId, duration)` renvoie l’ID de trace de la requête la plus lente, afin que vous puissiez le coller dans la recherche de trace :
 
 ```sql
 SELECT count(*) AS requests, max(duration) AS slowestMs, latest(traceId, duration) AS slowestTrace, latest(urlPath, duration) AS slowestPath FROM Transaction FACET name ORDER BY slowestMs DESC LIMIT 15
@@ -41,7 +41,7 @@ SELECT count(*) AS requests, max(duration) AS slowestMs, latest(traceId, duratio
 
 Utilisez `earliest(traceId, duration)` pour récupérer l’exemple le plus rapide à des fins de comparaison.
 
-### Trouvez où va le temps avec `percentOfTotal`
+### Trouver où va le temps avec `percentOfTotal`
 
 `percentOfTotal(attr)` affiche la part de chaque groupe dans le total. Appliquée à `duration`, elle indique les opérations qui consomment le plus de temps serveur. Cela est souvent plus utile que de savoir quelles opérations sont les plus lentes :
 
@@ -49,11 +49,11 @@ Utilisez `earliest(traceId, duration)` pour récupérer l’exemple le plus rapi
 SELECT count(*) AS requests, sum(duration) AS totalMs, percentOfTotal(duration) AS shareOfServerTime FROM Transaction FACET name LIMIT 15
 ```
 
-`percentOfTotal` ne peut pas être combiné avec `TIMESERIES`.
+Impossible de combiner `percentOfTotal` avec `TIMESERIES`.
 
 ### Répartir les transactions avec `SpanBreakdown`
 
-`SpanBreakdown` est préagrégé lors de l’ingestion. Il enregistre dans quelle opération enfant (`segment`) chaque transaction (`rootOperation`) passe du temps, minute par minute. Il répond « À quoi sert ce point d’entrée ? » bon marché :
+`SpanBreakdown` est préagrégé lors de l’ingestion. Il enregistre les opérations enfants (`segment`) dans lesquelles chaque transaction (`rootOperation`) passe du temps, minute par minute. Il répond « À quoi sert ce point d’entrée ? » bon marché :
 
 ```sql
 SELECT sum(callCount) AS calls, average(avgDurationMs) AS avgMs FROM SpanBreakdown WHERE rootOperation LIKE '%GET%' FACET rootOperation, segment LIMIT 25
@@ -67,11 +67,11 @@ SELECT average(avgDurationMs) AS avgMs FROM SpanBreakdown FACET segment TIMESERI
 
 >[!NOTE]
 >
-> `avgDurationMs` n’est pas automatiquement balisé avec une unité. Définissez le widget **Unit** sur `ms`.
+> `avgDurationMs` n&#39;est pas balisé automatiquement avec une unité. Définissez le widget **Unit** sur `ms`.
 
 ### Découvrir et interroger n’importe quelle mesure
 
-SQL n&#39;a ni `keyset()` ni `SHOW EVENT TYPES`. Au lieu de cela, répertoriez chaque mesure qui génère des rapports, ainsi que son unité et sa dernière valeur :
+SQL n&#39;a pas de `keyset()` ou `SHOW EVENT TYPES`. Au lieu de cela, répertoriez chaque mesure qui génère des rapports, ainsi que son unité et sa dernière valeur :
 
 ```sql
 SELECT count(*) AS samples, latest(value) AS latestValue FROM MetricGauge FACET metric, unit LIMIT 200
@@ -87,7 +87,7 @@ Interrogez ensuite une mesure par nom. Par exemple, la mémoire JVM utilisée, p
 SELECT latest(value) AS bytesUsed FROM MetricSum WHERE metric = 'jvm.memory.used' FACET host, pool LIMIT 50
 ```
 
-Pour voir quels **attributs d’étendue** sont renseignés pour chaque service, comptez les valeurs non vides :
+Pour voir quels **attributs d&#39;étendue** sont renseignés pour chaque service, comptez les valeurs non vides :
 
 ```sql
 SELECT count(*) FILTER (WHERE http.route != '') AS withRoute, count(*) FILTER (WHERE db.system != '') AS dbCalls, count(*) FILTER (WHERE peer.service != '') AS withPeer, count(*) FILTER (WHERE error.type != '') AS withErrorType FROM Span FACET service LIMIT 50
@@ -102,7 +102,7 @@ SELECT count(*) FILTER (WHERE http.route != '') AS withRoute, count(*) FILTER (W
 | Utiliser | Quand vous voulez | Exemple |
 | ------------- | ------------------------------------------------------------------------------------------- | --------------------------------- |
 | `Transaction` | KPI des requêtes HTTP/RPC entrantes (débit, latence, erreurs, Index). Cumul accéléré. | Signaux d’or |
-| `AppRequest` | Les mêmes KPI, **y compris les consommateurs de messages** (Kafka et similaires) | Services pilotés par les événements |
+| `AppRequest` | Mêmes KPI, **y compris les consommateurs de messages** (Kafka et similaires) | Services pilotés par les événements |
 | `Span` | Tout ce qui se trouve sous la requête : HTTP sortant, BD, messagerie, AEM Sling/JCR/JSP, plages internes | Analyse des dépendances et des chemins de code |
 
 Comptez chaque type d’étendue pour voir ce qui est instrumenté :
@@ -126,7 +126,7 @@ NRQL vous permet d’agréger un agrégat avec une sous-requête, par exemple «
 | Valeur par groupe, puis classement des groupes | `FACET group` + `ORDER BY alias` + `LIMIT` |
 | Un ratio de deux agrégats | [Widget de formule](tutorial-3.md#combine-queries-with-formula-widgets) |
 | Valeur par hôte, puis « pire hôte » | `FACET host ORDER BY alias DESC LIMIT 1` |
-| Moyenne par hôte dans le temps | `FACET host TIMESERIES AUTO` et lisez la série |
+| Moyenne par hôte dans le temps | `FACET host TIMESERIES AUTO`, et lire la série |
 
 Exemple : le pire hôte par p95 :
 
